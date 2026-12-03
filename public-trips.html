@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -365,6 +364,31 @@
       line-height: 1.1;
     }
 
+    /* LOCALIZED HEADING FADE */
+
+    .section-heading {
+      position: relative;
+      isolation: isolate;
+      display: flow-root;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .section-heading::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -24px -48px -4px -48px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(245,241,232,.98) 0%,
+        rgba(245,241,232,.95) 38%,
+        rgba(245,241,232,.75) 58%,
+        rgba(245,241,232,0) 78%
+      );
+      pointer-events: none;
+    }
+
     .public-intro {
       font-size: 22px;
       line-height: 1.55;
@@ -559,7 +583,7 @@
 
     .site-footer {
       width: 100%;
-      margin-top: 35px;
+      margin-top: 0;
       padding: 34px 7% 30px;
       background: var(--cream);
       color: var(--text);
@@ -905,6 +929,10 @@
         margin-bottom: 18px;
       }
 
+      .section-heading::before {
+        inset: -16px -28px -4px -28px;
+      }
+
       .public-intro {
         font-size: 19px;
       }
@@ -956,7 +984,7 @@
       }
 
       .site-footer {
-        margin-top: 25px;
+        margin-top: 0;
         padding: 28px 22px;
       }
 
@@ -1206,13 +1234,17 @@
 
         <div class="section-inner">
 
-          <div class="section-label">
-            Explore Close To Home
-          </div>
+          <div class="section-heading">
 
-          <h2 id="bay-area-adventures">
-            Guided Bay Area Adventures
-          </h2>
+            <div class="section-label">
+              Explore Close To Home
+            </div>
+
+            <h2 id="bay-area-adventures">
+              Guided Bay Area Adventures
+            </h2>
+
+          </div>
 
           <div class="adventure-list">
 
@@ -1371,13 +1403,17 @@
 
         <div class="section-inner">
 
-          <div class="section-label">
-            Whitewater Adventures
-          </div>
+          <div class="section-heading">
 
-          <h2 id="whitewater-programs">
-            Take The Guide's Seat
-          </h2>
+            <div class="section-label">
+              Whitewater Adventures
+            </div>
+
+            <h2 id="whitewater-programs">
+              Take The Guide's Seat
+            </h2>
+
+          </div>
 
           <div class="adventure-list">
 
@@ -1512,13 +1548,17 @@
 
         <div class="section-inner">
 
-          <div class="section-label">
-            The Side Quest Difference
-          </div>
+          <div class="section-heading">
 
-          <h2 id="side-quest-difference">
-            Adventure With Purpose
-          </h2>
+            <div class="section-label">
+              The Side Quest Difference
+            </div>
+
+            <h2 id="side-quest-difference">
+              Adventure With Purpose
+            </h2>
+
+          </div>
 
           <div class="benefit-grid">
 
