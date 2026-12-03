@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Custom Programs | Side Quest Expeditions</title>
+  <title>School Field Trips & Outdoor Education in San Francisco | Side Quest Expeditions</title>
+
+  <meta name="description" content="Side Quest Expeditions is a San Francisco nonprofit providing high-quality, affordable full-day school field trips and overnight outdoor education led by experienced wilderness professionals.">
 
   <style>
 
@@ -44,6 +47,12 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
     }
 
 
@@ -187,14 +196,15 @@
       opacity: 1;
     }
 
-    .nav-dropdown:hover .dropdown-menu {
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown:focus-within .dropdown-menu {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
 
 
-    /* CUSTOM PROGRAMS HERO */
+    /* FIELD TRIPS HERO */
 
     .custom-hero {
       width: 100%;
@@ -333,8 +343,58 @@
       font-weight: 600;
     }
 
+    .custom-intro + .custom-intro {
+      margin-top: 20px;
+    }
 
-    /* CUSTOM PROGRAM BLOCK */
+
+    /* PROFESSIONAL INSTRUCTORS */
+
+    .professional-section p {
+      font-size: 17px;
+      margin-bottom: 18px;
+      max-width: 950px;
+    }
+
+    .professional-section h3 {
+      color: var(--green-dark);
+      text-transform: uppercase;
+      font-size: 24px;
+      line-height: 1.15;
+      margin-top: 30px;
+      margin-bottom: 16px;
+    }
+
+    .professional-section .button {
+      margin-top: 8px;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 30px 0;
+      padding: 28px 0;
+      border-top: 1px solid rgba(32,59,40,.18);
+      border-bottom: 1px solid rgba(32,59,40,.18);
+    }
+
+    .experience-item strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 25px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .experience-item p {
+      font-size: 15px;
+      margin-bottom: 0;
+    }
+
+
+    /* FIELD TRIP PROGRAMS */
 
     .adventure-card {
       background: rgba(245,241,232,.97);
@@ -343,6 +403,10 @@
       display: grid;
       grid-template-columns: 1.05fr 1fr;
       min-height: 420px;
+    }
+
+    .adventure-card + .adventure-card {
+      margin-top: 28px;
     }
 
     .adventure-photo {
@@ -410,6 +474,24 @@
       background: #222;
     }
 
+    @media (min-width: 1001px) {
+
+      .adventure-card.reverse {
+        grid-template-columns: 1fr 1.05fr;
+      }
+
+      .adventure-card.reverse .adventure-photo {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .adventure-card.reverse .adventure-content {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+    }
+
 
     /* SUPPORTING SECTION */
 
@@ -452,6 +534,19 @@
       max-width: 700px;
       margin: 0 auto 25px;
       font-size: 18px;
+    }
+
+    .text-link {
+      color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .mission-link {
+      margin-top: 25px;
+      font-size: 14px !important;
+      margin-bottom: 0 !important;
     }
 
 
@@ -608,6 +703,14 @@
 
       .benefit-grid {
         grid-template-columns: 1fr;
+      }
+
+      .experience-grid {
+        gap: 16px;
+      }
+
+      .experience-item strong {
+        font-size: 21px;
       }
 
     }
@@ -843,6 +946,29 @@
         font-size: 20px;
       }
 
+      .professional-section p {
+        font-size: 16px;
+      }
+
+      .professional-section h3 {
+        font-size: 21px;
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin: 24px 0;
+        padding: 24px 0;
+      }
+
+      .experience-item strong {
+        font-size: 24px;
+      }
+
+      .experience-item p {
+        font-size: 15px;
+      }
+
       .adventure-card {
         grid-template-columns: 1fr;
       }
@@ -949,7 +1075,7 @@
 
   <header>
 
-    <nav>
+    <nav aria-label="Main navigation">
 
       <a href="index.html" class="logo">
 
@@ -963,13 +1089,16 @@
 
       <button
         class="menu-toggle"
+        type="button"
         aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="main-navigation"
       >
         ☰
       </button>
 
 
-      <div class="nav-links">
+      <div class="nav-links" id="main-navigation">
 
 
         <a href="about.html">
@@ -983,17 +1112,18 @@
             href="#"
             class="dropdown-trigger"
             aria-expanded="false"
+            aria-controls="programs-menu"
           >
             Programs
 
-            <span class="dropdown-arrow">
+            <span class="dropdown-arrow" aria-hidden="true">
               ▾
             </span>
 
           </a>
 
 
-          <div class="dropdown-menu">
+          <div class="dropdown-menu" id="programs-menu">
 
             <a href="student-trips.html">
               Student Expeditions
@@ -1003,8 +1133,8 @@
               Public Adventures
             </a>
 
-            <a href="custom-adventures.html">
-              Custom Programs
+            <a href="custom-adventures.html" aria-current="page">
+              Field Trips
             </a>
 
           </div>
@@ -1037,71 +1167,37 @@
   </header>
 
 
-
-  <!-- CUSTOM PROGRAMS HERO -->
-
-  <section class="custom-hero">
+  <main>
 
 
-    <picture class="custom-hero-picture">
+    <!-- FIELD TRIPS HERO -->
 
-      <img
-        src="sidequestwebsitebackground.jpg"
-        alt=""
-        class="custom-hero-bg"
-      >
-
-    </picture>
+    <section class="custom-hero">
 
 
-    <div class="custom-hero-content">
+      <picture class="custom-hero-picture">
 
-      <h1>
-        Custom<br>
-        Programs
-      </h1>
+        <img
+          src="sidequestwebsitebackground.jpg"
+          alt=""
+          class="custom-hero-bg"
+          fetchpriority="high"
+        >
 
-      <p>
-        Build an outdoor experience around your group,
-        your goals, and the places you want to explore.
-      </p>
-
-    </div>
-
-  </section>
+      </picture>
 
 
+      <div class="custom-hero-content">
 
-  <!-- TOPOGRAPHIC BACKGROUND -->
+        <h1>
+          Field<br>
+          Trips
+        </h1>
 
-  <div class="topo-background">
-
-
-    <!-- INTRO -->
-
-    <section class="section">
-
-      <div class="section-inner">
-
-        <div class="content-panel">
-
-          <div class="section-label">
-            Your Adventure
-          </div>
-
-          <h2>
-            Built Around Your Group
-          </h2>
-
-          <p class="custom-intro">
-            Not every adventure fits neatly into a standard
-            program. Side Quest can work with schools,
-            organizations, families, teams, and other groups
-            to develop outdoor experiences around specific
-            goals, interests, locations, and skill levels.
-          </p>
-
-        </div>
+        <p>
+          Exceptional outdoor education. Experienced professionals.
+          Affordable field trips for San Francisco schools.
+        </p>
 
       </div>
 
@@ -1109,239 +1205,538 @@
 
 
 
-    <!-- CUSTOM PROGRAM -->
+    <!-- TOPOGRAPHIC BACKGROUND -->
 
-    <section class="section">
-
-      <div class="section-inner">
+    <div class="topo-background">
 
 
-        <div class="section-label">
-          Custom Programs
-        </div>
+      <!-- INTRO -->
 
-        <h2>
-          Create Your Side Quest
-        </h2>
+      <section class="section">
 
+        <div class="section-inner">
 
-        <article class="adventure-card">
+          <div class="content-panel">
 
+            <div class="section-label">
+              Learning Beyond the Classroom
+            </div>
 
-          <div class="adventure-photo">
+            <h2>
+              Exceptional Experiences. Accessible to All.
+            </h2>
 
-            <img
-              src="highsierra.jpg"
-              alt="Backcountry landscape"
-            >
+            <p class="custom-intro">
+              Side Quest Expeditions is a San Francisco-based
+              501(c)(3) nonprofit providing high-quality,
+              affordable outdoor education and field trips
+              for San Francisco schools.
+            </p>
+
+            <p class="custom-intro">
+              We believe meaningful outdoor experiences should
+              be accessible to every student, regardless of
+              their school's resources or their family's
+              financial circumstances. Our professionally led
+              programs bring classroom learning to life through
+              hands-on exploration, adventure, environmental
+              education, and community building.
+            </p>
 
           </div>
 
+        </div>
 
-          <div class="adventure-content">
+      </section>
 
+
+
+      <!-- THE SIDE QUEST DIFFERENCE -->
+
+      <section class="section">
+
+        <div class="section-inner">
+
+          <div class="content-panel professional-section">
 
             <div class="section-label">
-              Designed For You
+              The Side Quest Difference
+            </div>
+
+            <h2>
+              Our People Make the Difference
+            </h2>
+
+            <p>
+              Outdoor education is more than a job for our
+              instructors. It is their profession.
+            </p>
+
+            <p>
+              Our team is comprised of experienced outdoor
+              educators, expedition leaders, and wilderness
+              guides who have dedicated their careers to
+              working in the outdoors. These are industry
+              professionals whose work includes leading
+              large, multi-day wilderness expeditions,
+              educating young people, managing complex group
+              dynamics, and making sound decisions in
+              challenging outdoor environments.
+            </p>
+
+            <p>
+              Our instructors bring an average of ten years
+              of industry experience to our programs, along
+              with professional wilderness medicine
+              qualifications and relevant wilderness,
+              technical, and safety certifications.
+              Their experience informs not only how we
+              manage risk, but how we teach, build community,
+              and create meaningful educational experiences
+              for students.
+            </p>
+
+
+            <div class="experience-grid">
+
+              <div class="experience-item">
+
+                <strong>10 Years</strong>
+
+                <p>
+                  Average professional industry experience
+                  per instructor.
+                </p>
+
+              </div>
+
+
+              <div class="experience-item">
+
+                <strong>Professional Training</strong>
+
+                <p>
+                  Wilderness medicine, risk management,
+                  emergency response, and activity-specific
+                  safety qualifications.
+                </p>
+
+              </div>
+
+
+              <div class="experience-item">
+
+                <strong>Expedition Leadership</strong>
+
+                <p>
+                  Real-world experience leading multi-day
+                  wilderness expeditions and facilitating
+                  student development.
+                </p>
+
+              </div>
+
             </div>
 
 
             <h3>
-              Custom Programs
+              We Invest in People, Not Infrastructure
             </h3>
 
+            <p>
+              Our mobile programming model allows us to
+              deliver outdoor education in remarkable
+              natural settings without the substantial
+              overhead associated with maintaining a
+              permanent outdoor education campus.
+            </p>
 
             <p>
-              Custom Programs give groups the opportunity
-              to build an experience that fits their goals
-              rather than choosing from a fixed itinerary.
+              Instead, we invest in what matters most:
+              our people. We offer compensation that
+              reflects our instructors' experience,
+              qualifications, and dedication to their
+              craft, helping us attract and retain
+              exceptional outdoor education professionals
+              while keeping our programs affordable
+              for schools.
+            </p>
+
+            <p>
+              We believe affordability should never come
+              at the expense of educational quality,
+              instructor experience, or student safety.
             </p>
 
 
+            <a
+              href="about.html"
+              class="button"
+            >
+              Meet Our Team
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- FIELD TRIP PROGRAMS -->
+
+      <section class="section">
+
+        <div class="section-inner">
+
+
+          <div class="section-label">
+            Outdoor Education for Schools
+          </div>
+
+          <h2>
+            Our Field Trip Programs
+          </h2>
+
+
+          <!-- FULL-DAY FIELD TRIPS -->
+
+          <article class="adventure-card">
+
+
+            <div class="adventure-photo">
+
+              <img
+                src="highsierra.jpg"
+                alt="Mountain wilderness landscape"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+
+            <div class="adventure-content">
+
+
+              <div class="section-label">
+                Learning Through Exploration
+              </div>
+
+
+              <h3>
+                Full-Day Field Trips
+              </h3>
+
+
+              <p>
+                Professionally led outdoor learning
+                experiences in San Francisco and the
+                greater Bay Area, designed to bring
+                classroom learning into the natural world.
+              </p>
+
+
+              <p>
+                We work directly with teachers and school
+                administrators to develop engaging,
+                age-appropriate programs that reflect
+                their curriculum, educational objectives,
+                student needs, and available budget.
+              </p>
+
+
+              <h4>
+                Programs may include:
+              </h4>
+
+
+              <ul>
+
+                <li>Environmental education and ecology</li>
+                <li>Natural history and place-based learning</li>
+                <li>Hiking and outdoor exploration</li>
+                <li>Navigation and outdoor skills</li>
+                <li>Leadership and teamwork</li>
+                <li>Environmental stewardship</li>
+
+              </ul>
+
+
+              <a
+                href="contact.html"
+                class="button"
+              >
+                Plan a Full-Day Field Trip
+              </a>
+
+
+            </div>
+
+          </article>
+
+
+
+          <!-- OVERNIGHT OUTDOOR EDUCATION -->
+
+          <article class="adventure-card reverse">
+
+
+            <div class="adventure-photo">
+
+              <img
+                src="sidequestwebsitebackground.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+
+            <div class="adventure-content">
+
+
+              <div class="section-label">
+                Immersive Outdoor Learning
+              </div>
+
+
+              <h3>
+                Overnight Outdoor Education
+              </h3>
+
+
+              <p>
+                Multi-day outdoor education experiences
+                that give students the opportunity to
+                step outside their everyday routines,
+                develop independence, strengthen
+                relationships, and build a meaningful
+                connection with the natural world.
+              </p>
+
+
+              <p>
+                Our experienced expedition leaders create
+                purposeful learning environments where
+                students can challenge themselves,
+                practice responsibility, and discover
+                what they are capable of achieving
+                individually and as a community.
+              </p>
+
+
+              <h4>
+                Programs may include:
+              </h4>
+
+
+              <ul>
+
+                <li>Environmental science and ecology</li>
+                <li>Outdoor living and wilderness skills</li>
+                <li>Leadership and communication</li>
+                <li>Community building</li>
+                <li>Environmental stewardship</li>
+                <li>Personal growth and independence</li>
+
+              </ul>
+
+
+              <p>
+                Program locations, duration, and activities
+                are developed in partnership with each school
+                and are subject to availability and applicable
+                permits.
+              </p>
+
+
+              <a
+                href="contact.html"
+                class="button"
+              >
+                Plan an Overnight Program
+              </a>
+
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+
+      <!-- BUILT FOR SCHOOLS -->
+
+      <section class="section">
+
+        <div class="section-inner">
+
+
+          <div class="section-label">
+            Built With Purpose
+          </div>
+
+          <h2>
+            Built for Schools
+          </h2>
+
+
+          <div class="benefit-grid">
+
+
+            <div class="benefit-card">
+
+              <h3>
+                Affordable
+              </h3>
+
+              <p>
+                As a nonprofit organization, we prioritize
+                educational access. Our low-overhead
+                programming model allows us to work with
+                schools to develop high-quality outdoor
+                experiences that fit their budgets.
+              </p>
+
+            </div>
+
+
+            <div class="benefit-card">
+
+              <h3>
+                Professional
+              </h3>
+
+              <p>
+                Our programs are led by experienced
+                outdoor education professionals who bring
+                years of industry experience, professional
+                training, and a commitment to thoughtful
+                risk management and meaningful student
+                development.
+              </p>
+
+            </div>
+
+
+            <div class="benefit-card">
+
+              <h3>
+                Customizable
+              </h3>
+
+              <p>
+                We work directly with educators to shape
+                programs around their students' ages,
+                abilities, curriculum, educational goals,
+                school schedule, and available resources.
+              </p>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- CTA -->
+
+      <section class="section cta">
+
+        <div class="section-inner">
+
+          <div class="content-panel">
+
+            <div class="section-label">
+              Let's Get Your Students Outside
+            </div>
+
+            <h2>
+              Plan Your Next Field Trip
+            </h2>
+
             <p>
-              Depending on the group, a custom program might
-              focus on outdoor education, leadership,
-              team-building, hiking, camping, backpacking,
-              navigation, paddling, river skills, or simply
-              exploring a remarkable place together.
+              Whether you are planning a full-day field
+              trip for an individual classroom or a
+              multi-day outdoor education experience
+              for an entire grade level, we will work
+              with you to create a meaningful experience
+              that fits your school's needs and budget.
             </p>
 
-
-            <h4>
-              A custom program may include:
-            </h4>
-
-
-            <ul>
-
-              <li>Day hikes and local exploration</li>
-              <li>Camping and overnight programs</li>
-              <li>Backpacking experiences</li>
-              <li>Outdoor skills instruction</li>
-              <li>Leadership and team development</li>
-              <li>Place-based education and natural history</li>
-              <li>Programs for schools, organizations, or private groups</li>
-
-            </ul>
-
+            <p>
+              Tell us about your students, educational
+              objectives, preferred dates, and budget.
+              Together, we can develop an outdoor education
+              program that works for your school.
+            </p>
 
             <a
               href="contact.html"
               class="button"
             >
-              Start Planning
+              Request a Field Trip Quote
             </a>
 
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-
-    <!-- WHY CUSTOM -->
-
-    <section class="section">
-
-      <div class="section-inner">
-
-
-        <div class="section-label">
-          Built With Purpose
-        </div>
-
-        <h2>
-          Your Goals. Your Adventure.
-        </h2>
-
-
-        <div class="benefit-grid">
-
-
-          <div class="benefit-card">
-
-            <h3>
-              Flexible
-            </h3>
-
-            <p>
-              Programs can be shaped around your group's
-              schedule, experience level, interests, and
-              objectives.
+            <p class="mission-link">
+              Learn more about our nonprofit mission and
+              commitment to expanding outdoor education
+              access through our
+              <a href="student-trips.html" class="text-link">
+                Student Expeditions
+              </a>
+              program.
             </p>
 
           </div>
 
-
-          <div class="benefit-card">
-
-            <h3>
-              Place-Based
-            </h3>
-
-            <p>
-              We can build experiences around the landscapes
-              and public lands that best fit what your group
-              wants to explore.
-            </p>
-
-          </div>
-
-
-          <div class="benefit-card">
-
-            <h3>
-              Purposeful
-            </h3>
-
-            <p>
-              A custom program can emphasize adventure,
-              education, leadership, community, skill-building,
-              or a combination of all of them.
-            </p>
-
-          </div>
-
-
         </div>
 
+      </section>
+
+
+    </div>
+
+  </main>
+
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-content">
+
+      <div class="footer-name">
+        Side Quest Expeditions
       </div>
 
-    </section>
-
-
-
-    <!-- CTA -->
-
-    <section class="section cta">
-
-      <div class="section-inner">
-
-        <div class="content-panel">
-
-          <div class="section-label">
-            Custom Programs
-          </div>
-
-          <h2>
-            Tell Us What You Have In Mind
-          </h2>
-
-          <p>
-            Have an idea for an outdoor experience that doesn't
-            fit one of our existing programs? Get in touch and
-            tell us about your group, goals, and the kind of
-            adventure you're looking for.
-          </p>
-
-          <a
-            href="contact.html"
-            class="button"
-          >
-            Start A Conversation
-          </a>
-
-        </div>
-
+      <div class="footer-details">
+        501(c)(3) Nonprofit Organization
+        <span class="footer-divider">·</span>
+        San Francisco, California
+        <span class="footer-divider">·</span>
+        EIN: 41-2872525
       </div>
 
-    </section>
-
-
-
-    <!-- FOOTER -->
-
-    <footer class="site-footer">
-
-      <div class="footer-content">
-
-        <div class="footer-name">
-          Side Quest Expeditions
-        </div>
-
-        <div class="footer-details">
-          California Nonprofit Public Benefit Corporation
-          <span class="footer-divider">·</span>
-          San Francisco, California
-          <span class="footer-divider">·</span>
-          EIN: 41-2872525
-        </div>
-
-        <div class="footer-copyright">
-          © 2026 Side Quest Expeditions
-        </div>
-
+      <div class="footer-copyright">
+        © 2026 Side Quest Expeditions
       </div>
 
-    </footer>
+    </div>
 
-
-  </div>
+  </footer>
 
 
 
@@ -1364,9 +1759,20 @@
 
     menuToggle.addEventListener('click', () => {
 
-      navLinks.classList.toggle('open');
+      const isOpen =
+        navLinks.classList.toggle('open');
 
-      if (!navLinks.classList.contains('open')) {
+      menuToggle.setAttribute(
+        'aria-expanded',
+        isOpen ? 'true' : 'false'
+      );
+
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+      );
+
+      if (!isOpen) {
 
         programDropdown.classList.remove('mobile-open');
 
@@ -1393,6 +1799,113 @@
           'aria-expanded',
           isOpen ? 'true' : 'false'
         );
+
+      }
+
+    });
+
+
+    programDropdown.addEventListener('mouseenter', () => {
+
+      if (window.innerWidth > 650) {
+
+        programTrigger.setAttribute(
+          'aria-expanded',
+          'true'
+        );
+
+      }
+
+    });
+
+
+    programDropdown.addEventListener('mouseleave', () => {
+
+      if (
+        window.innerWidth > 650 &&
+        !programDropdown.contains(document.activeElement)
+      ) {
+
+        programTrigger.setAttribute(
+          'aria-expanded',
+          'false'
+        );
+
+      }
+
+    });
+
+
+    programDropdown.addEventListener('focusin', () => {
+
+      if (window.innerWidth > 650) {
+
+        programTrigger.setAttribute(
+          'aria-expanded',
+          'true'
+        );
+
+      }
+
+    });
+
+
+    programDropdown.addEventListener('focusout', (event) => {
+
+      if (
+        window.innerWidth > 650 &&
+        !programDropdown.contains(event.relatedTarget)
+      ) {
+
+        programTrigger.setAttribute(
+          'aria-expanded',
+          'false'
+        );
+
+      }
+
+    });
+
+
+    document.addEventListener('keydown', (event) => {
+
+      if (event.key === 'Escape') {
+
+        if (window.innerWidth <= 650) {
+
+          navLinks.classList.remove('open');
+
+          programDropdown.classList.remove('mobile-open');
+
+          menuToggle.setAttribute(
+            'aria-expanded',
+            'false'
+          );
+
+          menuToggle.setAttribute(
+            'aria-label',
+            'Open menu'
+          );
+
+          programTrigger.setAttribute(
+            'aria-expanded',
+            'false'
+          );
+
+          menuToggle.focus();
+
+        } else if (
+          programDropdown.contains(document.activeElement)
+        ) {
+
+          document.activeElement.blur();
+
+          programTrigger.setAttribute(
+            'aria-expanded',
+            'false'
+          );
+
+        }
 
       }
 
