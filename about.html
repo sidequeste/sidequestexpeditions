@@ -1,11 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Google Tag Manager -->
   <script>
@@ -13,54 +9,45 @@
       w[l]=w[l]||[];
       w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
       var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+      j=d.createElement(s),
+      dl=l!='dataLayer'?'&l='+l:'';
       j.async=true;
       j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
       f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-WHCHDWX9');
   </script>
-  <!-- End Google Tag Manager -->
 
-  <title>About Our Nonprofit &amp; Outdoor Educators | Side Quest Expeditions</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Meet the professional outdoor educators and volunteer board behind Side Quest Expeditions, a San Francisco 501(c)(3) nonprofit expanding access to meaningful outdoor education for public school students.">
+  <title>About Our Outdoor Educators & Mission | Side Quest Expeditions</title>
+
+  <meta name="description" content="Meet the experienced outdoor educators behind Side Quest Expeditions, a San Francisco nonprofit expanding access to meaningful outdoor education for public school students and under-resourced communities.">
+
+  <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://sidequestexpeditions.org/about.html">
 
-  <!-- SOCIAL SHARING -->
-
-  <meta property="og:title" content="About Side Quest Expeditions">
-  <meta property="og:description" content="Meet the people behind our nonprofit outdoor education programs for San Francisco public school students.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Side Quest Expeditions">
+  <meta property="og:title" content="About Side Quest Expeditions">
+  <meta property="og:description" content="Meet our team and discover how Side Quest Expeditions expands access to high-quality outdoor education in San Francisco.">
   <meta property="og:url" content="https://sidequestexpeditions.org/about.html">
   <meta property="og:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Side Quest Expeditions">
-  <meta name="twitter:description" content="Meet our professional outdoor educators and nonprofit leadership.">
+  <meta name="twitter:description" content="Experienced outdoor educators. Meaningful adventures. Greater access to the outdoors.">
   <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
 
-  <!-- HERO IMAGE PRELOAD -->
-
-  <link
-    rel="preload"
-    as="image"
-    href="aboutgroup-mobile-full-quality.png"
-    media="(max-width: 768px)"
-    fetchpriority="high"
-  >
-
-  <link
-    rel="preload"
-    as="image"
-    href="aboutgroup.png"
-    media="(min-width: 769px)"
-    fetchpriority="high"
-  >
+  <link rel="preload" as="image" href="aboutgroup.png" media="(min-width: 769px)">
+  <link rel="preload" as="image" href="aboutgroup-mobile-full-quality.png" media="(max-width: 768px)">
 
   <style>
 
-    /* SITE VARIABLES */
+    /* ========================================
+       SITE VARIABLES
+    ======================================== */
 
     :root {
       --green-dark: #203b28;
@@ -70,7 +57,9 @@
       --muted: #626a63;
     }
 
-    /* RESET */
+    /* ========================================
+       RESET
+    ======================================== */
 
     * {
       box-sizing: border-box;
@@ -103,11 +92,13 @@
 
     a:focus-visible,
     button:focus-visible {
-      outline: 3px solid var(--green);
+      outline: 2px solid var(--green);
       outline-offset: 4px;
     }
 
-    /* NAVIGATION */
+    /* ========================================
+       NAVIGATION
+    ======================================== */
 
     header {
       position: fixed;
@@ -183,7 +174,9 @@
       cursor: pointer;
     }
 
-    /* PROGRAMS DROPDOWN */
+    /* ========================================
+       PROGRAMS DROPDOWN
+    ======================================== */
 
     .nav-dropdown {
       position: relative;
@@ -262,7 +255,9 @@
 
     }
 
-    /* ABOUT HERO */
+    /* ========================================
+       ABOUT HERO
+    ======================================== */
 
     .about-hero {
       position: relative;
@@ -331,7 +326,9 @@
       line-height: 1.5;
     }
 
-    /* TOPOGRAPHIC BACKGROUND */
+    /* ========================================
+       TOPOGRAPHIC BACKGROUND
+    ======================================== */
 
     .topo-background {
       background-image: url("mountdarwin.jpg");
@@ -340,7 +337,9 @@
       background-repeat: repeat-y;
     }
 
-    /* GENERAL SECTIONS */
+    /* ========================================
+       GENERAL SECTIONS
+    ======================================== */
 
     .section {
       padding: 65px 7%;
@@ -374,7 +373,12 @@
       text-transform: uppercase;
     }
 
-    /* STANDALONE SECTION TITLE FADE */
+    /* ========================================
+       LOCALIZED HEADING FADE
+
+       Applied only to headings positioned
+       directly over the topographic background.
+    ======================================== */
 
     .section-heading {
       position: relative;
@@ -388,43 +392,20 @@
       content: "";
       position: absolute;
       z-index: -1;
-      top: -28px;
-      right: -40px;
-      bottom: -10px;
-      left: -40px;
+      inset: -24px -48px -4px -48px;
       background: radial-gradient(
         ellipse at center,
         rgba(245, 241, 232, .98) 0%,
-        rgba(245, 241, 232, .90) 35%,
-        rgba(245, 241, 232, .65) 55%,
-        rgba(245, 241, 232, .35) 72%,
-        rgba(245, 241, 232, .12) 86%,
-        rgba(245, 241, 232, 0) 100%
+        rgba(245, 241, 232, .95) 38%,
+        rgba(245, 241, 232, .75) 58%,
+        rgba(245, 241, 232, 0) 78%
       );
       pointer-events: none;
     }
 
-    .section-heading.has-intro {
-      max-width: 760px;
-    }
-
-    .section-heading.has-intro::before {
-      top: -35px;
-      right: -75px;
-      bottom: -15px;
-      left: -75px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(245, 241, 232, .99) 0%,
-        rgba(245, 241, 232, .97) 40%,
-        rgba(245, 241, 232, .88) 60%,
-        rgba(245, 241, 232, .55) 78%,
-        rgba(245, 241, 232, .15) 92%,
-        rgba(245, 241, 232, 0) 100%
-      );
-    }
-
-    /* STORY */
+    /* ========================================
+       OUR STORY
+    ======================================== */
 
     .story p {
       max-width: 850px;
@@ -436,13 +417,10 @@
       margin-bottom: 0;
     }
 
-    /* TEAM: BOARD AND INSTRUCTORS */
-
-    .team-intro {
-      max-width: 760px;
-      margin-bottom: 35px;
-      font-size: 17px;
-    }
+    /* ========================================
+       TEAM
+       Shared by Board + Instructors
+    ======================================== */
 
     .staff-card {
       display: grid;
@@ -497,7 +475,9 @@
       margin-bottom: 0;
     }
 
-    /* INDIVIDUAL PHOTO POSITIONING */
+    /* ========================================
+       INDIVIDUAL PHOTO POSITIONING
+    ======================================== */
 
     .geoff-card .staff-photo img {
       object-position: 35% center;
@@ -524,11 +504,27 @@
       background: rgba(245, 241, 232, .97);
     }
 
+    /* ========================================
+       INSTRUCTORS
+    ======================================== */
+
     .instructor-card .staff-photo img {
       object-position: center;
     }
 
-    /* VALUES */
+    /*
+       Individual instructor photos can be adjusted
+       later without affecting the other cards:
+
+       .james-card .staff-photo img { ... }
+       .brent-card .staff-photo img { ... }
+       .eli-card .staff-photo img { ... }
+       .anna-card .staff-photo img { ... }
+    */
+
+    /* ========================================
+       VALUES
+    ======================================== */
 
     .values-grid {
       display: grid;
@@ -553,7 +549,9 @@
       line-height: 1.55;
     }
 
-    /* FOOTER */
+    /* ========================================
+       FOOTER
+    ======================================== */
 
     .site-footer {
       width: 100%;
@@ -594,7 +592,9 @@
       opacity: .7;
     }
 
-    /* SMALL DESKTOP */
+    /* ========================================
+       SMALL DESKTOP
+    ======================================== */
 
     @media (max-width: 1250px) and (min-width: 1001px) {
 
@@ -637,7 +637,9 @@
 
     }
 
-    /* TABLET */
+    /* ========================================
+       TABLET
+    ======================================== */
 
     @media (max-width: 1000px) and (min-width: 651px) {
 
@@ -677,7 +679,9 @@
 
     }
 
-    /* MOBILE */
+    /* ========================================
+       MOBILE
+    ======================================== */
 
     @media (max-width: 650px) {
 
@@ -716,6 +720,12 @@
 
       .menu-toggle {
         display: block;
+        color: #000;
+        background: none;
+        border: none;
+        font-size: 30px;
+        line-height: 1;
+        cursor: pointer;
       }
 
       .nav-links {
@@ -868,23 +878,8 @@
         font-size: 15px;
       }
 
-      .team-intro {
-        margin-bottom: 25px;
-        font-size: 15px;
-      }
-
       .section-heading::before {
-        top: -22px;
-        right: -30px;
-        bottom: -10px;
-        left: -30px;
-      }
-
-      .section-heading.has-intro::before {
-        top: -30px;
-        right: -60px;
-        bottom: -20px;
-        left: -60px;
+        inset: -16px -28px -4px -28px;
       }
 
       /* MOBILE TEAM CARDS */
@@ -944,7 +939,9 @@
 
     }
 
-    /* SMALL PHONES */
+    /* ========================================
+       SMALL PHONES
+    ======================================== */
 
     @media (max-width: 390px) {
 
@@ -975,8 +972,6 @@
       }
 
     }
-
-    /* REDUCED MOTION ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -1009,19 +1004,15 @@
     ></iframe>
   </noscript>
 
-  <!-- End Google Tag Manager (noscript) -->
-
-  <!-- NAVIGATION -->
+  <!-- ========================================
+       NAVIGATION
+  ======================================== -->
 
   <header>
 
     <nav aria-label="Main navigation">
 
-      <a
-        href="index.html"
-        class="logo"
-        aria-label="Side Quest Expeditions home"
-      >
+      <a href="index.html" class="logo">
         <img
           src="side-quest-logo.png"
           alt="Side Quest Expeditions"
@@ -1087,7 +1078,6 @@
         <a
           href="https://www.zeffy.com/en-US/donation-form/help-launch-side-quest-expeditions"
           class="donate-btn"
-          aria-label="Donate to Side Quest Expeditions"
         >
           Donate
         </a>
@@ -1098,9 +1088,11 @@
 
   </header>
 
-  <main id="main-content">
+  <main>
 
-    <!-- ABOUT HERO -->
+    <!-- ========================================
+         ABOUT HERO
+    ======================================== -->
 
     <section class="about-hero">
 
@@ -1115,7 +1107,6 @@
           src="aboutgroup.png"
           alt=""
           class="about-hero-bg"
-          loading="eager"
           fetchpriority="high"
         >
 
@@ -1137,11 +1128,15 @@
 
     </section>
 
-    <!-- TOPOGRAPHIC BACKGROUND -->
+    <!-- ========================================
+         TOPOGRAPHIC BACKGROUND
+    ======================================== -->
 
     <div class="topo-background">
 
-      <!-- OUR STORY -->
+      <!-- ========================================
+           OUR STORY
+      ======================================== -->
 
       <section class="section story">
 
@@ -1158,35 +1153,52 @@
             </h2>
 
             <p>
-              Side Quest Expeditions is a San Francisco-based
-              501(c)(3) nonprofit created around a simple idea:
-              young people should have access to meaningful outdoor
-              experiences regardless of their family's ability to pay
-              for them.
+              We believe everyone should have access to meaningful
+              outdoor experiences. At Side Quest Expeditions, our
+              focus is on expanding that access for San Francisco
+              public school students, particularly those from
+              under-resourced communities.
             </p>
 
             <p>
-              We begin close to home, introducing students to the
-              incredible public lands and outdoor spaces surrounding
-              San Francisco. As students gain experience, confidence,
-              and outdoor skills, those opportunities grow into larger
-              adventures including camping, backpacking, rock climbing,
-              and whitewater rafting.
+              Our approach goes beyond simply getting students
+              outside. Through progressive outdoor education,
+              shared challenges, and continued mentorship, we help
+              students build practical skills, develop confidence
+              and sound judgment, and better understand themselves,
+              one another, and the natural world.
             </p>
 
             <p>
-              Our goal is not simply to take students outside. We want
-              young people to develop the skills, confidence,
-              relationships, and sense of belonging that allow them
-              to see the outdoors as a place where they belong.
+              What makes Side Quest different is our people.
+              Our instructors are career outdoor professionals
+              with an average of ten years of industry experience.
+              Their professional backgrounds include leading
+              extended wilderness expeditions, teaching technical
+              outdoor skills, managing risk, and maintaining
+              professional wilderness medicine and industry-specific
+              safety certifications.
             </p>
 
             <p>
-              Our mission is supported through charitable donations
-              and professionally led public adventures. This model
-              helps us expand access to outdoor education for
-              San Francisco public school students while reducing
-              financial barriers to participation.
+              By operating mobile programs rather than maintaining
+              expensive facilities, we keep our overhead low and
+              invest in what matters most: the quality of our
+              educators. We believe exceptional instructors deserve
+              compensation that reflects their experience,
+              expertise, and dedication to their craft. This model
+              allows us to provide high-quality, affordable outdoor
+              education without compromising the quality of our
+              programming.
+            </p>
+
+            <p>
+              As a 501(c)(3) nonprofit guided by a volunteer board,
+              we work toward a sustainable funding model through
+              charitable donations, partnerships, public adventures,
+              and school field trips, helping create more
+              opportunities for young people to experience
+              the outdoors.
             </p>
 
           </div>
@@ -1195,13 +1207,15 @@
 
       </section>
 
-      <!-- LEADERSHIP & BOARD -->
+      <!-- ========================================
+           LEADERSHIP & BOARD
+      ======================================== -->
 
       <section class="section team">
 
         <div class="section-inner">
 
-          <div class="section-heading has-intro">
+          <div class="section-heading">
 
             <div class="section-label">
               Our Team
@@ -1210,12 +1224,6 @@
             <h2>
               Leadership &amp; Board
             </h2>
-
-            <p class="team-intro">
-              Side Quest Expeditions is guided by a volunteer board
-              and experienced outdoor educators committed to expanding
-              access to meaningful outdoor experiences for young people.
-            </p>
 
           </div>
 
@@ -1357,13 +1365,15 @@
 
       </section>
 
-      <!-- INSTRUCTORS -->
+      <!-- ========================================
+           INSTRUCTORS
+      ======================================== -->
 
       <section class="section team">
 
         <div class="section-inner">
 
-          <div class="section-heading has-intro">
+          <div class="section-heading">
 
             <div class="section-label">
               Program Team
@@ -1372,19 +1382,6 @@
             <h2>
               Our Instructors
             </h2>
-
-            <p class="team-intro">
-              Our people are what make Side Quest Expeditions different.
-              Our instructors are outdoor industry professionals who bring
-              an average of ten years of professional experience to our
-              programs. Their backgrounds include multi-day wilderness
-              expedition leadership, professional wilderness medicine
-              certifications, technical outdoor skills, and wilderness
-              risk management. By operating mobile programs with low
-              overhead, we can prioritize investing in exceptional
-              educators and compensating them in a way that reflects
-              their experience and dedication to their profession.
-            </p>
 
           </div>
 
@@ -1547,7 +1544,9 @@
 
       </section>
 
-      <!-- VALUES -->
+      <!-- ========================================
+           VALUES
+      ======================================== -->
 
       <section class="section">
 
@@ -1617,7 +1616,9 @@
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- ========================================
+       FOOTER
+  ======================================== -->
 
   <footer class="site-footer">
 
@@ -1645,7 +1646,9 @@
 
   </footer>
 
-  <!-- NAVIGATION SCRIPT -->
+  <!-- ========================================
+       NAVIGATION SCRIPT
+  ======================================== -->
 
   <script>
 
@@ -1661,8 +1664,12 @@
     const programDropdown =
       document.querySelector('.nav-dropdown');
 
+    const navigation =
+      document.querySelector('nav');
+
     const mobileViewport =
       window.matchMedia('(max-width: 650px)');
+
 
     function closePrograms(suppressDesktop = false) {
 
@@ -1670,36 +1677,58 @@
 
       programDropdown.classList.toggle(
         'dropdown-closed',
-        suppressDesktop && !mobileViewport.matches
+        suppressDesktop
       );
 
-      programTrigger.setAttribute('aria-expanded', 'false');
+      programTrigger.setAttribute(
+        'aria-expanded',
+        'false'
+      );
 
     }
+
 
     function openPrograms() {
 
-      programDropdown.classList.remove('dropdown-closed');
-      programDropdown.classList.add('mobile-open');
+      programDropdown.classList.remove(
+        'dropdown-closed'
+      );
 
-      programTrigger.setAttribute('aria-expanded', 'true');
+      programDropdown.classList.add(
+        'mobile-open'
+      );
+
+      programTrigger.setAttribute(
+        'aria-expanded',
+        'true'
+      );
 
     }
+
 
     function closeMenu() {
 
       navLinks.classList.remove('open');
 
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open menu');
+      menuToggle.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      menuToggle.setAttribute(
+        'aria-label',
+        'Open menu'
+      );
 
       closePrograms();
 
     }
 
+
     menuToggle.addEventListener('click', () => {
 
-      const isOpen = navLinks.classList.toggle('open');
+      const isOpen =
+        navLinks.classList.toggle('open');
 
       menuToggle.setAttribute(
         'aria-expanded',
@@ -1717,96 +1746,135 @@
 
     });
 
+
     programTrigger.addEventListener('click', (event) => {
 
       event.preventDefault();
 
-      if (programTrigger.getAttribute('aria-expanded') === 'true') {
-        closePrograms(true);
+      const isOpen =
+        programTrigger.getAttribute('aria-expanded') === 'true';
+
+      if (isOpen) {
+        closePrograms(!mobileViewport.matches);
       } else {
         openPrograms();
       }
 
     });
 
+
     programTrigger.addEventListener('keydown', (event) => {
 
       if (event.key === ' ') {
+
         event.preventDefault();
+
         programTrigger.click();
+
       }
 
     });
+
 
     programDropdown.addEventListener('mouseenter', () => {
 
       if (!mobileViewport.matches) {
 
-        programDropdown.classList.remove('dropdown-closed');
+        programDropdown.classList.remove(
+          'dropdown-closed'
+        );
 
-        programTrigger.setAttribute('aria-expanded', 'true');
+        programTrigger.setAttribute(
+          'aria-expanded',
+          'true'
+        );
 
       }
 
     });
+
 
     programDropdown.addEventListener('mouseleave', () => {
 
-      if (!mobileViewport.matches &&
-          !programDropdown.contains(document.activeElement)) {
+      if (
+        !mobileViewport.matches &&
+        !programDropdown.contains(document.activeElement)
+      ) {
+
         closePrograms();
+
       }
 
     });
+
 
     programDropdown.addEventListener('focusin', () => {
 
-      if (!mobileViewport.matches &&
-          !programDropdown.classList.contains('dropdown-closed')) {
+      if (
+        !mobileViewport.matches &&
+        !programDropdown.classList.contains('dropdown-closed')
+      ) {
 
-        programTrigger.setAttribute('aria-expanded', 'true');
+        programTrigger.setAttribute(
+          'aria-expanded',
+          'true'
+        );
 
       }
 
     });
+
 
     programDropdown.addEventListener('focusout', (event) => {
 
       if (!programDropdown.contains(event.relatedTarget)) {
+
         closePrograms();
+
       }
 
     });
+
 
     document.addEventListener('click', (event) => {
 
-      if (!event.target.closest('nav')) {
+      if (!navigation.contains(event.target)) {
+
         closeMenu();
+
       } else if (!programDropdown.contains(event.target)) {
+
         closePrograms();
+
       }
 
     });
+
 
     document.addEventListener('keydown', (event) => {
 
-      if (event.key === 'Escape') {
+      if (event.key !== 'Escape') {
+        return;
+      }
 
-        if (programTrigger.getAttribute('aria-expanded') === 'true') {
+      if (
+        programTrigger.getAttribute('aria-expanded') === 'true'
+      ) {
 
-          closePrograms(true);
-          programTrigger.focus();
+        closePrograms(!mobileViewport.matches);
 
-        } else if (navLinks.classList.contains('open')) {
+        programTrigger.focus();
 
-          closeMenu();
-          menuToggle.focus();
+      } else if (navLinks.classList.contains('open')) {
 
-        }
+        closeMenu();
+
+        menuToggle.focus();
 
       }
 
     });
+
 
     mobileViewport.addEventListener('change', closeMenu);
 
