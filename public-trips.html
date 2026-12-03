@@ -3,19 +3,46 @@
 <html lang="en">
 <head>
 
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WHCHDWX9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore guided Bay Area hikes and whitewater guide schools with Side Quest Expeditions, a nonprofit supporting outdoor education for San Francisco public school students.">
-  <title>Public Adventures | Side Quest Expeditions</title>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WHCHDWX9');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <title>Guided Bay Area Hikes &amp; Whitewater Guide Schools | Side Quest Expeditions</title>
+
+  <meta name="description" content="Explore guided hikes at Lands End and the Marin Headlands, and youth and adult whitewater guide schools. Side Quest Expeditions is a San Francisco nonprofit supporting outdoor education for public school students.">
+
+  <link rel="canonical" href="https://sidequestexpeditions.org/public-trips.html">
+
+  <!-- SOCIAL SHARING -->
+
+  <meta property="og:title" content="Public Adventures | Side Quest Expeditions">
+  <meta property="og:description" content="Explore the Bay Area, develop outdoor skills, and help expand access to outdoor education for San Francisco public school students.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sidequestexpeditions.org/public-trips.html">
+  <meta property="og:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Public Adventures | Side Quest Expeditions">
+  <meta name="twitter:description" content="Professionally led outdoor adventures that help fund nonprofit student expeditions.">
+  <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
+
+  <link rel="preload" as="image" href="localtours.jpg" fetchpriority="high">
 
   <style>
+
     :root {
       --green-dark: #203b28;
       --green: #3f642f;
@@ -51,6 +78,12 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
     }
 
     /* NAVIGATION */
@@ -192,10 +225,22 @@
       opacity: 1;
     }
 
-    .nav-dropdown:hover .dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+    @media (min-width: 651px) {
+
+      .nav-dropdown:hover .dropdown-menu,
+      .nav-dropdown:focus-within .dropdown-menu,
+      .nav-dropdown.mobile-open .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-dropdown.dropdown-closed .dropdown-menu {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
     }
 
     /* HERO */
@@ -242,6 +287,7 @@
           rgba(0,0,0,.35) 100%
         );
       z-index: 1;
+      pointer-events: none;
     }
 
     .tours-hero::after {
@@ -329,6 +375,11 @@
 
     .public-intro + .public-intro {
       margin-top: 20px;
+    }
+
+    .public-intro a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* ADVENTURE CARDS */
@@ -564,10 +615,6 @@
         font-size: 11px;
       }
 
-      .nav-links a {
-        white-space: nowrap;
-      }
-
       .nav-links .donate-btn {
         padding: 9px 16px;
       }
@@ -592,6 +639,7 @@
         padding-left: 6%;
         padding-right: 6%;
       }
+
     }
 
     /* TABLET */
@@ -621,7 +669,6 @@
       }
 
       .nav-links a {
-        white-space: nowrap;
         padding: 8px 0;
       }
 
@@ -663,6 +710,7 @@
       .benefit-grid {
         grid-template-columns: 1fr;
       }
+
     }
 
     /* MOBILE */
@@ -674,13 +722,7 @@
       }
 
       header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
         height: 68px;
-        background: var(--cream);
-        z-index: 1000;
       }
 
       nav {
@@ -704,12 +746,6 @@
 
       .menu-toggle {
         display: block;
-        background: none;
-        border: none;
-        color: #000;
-        font-size: 30px;
-        line-height: 1;
-        cursor: pointer;
       }
 
       .nav-links {
@@ -802,6 +838,8 @@
         border-bottom: 1px solid rgba(0,0,0,.06);
       }
 
+      /* MOBILE HERO */
+
       .tours-hero {
         width: 100%;
         height: calc(100svh - 68px);
@@ -811,11 +849,6 @@
         padding: 0 24px 40px;
         align-items: flex-end;
         justify-content: flex-start;
-      }
-
-      .tours-hero-bg {
-        object-fit: cover;
-        object-position: center center;
       }
 
       .tours-hero::before {
@@ -846,6 +879,8 @@
         letter-spacing: -2px;
         max-width: 360px;
       }
+
+      /* MOBILE CONTENT */
 
       .section {
         padding: 28px 18px;
@@ -942,6 +977,7 @@
       .footer-copyright {
         font-size: 10px;
       }
+
     }
 
     /* SMALL PHONES */
@@ -970,518 +1006,636 @@
       .tours-hero h1 {
         font-size: 42px;
       }
+
+    }
+
+    /* REDUCED MOTION ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .dropdown-menu,
+      .dropdown-arrow {
+        transition: none;
+      }
+
     }
 
   </style>
+
 </head>
 
 <body>
 
+  <!-- Google Tag Manager (noscript) -->
+
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-WHCHDWX9"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+      title="Google Tag Manager"
+    ></iframe>
+  </noscript>
+
+  <!-- End Google Tag Manager (noscript) -->
+
   <!-- NAVIGATION -->
 
   <header>
-    <nav>
 
-      <a href="index.html" class="logo">
-        <img src="side-quest-logo.png" alt="Side Quest Expeditions">
+    <nav aria-label="Main navigation">
+
+      <a
+        href="index.html"
+        class="logo"
+        aria-label="Side Quest Expeditions home"
+      >
+        <img
+          src="side-quest-logo.png"
+          alt="Side Quest Expeditions"
+        >
       </a>
 
-      <button class="menu-toggle" aria-label="Open menu">
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
         ☰
       </button>
 
-      <div class="nav-links">
+      <div class="nav-links" id="main-navigation">
 
         <a href="about.html">About</a>
 
         <div class="nav-dropdown">
 
-          <a href="#" class="dropdown-trigger" aria-expanded="false">
+          <a
+            href="#"
+            class="dropdown-trigger"
+            aria-expanded="false"
+            aria-controls="programs-menu"
+          >
             Programs
-            <span class="dropdown-arrow">▾</span>
+            <span class="dropdown-arrow" aria-hidden="true">▾</span>
           </a>
 
-          <div class="dropdown-menu">
-            <a href="student-trips.html">Student Expeditions</a>
-            <a href="public-trips.html">Public Adventures</a>
-            <a href="custom-adventures.html">Custom Programs</a>
+          <div class="dropdown-menu" id="programs-menu">
+
+            <a href="student-trips.html">
+              Student Expeditions
+            </a>
+
+            <a href="public-trips.html" aria-current="page">
+              Public Adventures
+            </a>
+
+            <a href="custom-adventures.html">
+              Field Trips
+            </a>
+
           </div>
 
         </div>
 
         <a href="support.html">Support Us</a>
+
         <a href="contact.html">Contact</a>
-        <a href="support.html" class="donate-btn">Donate</a>
+
+        <a
+          href="https://www.zeffy.com/en-US/donation-form/help-launch-side-quest-expeditions"
+          class="donate-btn"
+          aria-label="Donate to Side Quest Expeditions"
+        >
+          Donate
+        </a>
 
       </div>
 
     </nav>
+
   </header>
 
-  <!-- HERO -->
+  <main id="main-content">
 
-  <section class="tours-hero">
+    <!-- HERO -->
 
-    <picture class="tours-hero-picture">
-      <img src="localtours.jpg" alt="" class="tours-hero-bg">
-    </picture>
+    <section class="tours-hero">
 
-    <div class="tours-hero-content">
-      <h1>
-        Say Yes<br>
-        To A Side Quest
-      </h1>
-    </div>
+      <picture class="tours-hero-picture">
 
-  </section>
+        <img
+          src="localtours.jpg"
+          alt=""
+          class="tours-hero-bg"
+          loading="eager"
+          fetchpriority="high"
+        >
 
-  <div class="topo-background">
+      </picture>
 
-    <!-- PUBLIC ADVENTURES INTRO -->
+      <div class="tours-hero-content">
 
-    <section class="section">
+        <h1>
+          Say Yes<br>
+          To A Side Quest
+        </h1>
 
-      <div class="section-inner">
+      </div>
 
-        <div class="content-panel">
+    </section>
 
-          <div class="section-label">
-            Public Adventures
+    <div class="topo-background">
+
+      <!-- PUBLIC ADVENTURES INTRO -->
+
+      <section class="section">
+
+        <div class="section-inner">
+
+          <div class="content-panel">
+
+            <div class="section-label">
+              Public Adventures
+            </div>
+
+            <h2>
+              Your Side Quest Starts Here.
+            </h2>
+
+            <p class="public-intro">
+              Side Quest Public Adventures are opportunities to
+              explore, learn, and try something new outside.
+              Hike the coast in San Francisco, explore the Marin
+              Headlands, or take the guide's seat on the American River.
+            </p>
+
+            <p class="public-intro">
+              Some adventures are about discovering a place.
+              Others are about developing a new skill. All of them
+              are professionally led outdoor experiences—and revenue
+              from Public Adventures helps fund
+              <a href="student-trips.html">Side Quest Student Expeditions</a>
+              for San Francisco public school students.
+            </p>
+
+            <p class="public-intro">
+              As a San Francisco-based 501(c)(3) nonprofit,
+              Side Quest Expeditions offers public programming
+              as part of a sustainable funding model that helps
+              reduce financial barriers to outdoor education
+              for young people.
+            </p>
+
           </div>
 
-          <h2>
-            Your Side Quest Starts Here.
+        </div>
+
+      </section>
+
+      <!-- LOCAL ADVENTURES -->
+
+      <section class="section" aria-labelledby="bay-area-adventures">
+
+        <div class="section-inner">
+
+          <div class="section-label">
+            Explore Close To Home
+          </div>
+
+          <h2 id="bay-area-adventures">
+            Guided Bay Area Adventures
           </h2>
 
-          <p class="public-intro">
-            Side Quest Public Adventures are opportunities to
-            explore, learn, and try something new outside.
-            Hike the coast in San Francisco, explore the Marin
-            Headlands, or take the guide's seat on the American River.
-          </p>
+          <div class="adventure-list">
 
-          <p class="public-intro">
-            Some adventures are about discovering a place.
-            Others are about developing a new skill. All of them
-            are professionally led outdoor experiences—and revenue
-            from Public Adventures helps fund Side Quest Student
-            Expeditions for San Francisco public school students.
-          </p>
+            <!-- LANDS END -->
 
-        </div>
+            <article class="adventure-card">
 
-      </div>
+              <div class="adventure-photo">
 
-    </section>
-
-    <!-- LOCAL ADVENTURES -->
-
-    <section class="section">
-
-      <div class="section-inner">
-
-        <div class="section-label">
-          Explore Close To Home
-        </div>
-
-        <h2>
-          Guided Bay Area Adventures
-        </h2>
-
-        <div class="adventure-list">
-
-          <!-- LANDS END -->
-
-          <article class="adventure-card">
-
-            <div class="adventure-photo">
-              <img
-                src="landsend.jpg"
-                alt="Lands End coastline in San Francisco"
-                loading="lazy"
-              >
-            </div>
-
-            <div class="adventure-content">
-
-              <div class="section-label">
-                San Francisco
-              </div>
-
-              <h3>Lands End</h3>
-
-              <p>
-                Explore one of San Francisco's most dramatic
-                coastal landscapes along the cliffs and trails
-                of Lands End.
-              </p>
-
-              <p>
-                This guided experience combines sweeping views
-                of the Pacific Ocean and Golden Gate with local
-                ecology, history, and the stories that shape
-                this remarkable coastline.
-              </p>
-
-              <div class="tour-meta">
-
-                <div class="tour-meta-item">
-                  <strong>Location</strong>
-                  <span>San Francisco</span>
-                </div>
-
-                <div class="tour-meta-item">
-                  <strong>Experience</strong>
-                  <span>Coastal Hiking</span>
-                </div>
-
-                <div class="tour-meta-item">
-                  <strong>Difficulty</strong>
-                  <span>Moderate</span>
-                </div>
-
-                <div class="tour-meta-item">
-                  <strong>Best For</strong>
-                  <span>Visitors &amp; Locals</span>
-                </div>
+                <img
+                  src="landsend.jpg"
+                  alt="Lands End coastline in San Francisco"
+                  loading="lazy"
+                  decoding="async"
+                >
 
               </div>
 
-              <a href="contact.html" class="button">
-                Ask About This Adventure
-              </a>
+              <div class="adventure-content">
 
-            </div>
-
-          </article>
-
-          <!-- MARIN HEADLANDS -->
-
-          <article class="adventure-card">
-
-            <div class="adventure-photo">
-              <img
-                src="marinheadlands.jpg"
-                alt="Marin Headlands"
-                loading="lazy"
-              >
-            </div>
-
-            <div class="adventure-content">
-
-              <div class="section-label">
-                Golden Gate National Recreation Area
-              </div>
-
-              <h3>Marin Headlands</h3>
-
-              <p>
-                Cross the Golden Gate and step into the rugged
-                hills, coastal trails, and expansive viewpoints
-                of the Marin Headlands.
-              </p>
-
-              <p>
-                Explore the natural and human history of this
-                extraordinary landscape while taking in some
-                of the Bay Area's most iconic views.
-              </p>
-
-              <div class="tour-meta">
-
-                <div class="tour-meta-item">
-                  <strong>Location</strong>
-                  <span>Marin County</span>
+                <div class="section-label">
+                  San Francisco
                 </div>
 
-                <div class="tour-meta-item">
-                  <strong>Experience</strong>
-                  <span>Hiking &amp; Exploration</span>
+                <h3>Lands End</h3>
+
+                <p>
+                  Explore one of San Francisco's most dramatic
+                  coastal landscapes along the cliffs and trails
+                  of Lands End.
+                </p>
+
+                <p>
+                  This guided experience combines sweeping views
+                  of the Pacific Ocean and Golden Gate with local
+                  ecology, history, and the stories that shape
+                  this remarkable coastline.
+                </p>
+
+                <div class="tour-meta">
+
+                  <div class="tour-meta-item">
+                    <strong>Location</strong>
+                    <span>San Francisco</span>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <strong>Experience</strong>
+                    <span>Coastal Hiking</span>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <strong>Difficulty</strong>
+                    <span>Moderate</span>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <strong>Best For</strong>
+                    <span>Visitors &amp; Locals</span>
+                  </div>
+
                 </div>
 
-                <div class="tour-meta-item">
-                  <strong>Difficulty</strong>
-                  <span>Moderate</span>
+                <a
+                  href="contact.html"
+                  class="button"
+                  aria-label="Ask about the Lands End guided hike"
+                >
+                  Ask About This Adventure
+                </a>
+
+              </div>
+
+            </article>
+
+            <!-- MARIN HEADLANDS -->
+
+            <article class="adventure-card">
+
+              <div class="adventure-photo">
+
+                <img
+                  src="marinheadlands.jpg"
+                  alt="Coastal landscape of the Marin Headlands"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </div>
+
+              <div class="adventure-content">
+
+                <div class="section-label">
+                  Golden Gate National Recreation Area
                 </div>
 
-                <div class="tour-meta-item">
-                  <strong>Highlights</strong>
-                  <span>Coast, History &amp; Views</span>
+                <h3>Marin Headlands</h3>
+
+                <p>
+                  Cross the Golden Gate and step into the rugged
+                  hills, coastal trails, and expansive viewpoints
+                  of the Marin Headlands.
+                </p>
+
+                <p>
+                  Explore the natural and human history of this
+                  extraordinary landscape while taking in some
+                  of the Bay Area's most iconic views.
+                </p>
+
+                <div class="tour-meta">
+
+                  <div class="tour-meta-item">
+                    <strong>Location</strong>
+                    <span>Marin County</span>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <strong>Experience</strong>
+                    <span>Hiking &amp; Exploration</span>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <strong>Difficulty</strong>
+                    <span>Moderate</span>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <strong>Highlights</strong>
+                    <span>Coast, History &amp; Views</span>
+                  </div>
+
                 </div>
 
+                <a
+                  href="contact.html"
+                  class="button"
+                  aria-label="Ask about the Marin Headlands guided hike"
+                >
+                  Ask About This Adventure
+                </a>
+
               </div>
 
-              <a href="contact.html" class="button">
-                Ask About This Adventure
-              </a>
-
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- WHITEWATER PROGRAMS -->
-
-    <section class="section">
-
-      <div class="section-inner">
-
-        <div class="section-label">
-          Whitewater Adventures
-        </div>
-
-        <h2>
-          Take The Guide's Seat
-        </h2>
-
-        <div class="adventure-list">
-
-          <!-- YOUTH GUIDE SCHOOL -->
-
-          <article class="adventure-card">
-
-            <div class="adventure-photo">
-              <img
-                src="whitewaterguideschool.JPG"
-                alt="Youth Whitewater Guide School"
-                loading="lazy"
-              >
-            </div>
-
-            <div class="adventure-content">
-
-              <div class="section-label">
-                Youth Program
-              </div>
-
-              <h3>Youth Guide School</h3>
-
-              <div class="age-label">
-                Ages 10–17
-              </div>
-
-              <p>
-                A youth-focused introduction to whitewater
-                rafting and guide skills designed to build
-                confidence, teamwork, leadership, and comfort
-                on the river.
-              </p>
-
-              <p>
-                Participants learn through active practice both
-                on and around the water while developing an
-                understanding of how rafting teams communicate,
-                make decisions, and work together.
-              </p>
-
-              <h4>Participants May Explore:</h4>
-
-              <ul>
-                <li>Rafting fundamentals and paddle commands</li>
-                <li>River terminology and awareness</li>
-                <li>Boat control and basic maneuvering</li>
-                <li>Team communication</li>
-                <li>River safety concepts</li>
-                <li>Leadership and decision-making</li>
-              </ul>
-
-              <a href="contact.html" class="button">
-                Ask About Youth Guide School
-              </a>
-
-            </div>
-
-          </article>
-
-          <!-- ADULT GUIDE SCHOOL -->
-
-          <article class="adventure-card">
-
-            <div class="adventure-photo">
-              <img
-                src="adultguideschool.JPG"
-                alt="Adult Whitewater Guide School"
-                loading="lazy"
-              >
-            </div>
-
-            <div class="adventure-content">
-
-              <div class="section-label">
-                Adult Program
-              </div>
-
-              <h3>Adult Guide School</h3>
-
-              <div class="age-label">
-                Ages 18+
-              </div>
-
-              <p>
-                A hands-on introduction to the technical,
-                leadership, and decision-making skills involved
-                in guiding a paddle raft through moving water.
-              </p>
-
-              <p>
-                The course is designed for adults who want to
-                become stronger river runners, learn the
-                fundamentals of raft guiding, or gain a deeper
-                understanding of whitewater systems.
-              </p>
-
-              <h4>Participants May Explore:</h4>
-
-              <ul>
-                <li>Paddle raft guiding fundamentals</li>
-                <li>Boat angles and river positioning</li>
-                <li>Reading current and identifying hazards</li>
-                <li>Paddle commands and crew management</li>
-                <li>River communication</li>
-                <li>Basic rescue and safety concepts</li>
-              </ul>
-
-              <a href="contact.html" class="button">
-                Ask About Adult Guide School
-              </a>
-
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- THE SIDE QUEST DIFFERENCE -->
-
-    <section class="section">
-
-      <div class="section-inner">
-
-        <div class="section-label">
-          The Side Quest Difference
-        </div>
-
-        <h2>Adventure With Purpose</h2>
-
-        <div class="benefit-grid">
-
-          <div class="benefit-card">
-
-            <h3>Explore</h3>
-
-            <p>
-              Experience remarkable trails, forests, coastlines,
-              rivers, and public lands with experienced outdoor
-              professionals.
-            </p>
-
-          </div>
-
-          <div class="benefit-card">
-
-            <h3>Learn</h3>
-
-            <p>
-              Our adventures go beyond simply getting outside.
-              Depending on the experience, you'll learn about the
-              landscape, its story, or the technical skills needed
-              to move through it.
-            </p>
-
-          </div>
-
-          <div class="benefit-card">
-
-            <h3>Give Back</h3>
-
-            <p>
-              Revenue generated through Public Adventures helps
-              fund professionally led outdoor education for
-              San Francisco public school students.
-            </p>
+            </article>
 
           </div>
 
         </div>
 
-      </div>
+      </section>
 
-    </section>
+      <!-- WHITEWATER PROGRAMS -->
 
-    <!-- CTA -->
+      <section class="section" aria-labelledby="whitewater-programs">
 
-    <section class="section cta">
-
-      <div class="section-inner">
-
-        <div class="content-panel">
+        <div class="section-inner">
 
           <div class="section-label">
-            Plan Your Side Quest
+            Whitewater Adventures
           </div>
 
-          <h2>What Will You Say Yes To?</h2>
+          <h2 id="whitewater-programs">
+            Take The Guide's Seat
+          </h2>
 
-          <p>
-            Whether you're looking for a guided hike or the chance
-            to learn how to run a raft, we'll help you find the
-            right Side Quest.
-          </p>
+          <div class="adventure-list">
 
-          <a href="contact.html" class="button">
-            Contact Side Quest
-          </a>
+            <!-- YOUTH GUIDE SCHOOL -->
+
+            <article class="adventure-card">
+
+              <div class="adventure-photo">
+
+                <img
+                  src="whitewaterguideschool.JPG"
+                  alt="Youth Whitewater Guide School"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </div>
+
+              <div class="adventure-content">
+
+                <div class="section-label">
+                  Youth Program
+                </div>
+
+                <h3>Youth Guide School</h3>
+
+                <div class="age-label">
+                  Ages 10–17
+                </div>
+
+                <p>
+                  A youth-focused introduction to whitewater
+                  rafting and guide skills designed to build
+                  confidence, teamwork, leadership, and comfort
+                  on the river.
+                </p>
+
+                <p>
+                  Participants learn through active practice both
+                  on and around the water while developing an
+                  understanding of how rafting teams communicate,
+                  make decisions, and work together.
+                </p>
+
+                <h4>Participants May Explore:</h4>
+
+                <ul>
+                  <li>Rafting fundamentals and paddle commands</li>
+                  <li>River terminology and awareness</li>
+                  <li>Boat control and basic maneuvering</li>
+                  <li>Team communication</li>
+                  <li>River safety concepts</li>
+                  <li>Leadership and decision-making</li>
+                </ul>
+
+                <a href="contact.html" class="button">
+                  Ask About Youth Guide School
+                </a>
+
+              </div>
+
+            </article>
+
+            <!-- ADULT GUIDE SCHOOL -->
+
+            <article class="adventure-card">
+
+              <div class="adventure-photo">
+
+                <img
+                  src="adultguideschool.JPG"
+                  alt="Adult Whitewater Guide School"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </div>
+
+              <div class="adventure-content">
+
+                <div class="section-label">
+                  Adult Program
+                </div>
+
+                <h3>Adult Guide School</h3>
+
+                <div class="age-label">
+                  Ages 18+
+                </div>
+
+                <p>
+                  A hands-on introduction to the technical,
+                  leadership, and decision-making skills involved
+                  in guiding a paddle raft through moving water.
+                </p>
+
+                <p>
+                  The course is designed for adults who want to
+                  become stronger river runners, learn the
+                  fundamentals of raft guiding, or gain a deeper
+                  understanding of whitewater systems.
+                </p>
+
+                <h4>Participants May Explore:</h4>
+
+                <ul>
+                  <li>Paddle raft guiding fundamentals</li>
+                  <li>Boat angles and river positioning</li>
+                  <li>Reading current and identifying hazards</li>
+                  <li>Paddle commands and crew management</li>
+                  <li>River communication</li>
+                  <li>Basic rescue and safety concepts</li>
+                </ul>
+
+                <a href="contact.html" class="button">
+                  Ask About Adult Guide School
+                </a>
+
+              </div>
+
+            </article>
+
+          </div>
 
         </div>
+
+      </section>
+
+      <!-- THE SIDE QUEST DIFFERENCE -->
+
+      <section class="section" aria-labelledby="side-quest-difference">
+
+        <div class="section-inner">
+
+          <div class="section-label">
+            The Side Quest Difference
+          </div>
+
+          <h2 id="side-quest-difference">
+            Adventure With Purpose
+          </h2>
+
+          <div class="benefit-grid">
+
+            <div class="benefit-card">
+
+              <h3>Explore</h3>
+
+              <p>
+                Experience remarkable trails, forests, coastlines,
+                rivers, and public lands with experienced outdoor
+                professionals.
+              </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+              <h3>Learn</h3>
+
+              <p>
+                Our adventures go beyond simply getting outside.
+                Depending on the experience, you'll learn about the
+                landscape, its story, or the technical skills needed
+                to move through it.
+              </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+              <h3>Give Back</h3>
+
+              <p>
+                Revenue generated through Public Adventures helps
+                fund professionally led outdoor education for
+                San Francisco public school students.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- CTA -->
+
+      <section class="section cta">
+
+        <div class="section-inner">
+
+          <div class="content-panel">
+
+            <div class="section-label">
+              Plan Your Side Quest
+            </div>
+
+            <h2>What Will You Say Yes To?</h2>
+
+            <p>
+              Whether you're looking for a guided hike or the chance
+              to learn how to run a raft, we'll help you find the
+              right Side Quest.
+            </p>
+
+            <a href="contact.html" class="button">
+              Contact Side Quest
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-content">
+
+      <div class="footer-name">
+        Side Quest Expeditions
+      </div>
+
+      <div class="footer-details">
+
+        501(c)(3) Nonprofit Organization
+
+        <span class="footer-divider">·</span>
+
+        California Nonprofit Public Benefit Corporation
+
+        <span class="footer-divider">·</span>
+
+        San Francisco, California
+
+        <span class="footer-divider">·</span>
+
+        EIN: 41-2872525
 
       </div>
 
-    </section>
-
-    <!-- FOOTER -->
-
-    <footer class="site-footer">
-
-      <div class="footer-content">
-
-        <div class="footer-name">
-          Side Quest Expeditions
-        </div>
-
-        <div class="footer-details">
-
-          California Nonprofit Public Benefit Corporation
-
-          <span class="footer-divider">·</span>
-
-          San Francisco, California
-
-          <span class="footer-divider">·</span>
-
-          EIN: 41-2872525
-
-        </div>
-
-        <div class="footer-copyright">
-          © 2026 Side Quest Expeditions
-        </div>
-
+      <div class="footer-copyright">
+        © 2026 Side Quest Expeditions
       </div>
 
-    </footer>
+    </div>
 
-  </div>
+  </footer>
 
-  <!-- MOBILE MENU SCRIPT -->
+  <!-- NAVIGATION SCRIPT -->
 
   <script>
 
@@ -1497,19 +1651,58 @@
     const programDropdown =
       document.querySelector('.nav-dropdown');
 
+    const mobileViewport =
+      window.matchMedia('(max-width: 650px)');
+
+    function closePrograms(suppressDesktop = false) {
+
+      programDropdown.classList.remove('mobile-open');
+
+      programDropdown.classList.toggle(
+        'dropdown-closed',
+        suppressDesktop && !mobileViewport.matches
+      );
+
+      programTrigger.setAttribute('aria-expanded', 'false');
+
+    }
+
+    function openPrograms() {
+
+      programDropdown.classList.remove('dropdown-closed');
+      programDropdown.classList.add('mobile-open');
+
+      programTrigger.setAttribute('aria-expanded', 'true');
+
+    }
+
+    function closeMenu() {
+
+      navLinks.classList.remove('open');
+
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+
+      closePrograms();
+
+    }
+
     menuToggle.addEventListener('click', () => {
 
-      navLinks.classList.toggle('open');
+      const isOpen = navLinks.classList.toggle('open');
 
-      if (!navLinks.classList.contains('open')) {
+      menuToggle.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+      );
 
-        programDropdown.classList.remove('mobile-open');
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+      );
 
-        programTrigger.setAttribute(
-          'aria-expanded',
-          'false'
-        );
-
+      if (!isOpen) {
+        closePrograms();
       }
 
     });
@@ -1518,19 +1711,94 @@
 
       event.preventDefault();
 
-      if (window.innerWidth <= 650) {
+      if (programTrigger.getAttribute('aria-expanded') === 'true') {
+        closePrograms(true);
+      } else {
+        openPrograms();
+      }
 
-        const isOpen =
-          programDropdown.classList.toggle('mobile-open');
+    });
 
-        programTrigger.setAttribute(
-          'aria-expanded',
-          isOpen ? 'true' : 'false'
-        );
+    programTrigger.addEventListener('keydown', (event) => {
+
+      if (event.key === ' ') {
+        event.preventDefault();
+        programTrigger.click();
+      }
+
+    });
+
+    programDropdown.addEventListener('mouseenter', () => {
+
+      if (!mobileViewport.matches) {
+
+        programDropdown.classList.remove('dropdown-closed');
+
+        programTrigger.setAttribute('aria-expanded', 'true');
 
       }
 
     });
+
+    programDropdown.addEventListener('mouseleave', () => {
+
+      if (!mobileViewport.matches &&
+          !programDropdown.contains(document.activeElement)) {
+        closePrograms();
+      }
+
+    });
+
+    programDropdown.addEventListener('focusin', () => {
+
+      if (!mobileViewport.matches &&
+          !programDropdown.classList.contains('dropdown-closed')) {
+
+        programTrigger.setAttribute('aria-expanded', 'true');
+
+      }
+
+    });
+
+    programDropdown.addEventListener('focusout', (event) => {
+
+      if (!programDropdown.contains(event.relatedTarget)) {
+        closePrograms();
+      }
+
+    });
+
+    document.addEventListener('click', (event) => {
+
+      if (!event.target.closest('nav')) {
+        closeMenu();
+      } else if (!programDropdown.contains(event.target)) {
+        closePrograms();
+      }
+
+    });
+
+    document.addEventListener('keydown', (event) => {
+
+      if (event.key === 'Escape') {
+
+        if (programTrigger.getAttribute('aria-expanded') === 'true') {
+
+          closePrograms(true);
+          programTrigger.focus();
+
+        } else if (navLinks.classList.contains('open')) {
+
+          closeMenu();
+          menuToggle.focus();
+
+        }
+
+      }
+
+    });
+
+    mobileViewport.addEventListener('change', closeMenu);
 
   </script>
 
