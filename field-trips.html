@@ -1,1 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WHCHDWX9');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <title>School Field Trips &amp; Outdoor Education in San Francisco | Side Quest Expeditions</title>
+
+  <meta name="description" content="Collaborate with professional outdoor educators to create full-day school field trips and overnight outdoor education programs that support California educational standards, classroom community, and student development.">
+
+  <link rel="canonical" href="https://sidequestexpeditions.org/field-trips.html">
+
+  <!-- SOCIAL SHARING -->
+
+  <meta property="og:title" content="School Field Trips | Side Quest Expeditions">
+  <meta property="og:description" content="Meaningful outdoor education created in partnership with San Francisco teachers and schools. Explore full-day field trips and overnight programs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sidequestexpeditions.org/field-trips.html">
+  <meta property="og:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="School Field Trips | Side Quest Expeditions">
+  <meta name="twitter:description" content="Connecting schools and professional outdoor educators to create meaningful learning experiences beyond the classroom.">
+  <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
+
+  <link rel="preload" as="image" href="sidequestwebsitebackground.jpg" fetchpriority="high">
+
+  <style>
+
+    :root {
+      --green-dark: #203b28;
+      --green: #3f642f;
+      --cream: #f5f1e8;
+      --text: #172019;
+      --muted: #626a63;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      padding-top: 72px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 72px;
+      z-index: 1000;
+      background: var(--cream);
+    }
+
+    nav {
+      width: 100%;
+      height: 72px;
+      padding: 6px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 185px;
+      height: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #000;
+    }
+
+    .nav-links a {
+      padding: 10px 0;
+      white-space: nowrap;
+      color: #000;
+    }
+
+    .nav-links a:hover {
+      opacity: .6;
+    }
+
+    .nav-links .donate-btn {
+      background: #000;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 4px;
+    }
+
+    .nav-links .donate-btn:hover {
+      background: #222;
+      color: #fff;
+      opacity: 1;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #000;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* PROGRAMS DROPDOWN */
+
+    .nav-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-dropdown::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: -10px;
+      width: calc(100% + 20px);
+      height: 12px;
+    }
+
+    .dropdown-trigger {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-arrow {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 230px;
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 8px 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,.16);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity .15s ease,
+        visibility .15s ease;
+      z-index: 2000;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      width: 100%;
+      padding: 11px 18px;
+      color: #000;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(0,0,0,.06);
+      opacity: 1;
+    }
+
+    @media (min-width: 651px) {
+
+      .nav-dropdown:hover .dropdown-menu,
+      .nav-dropdown:focus-within .dropdown-menu,
+      .nav-dropdown.mobile-open .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-dropdown.dropdown-closed .dropdown-menu {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+    }
+
+    /* FIELD TRIPS HERO */
+
+    .custom-hero {
+      width: 100%;
+      height: calc(100vh - 72px);
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 40px 5%;
+      color: white;
+      overflow: hidden;
+    }
+
+    .custom-hero-picture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+
+    .custom-hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .custom-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0,0,0,.04) 0%,
+          rgba(0,0,0,.08) 45%,
+          rgba(0,0,0,.42) 100%
+        );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .custom-hero::after {
+      content: "";
+      position: absolute;
+      left: -5%;
+      right: -5%;
+      bottom: -70px;
+      height: 170px;
+      background: rgba(255,255,255,.035);
+      transform: rotate(-2deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .custom-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 470px;
+      text-align: left;
+      margin-left: auto;
+      margin-right: -1%;
+      transform: translate(25px, 40px);
+    }
+
+    .custom-hero h1 {
+      font-size: clamp(40px, 4.5vw, 64px);
+      line-height: .92;
+      text-transform: uppercase;
+      letter-spacing: -3px;
+      margin-bottom: 25px;
+    }
+
+    .custom-hero p {
+      font-size: 15px;
+      max-width: 470px;
+      line-height: 1.5;
+    }
+
+    /* TOPOGRAPHIC BACKGROUND */
+
+    .topo-background {
+      background-image: url("mountdarwin.jpg");
+      background-size: 100% auto;
+      background-position: center top;
+      background-repeat: repeat-y;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      padding: 65px 7%;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .content-panel {
+      background: rgba(245,241,232,.96);
+      border-radius: 6px;
+      padding: 48px;
+    }
+
+    .section-label {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: var(--green-dark);
+      font-size: 36px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      line-height: 1.1;
+    }
+
+    /* LOCALIZED HEADING FADE */
+
+    .section-heading {
+      position: relative;
+      isolation: isolate;
+      display: flow-root;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .section-heading::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -24px -48px -4px -48px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(245,241,232,.98) 0%,
+        rgba(245,241,232,.95) 38%,
+        rgba(245,241,232,.75) 58%,
+        rgba(245,241,232,0) 78%
+      );
+      pointer-events: none;
+    }
+
+    /* INTRO */
+
+    .custom-intro {
+      font-size: 22px;
+      line-height: 1.55;
+      max-width: 900px;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .custom-intro + .custom-intro {
+      margin-top: 20px;
+    }
+
+    /* FIELD TRIP PROGRAMS */
+
+    .adventure-card {
+      background: rgba(245,241,232,.97);
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      min-height: 420px;
+    }
+
+    .adventure-card + .adventure-card {
+      margin-top: 28px;
+    }
+
+    .adventure-photo {
+      min-height: 420px;
+      overflow: hidden;
+    }
+
+    .adventure-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .adventure-content {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .adventure-content h3 {
+      color: var(--green-dark);
+      text-transform: uppercase;
+      font-size: 30px;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .adventure-content p {
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .adventure-content h4 {
+      color: var(--green-dark);
+      text-transform: uppercase;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .adventure-content ul {
+      padding-left: 20px;
+      margin-bottom: 22px;
+    }
+
+    .adventure-content li {
+      margin-bottom: 6px;
+    }
+
+    .button {
+      display: inline-block;
+      align-self: flex-start;
+      background: #000;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .button:hover {
+      background: #222;
+    }
+
+    @media (min-width: 1001px) {
+
+      .adventure-card.reverse {
+        grid-template-columns: 1fr 1.05fr;
+      }
+
+      .adventure-card.reverse .adventure-photo {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .adventure-card.reverse .adventure-content {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+    }
+
+    /* THE SIDE QUEST DIFFERENCE */
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .benefit-card {
+      background: rgba(245,241,232,.97);
+      border-radius: 6px;
+      padding: 30px;
+    }
+
+    .benefit-card h3 {
+      color: var(--green-dark);
+      text-transform: uppercase;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .benefit-card p {
+      font-size: 15px;
+    }
+
+    /* CTA */
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta .content-panel {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: 0 auto 25px;
+      font-size: 18px;
+    }
+
+    .text-link {
+      color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .mission-link {
+      margin-top: 25px;
+      font-size: 14px !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      width: 100%;
+      margin-top: 0;
+      padding: 34px 7% 30px;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    .footer-content {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-name {
+      margin-bottom: 8px;
+      color: var(--green-dark);
+      font-size: 17px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-details {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .footer-divider {
+      margin: 0 7px;
+    }
+
+    .footer-copyright {
+      margin-top: 8px;
+      font-size: 11px;
+      opacity: .7;
+    }
+
+    /* SMALL DESKTOP */
+
+    @media (max-width: 1250px) and (min-width: 1001px) {
+
+      nav {
+        height: 72px;
+        padding: 6px 3%;
+        gap: 18px;
+      }
+
+      .logo img {
+        width: 170px;
+      }
+
+      .nav-links {
+        gap: 17px;
+        font-size: 11px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+      }
+
+      .nav-links .donate-btn {
+        padding: 9px 16px;
+      }
+
+      .custom-hero {
+        height: calc(100vh - 72px);
+        min-height: 0;
+        padding: 90px 4% 35px;
+      }
+
+      .custom-hero-content {
+        max-width: 380px;
+        margin-right: 1%;
+        transform: translate(20px,45px);
+      }
+
+      .custom-hero h1 {
+        font-size: clamp(38px,4.2vw,48px);
+        line-height: .92;
+        letter-spacing: -2px;
+        margin-bottom: 18px;
+      }
+
+      .custom-hero p {
+        font-size: 13px;
+      }
+
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1000px) and (min-width: 651px) {
+
+      nav {
+        height: 72px;
+        min-height: 0;
+        padding: 6px 4%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .logo img {
+        width: 150px;
+        max-width: none;
+      }
+
+      .nav-links {
+        flex: 1;
+        justify-content: flex-end;
+        gap: 13px;
+        font-size: 10px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        padding: 8px 0;
+      }
+
+      .nav-links .donate-btn {
+        padding: 9px 14px;
+      }
+
+      .custom-hero {
+        width: 100%;
+        height: calc(100vh - 72px);
+        min-height: 0;
+        aspect-ratio: auto;
+        padding: 90px 5% 35px;
+        align-items: center;
+      }
+
+      .custom-hero-content {
+        width: 42%;
+        max-width: 390px;
+        margin-left: auto;
+        margin-right: 0;
+        transform: none;
+      }
+
+      .adventure-card {
+        grid-template-columns: 1fr;
+      }
+
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 650px) {
+
+      body {
+        padding-top: 68px;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 68px;
+        background: var(--cream);
+        z-index: 1000;
+      }
+
+      nav {
+        height: 68px;
+        min-height: 0;
+        padding: 6px 18px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        width: auto;
+      }
+
+      .logo img {
+        width: 155px;
+        max-width: 58vw;
+        height: auto;
+      }
+
+      .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #000;
+        font-size: 30px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      /* MOBILE NAV */
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 18px 18px;
+        color: #000;
+        box-shadow: 0 8px 15px rgba(0,0,0,.12);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        color: #000;
+        padding: 12px 8px;
+        font-size: 13px;
+        border-bottom: 1px solid rgba(0,0,0,.08);
+      }
+
+      .nav-links .donate-btn {
+        background: #000;
+        color: #fff;
+        text-align: center;
+        margin-top: 10px;
+        padding: 12px 16px;
+        border-bottom: none;
+      }
+
+      /* MOBILE PROGRAMS DROPDOWN */
+
+      .nav-dropdown {
+        display: block;
+        width: 100%;
+      }
+
+      .nav-dropdown::after {
+        display: none;
+      }
+
+      .dropdown-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-arrow {
+        transition: transform .2s ease;
+      }
+
+      .dropdown-menu {
+        position: static;
+        top: auto;
+        left: auto;
+        transform: none;
+        display: none;
+        width: 100%;
+        min-width: 0;
+        padding: 4px 0 8px 14px;
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-dropdown.mobile-open .dropdown-menu {
+        display: block;
+      }
+
+      .nav-dropdown.mobile-open .dropdown-arrow {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-menu a {
+        display: block;
+        width: 100%;
+        padding: 10px 8px;
+        color: #000;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: none;
+        border-bottom: 1px solid rgba(0,0,0,.06);
+      }
+
+      /* MOBILE HERO */
+
+      .custom-hero {
+        width: 100%;
+        height: calc(100svh - 68px);
+        min-height: 0;
+        aspect-ratio: auto;
+        margin-top: 0;
+        padding: 0 24px 40px;
+        align-items: flex-end;
+        justify-content: flex-start;
+      }
+
+      .custom-hero-bg {
+        object-fit: cover;
+        object-position: 42% center;
+      }
+
+      .custom-hero::before {
+        background:
+          linear-gradient(
+            180deg,
+            rgba(0,0,0,.02) 20%,
+            rgba(0,0,0,.12) 48%,
+            rgba(0,0,0,.58) 100%
+          );
+      }
+
+      .custom-hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        transform: none;
+        text-align: left;
+        color: white;
+      }
+
+      .custom-hero h1 {
+        font-size: 48px;
+        line-height: .9;
+        letter-spacing: -2px;
+        margin-bottom: 16px;
+      }
+
+      .custom-hero p {
+        font-size: 16px;
+        max-width: 340px;
+      }
+
+      /* MOBILE CONTENT */
+
+      .section {
+        padding: 28px 18px;
+      }
+
+      .section-inner,
+      .content-panel,
+      .adventure-card,
+      .benefit-grid,
+      .benefit-card {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .content-panel {
+        padding: 26px 22px;
+      }
+
+      h2 {
+        font-size: 27px;
+        margin-bottom: 18px;
+      }
+
+      .section-heading::before {
+        inset: -16px -28px -4px -28px;
+      }
+
+      .custom-intro {
+        font-size: 20px;
+      }
+
+      .adventure-card {
+        grid-template-columns: 1fr;
+      }
+
+      .adventure-photo,
+      .adventure-photo img {
+        min-height: 260px;
+      }
+
+      .adventure-content {
+        padding: 26px 22px;
+      }
+
+      .adventure-content h3 {
+        font-size: 25px;
+      }
+
+      .adventure-content p,
+      .adventure-content li {
+        font-size: 15px;
+      }
+
+      .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .benefit-card {
+        padding: 22px;
+      }
+
+      .cta p {
+        font-size: 16px;
+      }
+
+      .site-footer {
+        margin-top: 0;
+        padding: 28px 22px;
+      }
+
+      .footer-name {
+        font-size: 15px;
+      }
+
+      .footer-details {
+        max-width: 320px;
+        margin: 0 auto;
+        font-size: 11px;
+      }
+
+      .footer-divider {
+        margin: 0 4px;
+      }
+
+      .footer-copyright {
+        font-size: 10px;
+      }
+
+    }
+
+    /* SMALL PHONES */
+
+    @media (max-width: 390px) {
+
+      nav {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .logo img {
+        width: 150px;
+      }
+
+      .menu-toggle {
+        font-size: 27px;
+      }
+
+      .custom-hero {
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 28px;
+      }
+
+      .custom-hero h1 {
+        font-size: 42px;
+      }
+
+      .custom-hero p {
+        font-size: 15px;
+      }
+
+    }
+
+    /* REDUCED MOTION ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .dropdown-menu,
+      .dropdown-arrow {
+        transition: none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-WHCHDWX9"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+      title="Google Tag Manager"
+    ></iframe>
+  </noscript>
+
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- NAVIGATION -->
+
+  <header>
+
+    <nav aria-label="Main navigation">
+
+      <a
+        href="index.html"
+        class="logo"
+        aria-label="Side Quest Expeditions home"
+      >
+        <img
+          src="side-quest-logo.png"
+          alt="Side Quest Expeditions"
+        >
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        ☰
+      </button>
+
+      <div class="nav-links" id="main-navigation">
+
+        <a href="about.html">
+          About
+        </a>
+
+        <div class="nav-dropdown">
+
+          <a
+            href="#"
+            class="dropdown-trigger"
+            aria-expanded="false"
+            aria-controls="programs-menu"
+          >
+            Programs
+
+            <span class="dropdown-arrow" aria-hidden="true">
+              ▾
+            </span>
+
+          </a>
+
+          <div class="dropdown-menu" id="programs-menu">
+
+            <a href="student-trips.html">
+              Student Expeditions
+            </a>
+
+            <a href="public-trips.html">
+              Public Adventures
+            </a>
+
+            <a href="field-trips.html" aria-current="page">
+              Field Trips
+            </a>
+
+          </div>
+
+        </div>
+
+        <a href="support.html">
+          Support Us
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+        <a
+          href="https://www.zeffy.com/en-US/donation-form/help-launch-side-quest-expeditions"
+          class="donate-btn"
+          aria-label="Donate to Side Quest Expeditions"
+        >
+          Donate
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <main id="main-content">
+
+    <!-- FIELD TRIPS HERO -->
+
+    <section class="custom-hero">
+
+      <picture class="custom-hero-picture">
+
+        <img
+          src="sidequestwebsitebackground.jpg"
+          alt=""
+          class="custom-hero-bg"
+          loading="eager"
+          fetchpriority="high"
+        >
+
+      </picture>
+
+      <div class="custom-hero-content">
+
+        <h1>
+          Field<br>
+          Trips
+        </h1>
+
+        <p>
+          Connecting schools and professional outdoor
+          educators to create meaningful learning
+          experiences beyond the classroom.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- TOPOGRAPHIC BACKGROUND -->
+
+    <div class="topo-background">
+
+      <!-- A NATURAL PARTNERSHIP -->
+
+      <section class="section" aria-labelledby="natural-partnership">
+
+        <div class="section-inner">
+
+          <div class="content-panel">
+
+            <div class="section-label">
+              Learning Beyond the Classroom
+            </div>
+
+            <h2 id="natural-partnership">
+              A Natural Partnership
+            </h2>
+
+            <p class="custom-intro">
+              We believe the most meaningful outdoor education
+              grows from a partnership between classroom teachers
+              and professional outdoor educators.
+            </p>
+
+            <p class="custom-intro">
+              Rather than offering prepackaged outdoor experiences,
+              we work directly with teachers and school administrators
+              to co-create programming that reflects the unique needs,
+              interests, and educational goals of their students.
+            </p>
+
+            <p class="custom-intro">
+              Much like a symbiotic relationship in nature, our goal
+              is to build mutually beneficial partnerships that bring
+              together the expertise of classroom teachers and outdoor
+              educators, creating opportunities for learning that
+              neither could achieve as effectively alone.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- THE SIDE QUEST DIFFERENCE -->
+
+      <section class="section" aria-labelledby="side-quest-difference">
+
+        <div class="section-inner">
+
+          <div class="section-heading">
+
+            <div class="section-label">
+              The Side Quest Difference
+            </div>
+
+            <h2 id="side-quest-difference">
+              More Than a Field Trip
+            </h2>
+
+          </div>
+
+          <div class="benefit-grid">
+
+            <div class="benefit-card">
+
+              <h3>
+                Meaningful Partnerships
+              </h3>
+
+              <p>
+                We aim to become an extension of your school's
+                educational team, complementing the expertise
+                of classroom teachers with professional outdoor
+                instruction, experienced facilitation, and
+                thoughtful wilderness risk management.
+              </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+              <h3>
+                Curriculum Connections
+              </h3>
+
+              <p>
+                We bring classroom learning to life through
+                hands-on experiences in the natural world.
+                Where applicable, programming can be designed
+                to align with California educational standards
+                and complement existing classroom curriculum.
+              </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+              <h3>
+                Growing Together
+              </h3>
+
+              <p>
+                In an increasingly digital world, time away
+                from screens offers students a valuable
+                opportunity to reconnect with themselves,
+                one another, and the natural world. Through
+                shared challenges, exploration, and reflection,
+                students build confidence, strengthen
+                relationships, develop social-emotional skills,
+                and foster a stronger sense of classroom community.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FIELD TRIP PROGRAMS -->
+
+      <section class="section" aria-labelledby="field-trip-programs">
+
+        <div class="section-inner">
+
+          <div class="section-heading">
+
+            <div class="section-label">
+              Outdoor Education for Schools
+            </div>
+
+            <h2 id="field-trip-programs">
+              Our Field Trip Programs
+            </h2>
+
+          </div>
+
+          <!-- FULL-DAY FIELD TRIPS -->
+
+          <article class="adventure-card">
+
+            <div class="adventure-photo">
+
+              <img
+                src="highsierra.jpg"
+                alt="Mountain wilderness landscape"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="adventure-content">
+
+              <div class="section-label">
+                Learning Through Exploration
+              </div>
+
+              <h3>
+                Full-Day Field Trips
+              </h3>
+
+              <p>
+                A day beyond the classroom designed around
+                your educational goals. From exploring local
+                ecosystems and bringing academic concepts to
+                life to strengthening classroom community,
+                each experience is shaped around your students
+                and what you hope to accomplish together.
+              </p>
+
+              <h4>
+                Programs may include:
+              </h4>
+
+              <ul>
+
+                <li>Environmental education and ecology</li>
+                <li>Natural history and place-based learning</li>
+                <li>Hiking and outdoor exploration</li>
+                <li>Navigation and outdoor skills</li>
+                <li>Leadership and teamwork</li>
+                <li>Environmental stewardship</li>
+
+              </ul>
+
+              <a
+                href="contact.html"
+                class="button"
+              >
+                Plan a Full-Day Field Trip
+              </a>
+
+            </div>
+
+          </article>
+
+          <!-- OVERNIGHT OUTDOOR EDUCATION -->
+
+          <article class="adventure-card reverse">
+
+            <div class="adventure-photo">
+
+              <img
+                src="sidequestwebsitebackground.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="adventure-content">
+
+              <div class="section-label">
+                Immersive Outdoor Learning
+              </div>
+
+              <h3>
+                Overnight Outdoor Education
+              </h3>
+
+              <p>
+                Extended outdoor experiences create
+                opportunities for deeper learning, stronger
+                relationships, and greater personal growth.
+                Through shared responsibilities, exploration,
+                and meaningful challenges, students have time
+                to develop skills and connections that extend
+                beyond the experience itself.
+              </p>
+
+              <h4>
+                Programs may include:
+              </h4>
+
+              <ul>
+
+                <li>Environmental science and ecology</li>
+                <li>Outdoor living and wilderness skills</li>
+                <li>Leadership and communication</li>
+                <li>Community building</li>
+                <li>Environmental stewardship</li>
+                <li>Personal growth and independence</li>
+
+              </ul>
+
+              <p>
+                Program locations, duration, and activities
+                are developed in partnership with each school
+                and are subject to availability and applicable
+                permits.
+              </p>
+
+              <a
+                href="contact.html"
+                class="button"
+              >
+                Plan an Overnight Program
+              </a>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- CTA -->
+
+      <section class="section cta" aria-labelledby="plan-field-trip">
+
+        <div class="section-inner">
+
+          <div class="content-panel">
+
+            <div class="section-label">
+              Let's Get Your Students Outside
+            </div>
+
+            <h2 id="plan-field-trip">
+              What Could We Create Together?
+            </h2>
+
+            <p>
+              We'd love to hear about your students,
+              your curriculum, and what you hope to
+              accomplish beyond the classroom.
+            </p>
+
+            <p>
+              Together, we can create an outdoor education
+              experience that is a meaningful part of
+              your students' education.
+            </p>
+
+            <a
+              href="contact.html"
+              class="button"
+            >
+              Start a Conversation
+            </a>
+
+            <p class="mission-link">
+              Side Quest Expeditions is a San Francisco-based
+              501(c)(3) nonprofit committed to expanding access
+              to meaningful outdoor education. Learn more
+              <a href="about.html" class="text-link">
+                about our organization
+              </a>
+              and our
+              <a href="student-trips.html" class="text-link">
+                Student Expeditions
+              </a>
+              program.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-content">
+
+      <div class="footer-name">
+        Side Quest Expeditions
+      </div>
+
+      <div class="footer-details">
+
+        501(c)(3) Nonprofit Organization
+
+        <span class="footer-divider">·</span>
+
+        California Nonprofit Public Benefit Corporation
+
+        <span class="footer-divider">·</span>
+
+        San Francisco, California
+
+        <span class="footer-divider">·</span>
+
+        EIN: 41-2872525
+
+      </div>
+
+      <div class="footer-copyright">
+        © 2026 Side Quest Expeditions
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- NAVIGATION SCRIPT -->
+
+  <script>
+
+    const menuToggle =
+      document.querySelector('.menu-toggle');
+
+    const navLinks =
+      document.querySelector('.nav-links');
+
+    const programTrigger =
+      document.querySelector('.dropdown-trigger');
+
+    const programDropdown =
+      document.querySelector('.nav-dropdown');
+
+    const mobileViewport =
+      window.matchMedia('(max-width: 650px)');
+
+    function closePrograms(suppressDesktop = false) {
+
+      programDropdown.classList.remove('mobile-open');
+
+      programDropdown.classList.toggle(
+        'dropdown-closed',
+        suppressDesktop && !mobileViewport.matches
+      );
+
+      programTrigger.setAttribute('aria-expanded', 'false');
+
+    }
+
+    function openPrograms() {
+
+      programDropdown.classList.remove('dropdown-closed');
+      programDropdown.classList.add('mobile-open');
+
+      programTrigger.setAttribute('aria-expanded', 'true');
+
+    }
+
+    function closeMenu() {
+
+      navLinks.classList.remove('open');
+
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+
+      closePrograms();
+
+    }
+
+    menuToggle.addEventListener('click', () => {
+
+      const isOpen = navLinks.classList.toggle('open');
+
+      menuToggle.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+      );
+
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+      );
+
+      if (!isOpen) {
+        closePrograms();
+      }
+
+    });
+
+    programTrigger.addEventListener('click', (event) => {
+
+      event.preventDefault();
+
+      if (programTrigger.getAttribute('aria-expanded') === 'true') {
+        closePrograms(true);
+      } else {
+        openPrograms();
+      }
+
+    });
+
+    programTrigger.addEventListener('keydown', (event) => {
+
+      if (event.key === ' ') {
+        event.preventDefault();
+        programTrigger.click();
+      }
+
+    });
+
+    programDropdown.addEventListener('mouseenter', () => {
+
+      if (!mobileViewport.matches) {
+
+        programDropdown.classList.remove('dropdown-closed');
+
+        programTrigger.setAttribute('aria-expanded', 'true');
+
+      }
+
+    });
+
+    programDropdown.addEventListener('mouseleave', () => {
+
+      if (!mobileViewport.matches &&
+          !programDropdown.contains(document.activeElement)) {
+        closePrograms();
+      }
+
+    });
+
+    programDropdown.addEventListener('focusin', () => {
+
+      if (!mobileViewport.matches &&
+          !programDropdown.classList.contains('dropdown-closed')) {
+
+        programTrigger.setAttribute('aria-expanded', 'true');
+
+      }
+
+    });
+
+    programDropdown.addEventListener('focusout', (event) => {
+
+      if (!programDropdown.contains(event.relatedTarget)) {
+        closePrograms();
+      }
+
+    });
+
+    document.addEventListener('click', (event) => {
+
+      if (!event.target.closest('nav')) {
+        closeMenu();
+      } else if (!programDropdown.contains(event.target)) {
+        closePrograms();
+      }
+
+    });
+
+    document.addEventListener('keydown', (event) => {
+
+      if (event.key === 'Escape') {
+
+        if (programTrigger.getAttribute('aria-expanded') === 'true') {
+
+          closePrograms(true);
+          programTrigger.focus();
+
+        } else if (navLinks.classList.contains('open')) {
+
+          closeMenu();
+          menuToggle.focus();
+
+        }
+
+      }
+
+    });
+
+    mobileViewport.addEventListener('change', closeMenu);
+
+  </script>
+
+</body>
+
+</html>
