@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,8 +9,7 @@
       w[l]=w[l]||[];
       w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
       var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),
-      dl=l!='dataLayer'?'&l='+l:'';
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
       j.async=true;
       j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
       f.parentNode.insertBefore(j,f);
@@ -41,8 +39,21 @@
   <meta name="twitter:description" content="Experienced outdoor educators. Meaningful adventures. Greater access to the outdoors.">
   <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
 
-  <link rel="preload" as="image" href="aboutgroup.png" media="(min-width: 769px)">
-  <link rel="preload" as="image" href="aboutgroup-mobile-full-quality.png" media="(max-width: 768px)">
+  <link
+    rel="preload"
+    as="image"
+    href="aboutgroup.jpg"
+    media="(min-width: 769px)"
+    fetchpriority="high"
+  >
+
+  <link
+    rel="preload"
+    as="image"
+    href="aboutgroup-mobile-full-quality.png"
+    media="(max-width: 768px)"
+    fetchpriority="high"
+  >
 
   <style>
 
@@ -109,6 +120,7 @@
       width: 100%;
       height: 72px;
       background: var(--cream);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     nav {
@@ -130,6 +142,7 @@
       display: block;
       width: 185px;
       height: auto;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .24));
     }
 
     .nav-links {
@@ -157,6 +170,7 @@
       color: #fff;
       background: #000;
       border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .nav-links .donate-btn:hover {
@@ -310,6 +324,7 @@
       margin-right: -1%;
       transform: translateY(-10px);
       text-align: left;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
     }
 
     .about-hero h1 {
@@ -376,10 +391,8 @@
     }
 
     /* ========================================
-       LOCALIZED HEADING FADE
-
-       Applied only to headings positioned
-       directly over the topographic background.
+       LETTER HALO AND TEXT SHADOW
+       For headings on the topo background
     ======================================== */
 
     .section-heading {
@@ -388,21 +401,12 @@
       display: flow-root;
       width: fit-content;
       max-width: 100%;
-    }
-
-    .section-heading::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -24px -48px -4px -48px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(245, 241, 232, .98) 0%,
-        rgba(245, 241, 232, .95) 38%,
-        rgba(245, 241, 232, .75) 58%,
-        rgba(245, 241, 232, 0) 78%
-      );
-      pointer-events: none;
+      text-shadow:
+        0 3px 4px rgba(0, 0, 0, .45),
+        0 0 3px #f5f1e8,
+        0 0 8px #f5f1e8,
+        0 0 12px rgba(245, 241, 232, .95),
+        0 0 16px rgba(245, 241, 232, .65);
     }
 
     /* ========================================
@@ -593,6 +597,10 @@
 
     .footer-divider {
       margin: 0 7px;
+    }
+
+    .footer-ein {
+      white-space: nowrap;
     }
 
     .footer-copyright {
@@ -820,6 +828,7 @@
 
       .dropdown-menu a {
         display: block;
+        width: 100%;
         padding: 10px 8px;
         font-size: 12px;
         font-weight: 600;
@@ -883,10 +892,6 @@
 
       .story p {
         font-size: 15px;
-      }
-
-      .section-heading::before {
-        inset: -16px -28px -4px -28px;
       }
 
       /* MOBILE TEAM CARDS */
@@ -1066,7 +1071,7 @@
               Public Adventures
             </a>
 
-            <a href="custom-adventures.html">
+            <a href="field-trips.html">
               Field Trips
             </a>
 
@@ -1111,9 +1116,11 @@
         >
 
         <img
-          src="aboutgroup.png"
+          src="aboutgroup.jpg"
           alt=""
           class="about-hero-bg"
+          width="1672"
+          height="941"
           fetchpriority="high"
         >
 
@@ -1680,7 +1687,7 @@
         <span class="footer-divider">·</span>
         San Francisco, California
         <span class="footer-divider">·</span>
-        EIN: 41-2872525
+        <span class="footer-ein">EIN: 41-2872525</span>
       </div>
 
       <div class="footer-copyright">
@@ -1715,7 +1722,6 @@
     const mobileViewport =
       window.matchMedia('(max-width: 650px)');
 
-
     function closePrograms(suppressDesktop = false) {
 
       programDropdown.classList.remove('mobile-open');
@@ -1731,7 +1737,6 @@
       );
 
     }
-
 
     function openPrograms() {
 
@@ -1750,7 +1755,6 @@
 
     }
 
-
     function closeMenu() {
 
       navLinks.classList.remove('open');
@@ -1768,7 +1772,6 @@
       closePrograms();
 
     }
-
 
     menuToggle.addEventListener('click', () => {
 
@@ -1791,7 +1794,6 @@
 
     });
 
-
     programTrigger.addEventListener('click', (event) => {
 
       event.preventDefault();
@@ -1807,19 +1809,14 @@
 
     });
 
-
     programTrigger.addEventListener('keydown', (event) => {
 
       if (event.key === ' ') {
-
         event.preventDefault();
-
         programTrigger.click();
-
       }
 
     });
-
 
     programDropdown.addEventListener('mouseenter', () => {
 
@@ -1838,20 +1835,16 @@
 
     });
 
-
     programDropdown.addEventListener('mouseleave', () => {
 
       if (
         !mobileViewport.matches &&
         !programDropdown.contains(document.activeElement)
       ) {
-
         closePrograms();
-
       }
 
     });
-
 
     programDropdown.addEventListener('focusin', () => {
 
@@ -1869,32 +1862,23 @@
 
     });
 
-
     programDropdown.addEventListener('focusout', (event) => {
 
       if (!programDropdown.contains(event.relatedTarget)) {
-
         closePrograms();
-
       }
 
     });
-
 
     document.addEventListener('click', (event) => {
 
       if (!navigation.contains(event.target)) {
-
         closeMenu();
-
       } else if (!programDropdown.contains(event.target)) {
-
         closePrograms();
-
       }
 
     });
-
 
     document.addEventListener('keydown', (event) => {
 
@@ -1905,26 +1889,18 @@
       if (
         programTrigger.getAttribute('aria-expanded') === 'true'
       ) {
-
         closePrograms(!mobileViewport.matches);
-
         programTrigger.focus();
-
       } else if (navLinks.classList.contains('open')) {
-
         closeMenu();
-
         menuToggle.focus();
-
       }
 
     });
-
 
     mobileViewport.addEventListener('change', closeMenu);
 
   </script>
 
 </body>
-
 </html>
