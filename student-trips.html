@@ -1,9 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -521,9 +518,39 @@
       align-self: flex-start;
     }
 
+    /* POINT REYES PHOTO SIZING */
+
+    .point-reyes-card .trip-image {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      align-self: stretch;
+    }
+
+    .point-reyes-card .trip-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
     /* DESKTOP EXPEDITION IMAGE SIZING */
 
     @media (min-width: 1001px) {
+
+      .trips {
+        padding-left: 3%;
+        padding-right: 3%;
+      }
+
+      .trips-inner {
+        max-width: 1200px;
+      }
 
       .kirby-cove-card {
         min-height: 340px;
@@ -548,6 +575,34 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
+      }
+
+      .trip-card.point-reyes-card {
+        grid-template-columns:
+          minmax(0, 51.25%)
+          minmax(0, 48.75%);
+        min-height: 340px;
+      }
+
+      .point-reyes-card .trip-content {
+        min-width: 0;
+        padding: 30px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .point-reyes-card .trip-content p {
+        margin-bottom: 14px;
+      }
+
+      .point-reyes-card .trip-details {
+        margin: 6px 0 18px;
+        row-gap: 14px;
+      }
+
+      .point-reyes-card .trip-content .trip-note {
+        margin-bottom: 16px;
       }
 
     }
@@ -690,6 +745,10 @@
         margin-bottom: 18px;
       }
 
+      .point-reyes-card .trip-content {
+        padding: 28px;
+      }
+
     }
 
     /* TABLET */
@@ -758,6 +817,15 @@
       .trip-image,
       .trip-image img {
         min-height: 240px;
+      }
+
+      .point-reyes-card .trip-image {
+        min-height: 0;
+        aspect-ratio: 1300 / 866;
+      }
+
+      .point-reyes-card .trip-image img {
+        min-height: 0;
       }
 
     }
@@ -987,6 +1055,15 @@
       .trip-image,
       .trip-image img {
         min-height: 240px;
+      }
+
+      .point-reyes-card .trip-image {
+        min-height: 0;
+        aspect-ratio: 1300 / 866;
+      }
+
+      .point-reyes-card .trip-image img {
+        min-height: 0;
       }
 
       .trip-content {
@@ -1374,13 +1451,15 @@
 
           <!-- POINT REYES BACKPACKING EXPEDITION -->
 
-          <article class="trip-card">
+          <article class="trip-card point-reyes-card">
 
             <div class="trip-image">
 
               <img
                 src="Wildcat-Aerial.jpeg"
                 alt="Point Reyes coastal landscape and backpacking destination"
+                width="1300"
+                height="866"
                 loading="lazy"
                 decoding="async"
               >
