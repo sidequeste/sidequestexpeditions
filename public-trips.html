@@ -78,8 +78,6 @@
   }
   </script>
 
-  <!-- HERO IMAGE PRELOAD -->
-
   <link rel="preload" as="image" href="localtours.jpg" fetchpriority="high">
 
   <style>
@@ -535,41 +533,75 @@
       margin-bottom: 6px;
     }
 
-    .age-label {
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
+    /* POINT REYES AND RIVER KIDS PHOTO LAYOUT */
+
+    .point-reyes-card .adventure-photo,
+    .river-kids-card .adventure-photo {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      align-self: stretch;
     }
 
-    /* RIVER KIDS PHOTO AND CARD */
+    .point-reyes-card .adventure-photo img,
+    .river-kids-card .adventure-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
 
     @media (min-width: 1001px) {
 
+      .expedition-section,
+      .whitewater-section {
+        padding-left: 3%;
+        padding-right: 3%;
+      }
+
+      .expedition-section .section-inner,
+      .whitewater-section .section-inner {
+        max-width: 1200px;
+      }
+
+      .adventure-card.point-reyes-card {
+        grid-template-columns:
+          minmax(0, 48.75%)
+          minmax(0, 51.25%);
+      }
+
       .adventure-card.river-kids-card {
-        grid-template-columns: 1.2fr 1fr;
+        grid-template-columns:
+          minmax(0, 51.25%)
+          minmax(0, 48.75%);
       }
 
-      .river-kids-card .adventure-photo img {
-        object-position: 43% center;
+      .point-reyes-card,
+      .river-kids-card {
+        min-height: 540px;
       }
 
+      .point-reyes-card .adventure-content,
       .river-kids-card .adventure-content {
-        padding: 32px;
+        padding: 30px 32px;
       }
 
+      .point-reyes-card .adventure-content p,
       .river-kids-card .adventure-content p {
         margin-bottom: 14px;
       }
 
-      .river-kids-card .adventure-content ul {
-        margin-bottom: 18px;
+      .point-reyes-card .tour-meta,
+      .river-kids-card .tour-meta {
+        margin: 6px 0 18px;
       }
 
-      .river-kids-card .adventure-content li {
-        margin-bottom: 3px;
+      .point-reyes-card .adventure-content .trip-note {
+        margin-bottom: 16px;
       }
 
     }
@@ -756,6 +788,17 @@
         padding-right: 6%;
       }
 
+      .expedition-section,
+      .whitewater-section {
+        padding-left: 3%;
+        padding-right: 3%;
+      }
+
+      .point-reyes-card .adventure-content,
+      .river-kids-card .adventure-content {
+        padding: 28px;
+      }
+
     }
 
     /* TABLET */
@@ -823,14 +866,11 @@
         order: initial;
       }
 
-      .adventure-photo {
+      .adventure-photo,
+      .point-reyes-card .adventure-photo,
+      .river-kids-card .adventure-photo {
         min-height: 0;
         aspect-ratio: 3 / 2;
-      }
-
-      .river-kids-card .adventure-photo img {
-        object-fit: contain;
-        object-position: center;
       }
 
       .benefit-grid {
@@ -1049,14 +1089,11 @@
         order: initial;
       }
 
-      .adventure-photo {
+      .adventure-photo,
+      .point-reyes-card .adventure-photo,
+      .river-kids-card .adventure-photo {
         min-height: 0;
         aspect-ratio: 3 / 2;
-      }
-
-      .river-kids-card .adventure-photo img {
-        object-fit: contain;
-        object-position: center;
       }
 
       .adventure-content {
@@ -1340,7 +1377,10 @@
 
       <!-- PUBLIC EXPEDITIONS -->
 
-      <section class="section" aria-labelledby="public-expeditions">
+      <section
+        class="section expedition-section"
+        aria-labelledby="public-expeditions"
+      >
 
         <div class="section-inner">
 
@@ -1434,13 +1474,15 @@
 
             <!-- POINT REYES BACKPACKING -->
 
-            <article class="adventure-card">
+            <article class="adventure-card point-reyes-card">
 
               <div class="adventure-photo">
 
                 <img
                   src="Wildcat-Aerial.jpeg"
                   alt="Aerial view of the Point Reyes National Seashore coastline near Wildcat Beach"
+                  width="1300"
+                  height="866"
                   loading="lazy"
                   decoding="async"
                 >
@@ -1517,7 +1559,10 @@
 
       <!-- WHITEWATER PROGRAMS -->
 
-      <section class="section" aria-labelledby="whitewater-programs">
+      <section
+        class="section whitewater-section"
+        aria-labelledby="whitewater-programs"
+      >
 
         <div class="section-inner">
 
@@ -1544,6 +1589,8 @@
                 <img
                   src="whitewaterguideschool.JPG"
                   alt="Young whitewater rafting participants paddling with an experienced river instructor on the South Fork American River"
+                  width="1024"
+                  height="682"
                   loading="lazy"
                   decoding="async"
                 >
@@ -1557,10 +1604,6 @@
                 </div>
 
                 <h3>River Kids</h3>
-
-                <div class="age-label">
-                  Ages 6–16
-                </div>
 
                 <p>
                   The South Fork American River flows through the Sierra
@@ -1581,16 +1624,29 @@
                   and independence at an age-appropriate pace.
                 </p>
 
-                <h4>Participants May Explore:</h4>
+                <dl class="tour-meta">
 
-                <ul>
-                  <li>Rafting fundamentals and paddle commands</li>
-                  <li>River terminology and awareness</li>
-                  <li>Boat control and basic maneuvering</li>
-                  <li>Team communication</li>
-                  <li>River safety concepts</li>
-                  <li>Leadership and decision-making</li>
-                </ul>
+                  <div class="tour-meta-item">
+                    <dt>Duration</dt>
+                    <dd>3 Days</dd>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <dt>Age Range</dt>
+                    <dd>6–16 Years</dd>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <dt>Session One</dt>
+                    <dd>July 4–6, 2027</dd>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <dt>Session Two</dt>
+                    <dd>July 11–13, 2027</dd>
+                  </div>
+
+                </dl>
 
                 <a
                   href="contact.html"
