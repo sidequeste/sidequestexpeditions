@@ -355,6 +355,7 @@
       padding: 48px;
       background: rgba(245, 241, 232, .95);
       border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .section-label {
@@ -432,7 +433,7 @@
       background: rgba(245, 241, 232, .97);
       border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .staff-card:last-child {
@@ -514,6 +515,10 @@
       object-position: center;
     }
 
+    .rachel-card .staff-photo img {
+      object-position: 15% center;
+    }
+
     /*
        Individual instructor photos can be adjusted
        later without affecting the other cards:
@@ -539,7 +544,7 @@
       padding: 30px;
       background: rgba(245, 241, 232, .96);
       border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .value h3 {
@@ -815,9 +820,7 @@
 
       .dropdown-menu a {
         display: block;
-        width: 100%;
         padding: 10px 8px;
-        color: #000;
         font-size: 12px;
         font-weight: 600;
         text-transform: none;
