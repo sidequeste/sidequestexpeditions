@@ -400,7 +400,7 @@
       background-repeat: repeat-y;
     }
 
-    /* SECTION TITLE FADE AND TEXT SHADOW */
+    /* SECTION TITLE LETTER HALO AND SHADOW */
 
     .section-title {
       position: relative;
@@ -411,28 +411,11 @@
       color: var(--green-dark);
       font-size: 27px;
       text-transform: uppercase;
-      text-shadow: 0 6px 16px rgba(0, 0, 0, .24);
-    }
-
-    .section-title::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      top: -5px;
-      right: -10px;
-      bottom: -5px;
-      left: -10px;
-      border-radius: 6px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(245, 241, 232, .98) 0%,
-        rgba(245, 241, 232, .90) 35%,
-        rgba(245, 241, 232, .65) 55%,
-        rgba(245, 241, 232, .35) 72%,
-        rgba(245, 241, 232, .12) 86%,
-        rgba(245, 241, 232, 0) 100%
-      );
-      pointer-events: none;
+      text-shadow:
+        0 3px 4px rgba(0, 0, 0, .45),
+        0 0 2px #f5f1e8,
+        0 0 5px #f5f1e8,
+        0 0 8px rgba(245, 241, 232, .9);
     }
 
     /* MISSION */
@@ -675,6 +658,10 @@
 
     .footer-divider {
       margin: 0 7px;
+    }
+
+    .footer-ein {
+      white-space: nowrap;
     }
 
     .footer-copyright {
@@ -1760,7 +1747,7 @@
         <span class="footer-divider">·</span>
         San Francisco, California
         <span class="footer-divider">·</span>
-        EIN: 41-2872525
+        <span class="footer-ein">EIN: 41-2872525</span>
       </div>
 
       <div class="footer-copyright">
