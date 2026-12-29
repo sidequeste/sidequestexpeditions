@@ -20,9 +20,9 @@
   </script>
   <!-- End Google Tag Manager -->
 
-  <title>Point Reyes Backpacking &amp; River Kids | Side Quest Expeditions</title>
+  <title>Kirby Cove Camping, Point Reyes Backpacking &amp; River Kids | Side Quest Expeditions</title>
 
-  <meta name="description" content="Explore donation-based Point Reyes backpacking and River Kids whitewater guide school. Side Quest Expeditions is a San Francisco nonprofit supporting outdoor education for public school students.">
+  <meta name="description" content="Explore donation-based Kirby Cove camping, beginner-friendly Point Reyes backpacking, and River Kids whitewater guide school. Side Quest Expeditions is a San Francisco nonprofit supporting outdoor education for public school students.">
 
   <link rel="canonical" href="https://sidequestexpeditions.org/public-trips.html">
 
@@ -33,11 +33,52 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sidequestexpeditions.org/public-trips.html">
   <meta property="og:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
+  <meta property="og:site_name" content="Side Quest Expeditions">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Public Adventures | Side Quest Expeditions">
   <meta name="twitter:description" content="Professionally led outdoor adventures that help fund nonprofit student expeditions.">
   <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
+
+  <!-- NONPROFIT STRUCTURED DATA -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NGO",
+        "@id": "https://sidequestexpeditions.org/#organization",
+        "name": "Side Quest Expeditions",
+        "url": "https://sidequestexpeditions.org/",
+        "logo": "https://sidequestexpeditions.org/side-quest-logo.png",
+        "description": "A 501(c)(3) nonprofit providing professionally led outdoor education and expeditions for San Francisco public school students.",
+        "taxID": "41-2872525",
+        "nonprofitStatus": "https://schema.org/Nonprofit501c3",
+        "areaServed": {
+          "@type": "City",
+          "name": "San Francisco"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sidequestexpeditions.org/public-trips.html#webpage",
+        "url": "https://sidequestexpeditions.org/public-trips.html",
+        "name": "Public Adventures",
+        "description": "Donation-based camping and backpacking expeditions at Kirby Cove and Point Reyes, and youth whitewater guide school on the South Fork American River.",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://sidequestexpeditions.org/#organization"
+        },
+        "about": {
+          "@id": "https://sidequestexpeditions.org/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- HERO IMAGE PRELOAD -->
 
   <link rel="preload" as="image" href="localtours.jpg" fetchpriority="high">
 
@@ -421,6 +462,11 @@
       display: grid;
       grid-template-columns: 1.05fr 1fr;
       min-height: 390px;
+      transition: transform .2s ease;
+    }
+
+    .adventure-card:hover {
+      transform: translateY(-4px);
     }
 
     .adventure-card:nth-child(even) {
@@ -436,19 +482,24 @@
     }
 
     .adventure-photo {
+      position: relative;
+      min-width: 0;
       min-height: 390px;
       overflow: hidden;
     }
 
     .adventure-photo img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      min-height: 390px;
       object-fit: cover;
+      object-position: center center;
       display: block;
     }
 
     .adventure-content {
+      min-width: 0;
       padding: 42px;
       display: flex;
       flex-direction: column;
@@ -493,27 +544,67 @@
       margin-bottom: 18px;
     }
 
+    /* RIVER KIDS PHOTO AND CARD */
+
+    @media (min-width: 1001px) {
+
+      .adventure-card.river-kids-card {
+        grid-template-columns: 1.2fr 1fr;
+      }
+
+      .river-kids-card .adventure-photo img {
+        object-position: 43% center;
+      }
+
+      .river-kids-card .adventure-content {
+        padding: 32px;
+      }
+
+      .river-kids-card .adventure-content p {
+        margin-bottom: 14px;
+      }
+
+      .river-kids-card .adventure-content ul {
+        margin-bottom: 18px;
+      }
+
+      .river-kids-card .adventure-content li {
+        margin-bottom: 3px;
+      }
+
+    }
+
     /* LOCAL ADVENTURE META */
 
     .tour-meta {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px 24px;
       margin: 6px 0 24px;
     }
 
-    .tour-meta-item strong {
+    .tour-meta-item {
+      min-width: 0;
+    }
+
+    .tour-meta-item dt {
       display: block;
       color: var(--green);
       font-size: 11px;
+      font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
       margin-bottom: 3px;
     }
 
-    .tour-meta-item span {
+    .tour-meta-item dd {
       font-size: 14px;
       color: var(--text);
+    }
+
+    .adventure-content .trip-note {
+      font-size: 15px;
+      margin-bottom: 18px;
     }
 
     /* BUTTON */
@@ -732,6 +823,16 @@
         order: initial;
       }
 
+      .adventure-photo {
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+      }
+
+      .river-kids-card .adventure-photo img {
+        object-fit: contain;
+        object-position: center;
+      }
+
       .benefit-grid {
         grid-template-columns: 1fr;
       }
@@ -948,9 +1049,14 @@
         order: initial;
       }
 
-      .adventure-photo,
-      .adventure-photo img {
-        min-height: 260px;
+      .adventure-photo {
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+      }
+
+      .river-kids-card .adventure-photo img {
+        object-fit: contain;
+        object-position: center;
       }
 
       .adventure-content {
@@ -967,8 +1073,20 @@
       }
 
       .tour-meta {
-        grid-template-columns: 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 16px;
+      }
+
+      .tour-meta-item dt {
+        font-size: 10px;
+      }
+
+      .tour-meta-item dd {
+        font-size: 13px;
+      }
+
+      .adventure-content .trip-note {
+        font-size: 13px;
       }
 
       .benefit-grid {
@@ -1046,9 +1164,14 @@
         scroll-behavior: auto;
       }
 
+      .adventure-card,
       .dropdown-menu,
       .dropdown-arrow {
         transition: none;
+      }
+
+      .adventure-card:hover {
+        transform: none;
       }
 
     }
@@ -1200,12 +1323,13 @@
             </h2>
 
             <p class="public-intro">
-              Each year, we offer a donation-based public expedition that
-              mirrors our annual student expedition. Rather than charging
+              Each year, we offer donation-based public expeditions that
+              mirror our annual student expeditions. Rather than charging
               a traditional trip fee, we ask participants to make a donation
               that helps cover the cost of both their own adventure and the
-              student expedition. This allows San Francisco public school
-              students to experience the same adventure at no cost to them.
+              corresponding student expedition. This allows San Francisco
+              public school students to experience the same adventures
+              at no cost to them.
             </p>
 
           </div>
@@ -1234,17 +1358,15 @@
 
           <div class="adventure-list">
 
-            <!-- POINT REYES BACKPACKING -->
+            <!-- KIRBY COVE BASECAMP -->
 
             <article class="adventure-card">
 
               <div class="adventure-photo">
 
-                <!-- Replace with Point Reyes photo when available -->
-
                 <img
-                  src="localtours.jpg"
-                  alt=""
+                  src="kerbycove.jpg"
+                  alt="Kirby Cove campground overlooking the Golden Gate Bridge and San Francisco Bay"
                   loading="lazy"
                   decoding="async"
                 >
@@ -1254,46 +1376,125 @@
               <div class="adventure-content">
 
                 <div class="section-label">
-                  Point Reyes National Seashore
+                  Donation-Based Public Expedition
+                </div>
+
+                <h3>Kirby Cove Basecamp</h3>
+
+                <p>
+                  Located at the base of the Marin Headlands, Kirby Cove
+                  is a secluded coastal campground overlooking the Golden
+                  Gate Bridge and San Francisco Bay. We'll spend three
+                  days exploring the surrounding trails, learning the
+                  history of the headlands, and camping along the coast.
+                  This expedition offers an introduction to outdoor living
+                  and foundational camping skills just across the Golden
+                  Gate from San Francisco.
+                </p>
+
+                <dl class="tour-meta">
+
+                  <div class="tour-meta-item">
+                    <dt>Duration</dt>
+                    <dd>3 Days / 2 Nights</dd>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <dt>Group Size</dt>
+                    <dd>8 Participants</dd>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <dt>Dates</dt>
+                    <dd>To Be Announced</dd>
+                  </div>
+
+                  <div class="tour-meta-item">
+                    <dt>Cost</dt>
+                    <dd>Donation-Based</dd>
+                  </div>
+
+                </dl>
+
+                <p class="trip-note">
+                  Friday–Sunday.
+                </p>
+
+                <a
+                  href="contact.html"
+                  class="button"
+                  aria-label="Ask about the Kirby Cove basecamp expedition"
+                >
+                  Ask About This Expedition
+                </a>
+
+              </div>
+
+            </article>
+
+            <!-- POINT REYES BACKPACKING -->
+
+            <article class="adventure-card">
+
+              <div class="adventure-photo">
+
+                <img
+                  src="Wildcat-Aerial.jpeg"
+                  alt="Aerial view of the Point Reyes National Seashore coastline near Wildcat Beach"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </div>
+
+              <div class="adventure-content">
+
+                <div class="section-label">
+                  Donation-Based Public Expedition
                 </div>
 
                 <h3>Point Reyes Backpacking Expedition</h3>
 
                 <p>
-                  Spend three days exploring the coastal wilderness
-                  of Point Reyes with experienced outdoor educators.
-                  This donation-based backpacking expedition is
-                  designed to directly fund our annual student
-                  expedition in Point Reyes.
+                  Point Reyes National Seashore encompasses more than
+                  71,000 acres of protected wilderness just north of
+                  San Francisco. We'll spend three days hiking through
+                  coastal forests, open meadows, and sandy beaches,
+                  with opportunities to spot tule elk, elephant seals,
+                  and migrating whales. The seashore is also home to
+                  Alamere Falls, a rare waterfall that flows directly
+                  onto the beach. With manageable daily hiking distances
+                  and experienced guides, this beginner-friendly
+                  expedition is designed to teach participants the
+                  fundamentals of backpacking.
                 </p>
 
-                <div class="tour-meta">
+                <dl class="tour-meta">
 
                   <div class="tour-meta-item">
-                    <strong>Duration</strong>
-                    <span>3 Days / 2 Nights</span>
+                    <dt>Duration</dt>
+                    <dd>3 Days / 2 Nights</dd>
                   </div>
 
                   <div class="tour-meta-item">
-                    <strong>Group Size</strong>
-                    <span>8 Participants</span>
+                    <dt>Group Size</dt>
+                    <dd>8 Participants</dd>
                   </div>
 
                   <div class="tour-meta-item">
-                    <strong>Dates</strong>
-                    <span>To Be Announced</span>
+                    <dt>Dates</dt>
+                    <dd>To Be Announced</dd>
                   </div>
 
                   <div class="tour-meta-item">
-                    <strong>Funding</strong>
-                    <span>Donation-Based</span>
+                    <dt>Cost</dt>
+                    <dd>Donation-Based</dd>
                   </div>
 
-                </div>
+                </dl>
 
-                <p>
-                  Trip details are subject to permitting
-                  and confirmation.
+                <p class="trip-note">
+                  Friday–Sunday.
                 </p>
 
                 <a
@@ -1336,13 +1537,13 @@
 
             <!-- RIVER KIDS -->
 
-            <article class="adventure-card">
+            <article class="adventure-card river-kids-card">
 
               <div class="adventure-photo">
 
                 <img
                   src="whitewaterguideschool.JPG"
-                  alt="River Kids Whitewater Guide School"
+                  alt="Young whitewater rafting participants paddling with an experienced river instructor on the South Fork American River"
                   loading="lazy"
                   decoding="async"
                 >
@@ -1352,7 +1553,7 @@
               <div class="adventure-content">
 
                 <div class="section-label">
-                  Youth Program
+                  Youth Whitewater Guide School
                 </div>
 
                 <h3>River Kids</h3>
@@ -1362,17 +1563,22 @@
                 </div>
 
                 <p>
-                  Side Quest and River Runners team up to offer
-                  a three-day youth whitewater guide school designed
-                  to build confidence, teamwork, leadership, and
-                  comfort on the river.
+                  The South Fork American River flows through the Sierra
+                  Nevada foothills, passing through oak woodlands and
+                  historic Gold Rush country near the site of California's
+                  1848 gold discovery. Side Quest and River Runners team
+                  up to offer a three-day youth whitewater guide school
+                  where participants learn to navigate rapids, read river
+                  currents, and work together as a crew.
                 </p>
 
                 <p>
-                  Participants learn through active practice both
-                  on and around the water while developing an
-                  understanding of how rafting teams communicate,
-                  make decisions, and work together.
+                  Participants are grouped into rafts by age, with younger
+                  children developing their skills on gentler Class II
+                  whitewater and older participants taking on the challenges
+                  of Class III rapids. Each raft is led by an experienced
+                  river instructor, allowing participants to build confidence
+                  and independence at an age-appropriate pace.
                 </p>
 
                 <h4>Participants May Explore:</h4>
@@ -1386,7 +1592,11 @@
                   <li>Leadership and decision-making</li>
                 </ul>
 
-                <a href="contact.html" class="button">
+                <a
+                  href="contact.html"
+                  class="button"
+                  aria-label="Ask about River Kids whitewater guide school"
+                >
                   Ask About River Kids
                 </a>
 
@@ -1450,7 +1660,7 @@
               <h3>Give Back</h3>
 
               <p>
-                Donations from our public expedition help cover
+                Donations from our public expeditions help cover
                 the cost of both the public and student expeditions.
                 River Kids registrations also help support outdoor
                 education for San Francisco public school students.
@@ -1479,9 +1689,9 @@
             <h2>What Will You Say Yes To?</h2>
 
             <p>
-              Whether you're looking for a backpacking expedition
-              or the chance to learn how to run a raft, we'll help
-              you find the right Side Quest.
+              Whether you're looking for a camping or backpacking
+              expedition or the chance to learn how to run a raft,
+              we'll help you find the right Side Quest.
             </p>
 
             <a href="contact.html" class="button">
