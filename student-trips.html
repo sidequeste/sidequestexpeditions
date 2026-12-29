@@ -23,14 +23,14 @@
 
   <title>Student Expeditions &amp; Youth Outdoor Education | Side Quest Expeditions</title>
 
-  <meta name="description" content="Side Quest Expeditions is a San Francisco 501(c)(3) nonprofit working to provide fully funded outdoor education and progressive wilderness expeditions for public school students. Explore our inaugural Summer 2027 program.">
+  <meta name="description" content="Side Quest Expeditions is a San Francisco 501(c)(3) nonprofit working to provide fully funded outdoor education and wilderness expeditions for elementary and high school students. Explore our Summer 2027 Kirby Cove and Point Reyes expeditions.">
 
   <link rel="canonical" href="https://sidequestexpeditions.org/student-trips.html">
 
   <!-- SOCIAL SHARING -->
 
   <meta property="og:title" content="Student Expeditions | Side Quest Expeditions">
-  <meta property="og:description" content="One cohort. Two weekends. One shared expedition. Help us expand access to outdoor education for San Francisco public school students.">
+  <meta property="og:description" content="Two expeditions. Sixteen students. Expanding access to outdoor education for San Francisco public school students through our Summer 2027 Kirby Cove and Point Reyes expeditions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sidequestexpeditions.org/student-trips.html">
   <meta property="og:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
@@ -380,6 +380,11 @@
       background: rgba(245,241,232,.97);
       border-radius: 6px;
       overflow: hidden;
+      transition: transform .2s ease;
+    }
+
+    .trip-card:hover {
+      transform: translateY(-4px);
     }
 
     .trip-image {
@@ -408,7 +413,7 @@
       text-transform: uppercase;
       font-size: 30px;
       line-height: 1.1;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
 
     .trip-meta {
@@ -438,7 +443,46 @@
       margin-bottom: 6px;
     }
 
-    /* KIRBY COVE CARD ONLY */
+    /* EXPEDITION INFORMATION GRID */
+
+    .trip-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 16px;
+      margin: 24px 0;
+    }
+
+    .trip-detail {
+      min-width: 0;
+    }
+
+    .trip-detail dt {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .trip-detail dd {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .trip-content .trip-note {
+      margin-top: 4px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .trip-content .button {
+      align-self: flex-start;
+    }
+
+    /* DESKTOP EXPEDITION IMAGE SIZING */
 
     @media (min-width: 1001px) {
 
@@ -465,10 +509,6 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-      }
-
-      .kirby-cove-card .trip-content p {
-        margin-bottom: 0;
       }
 
     }
@@ -923,6 +963,29 @@
         font-size: 14px;
       }
 
+      .trip-details {
+        column-gap: 16px;
+        row-gap: 14px;
+        margin: 20px 0;
+      }
+
+      .trip-detail dt {
+        font-size: 10px;
+      }
+
+      .trip-detail dd {
+        font-size: 13px;
+      }
+
+      .trip-content .trip-note {
+        font-size: 13px;
+      }
+
+      .trip-content .button {
+        font-size: 11px;
+        padding: 12px 18px;
+      }
+
       .cta {
         padding: 10px 18px 28px;
       }
@@ -997,9 +1060,14 @@
         scroll-behavior: auto;
       }
 
+      .trip-card,
       .dropdown-menu,
       .dropdown-arrow {
         transition: none;
+      }
+
+      .trip-card:hover {
+        transform: none;
       }
 
     }
@@ -1144,11 +1212,11 @@
         <div class="intro-inner">
 
           <div class="section-label">
-            Inaugural Student Expedition · Summer 2027
+            Inaugural Student Expeditions · Summer 2027
           </div>
 
           <h2>
-            One Cohort. Two Weekends. One Shared Expedition.
+            Two Expeditions. Sixteen Students. Endless Possibilities.
           </h2>
 
           <p>
@@ -1161,28 +1229,26 @@
           </p>
 
           <p>
-            Our inaugural Student Expedition will bring 8 students
-            together for six program days across two Friday-to-Sunday
-            weekends. Rather than a collection of separate trips, the
-            experience is designed as one progressive journey—beginning
-            with a basecamp experience at Kirby Cove and culminating
-            in a three-day, two-night backpacking expedition at
-            Point Reyes.
+            Our inaugural Summer 2027 program will bring 16 students
+            together across two separate expeditions. Elementary school
+            students will explore the Golden Gate through a three-day
+            basecamp experience at Kirby Cove, while high school
+            students will embark on a three-day backpacking expedition
+            through the coastal wilderness of Point Reyes.
           </p>
 
           <p>
-            Our goal is to fully fund the inaugural cohort so all 8
-            students can participate at no cost. Each experience
-            intentionally prepares students for what comes next while
-            building relationships, confidence, judgment, practical
-            outdoor skills, and leadership along the way.
+            Each student expedition is supported by a corresponding
+            donation-based public expedition. Our goal is to fully
+            fund both student expeditions so all 16 students can
+            participate at no cost to their families.
           </p>
 
         </div>
 
       </section>
 
-      <!-- 2027 STUDENT EXPEDITION -->
+      <!-- 2027 STUDENT EXPEDITIONS -->
 
       <section class="trips" aria-labelledby="student-expeditions">
 
@@ -1209,21 +1275,60 @@
 
             <div class="trip-content">
 
+              <div class="section-label">
+                Elementary School
+              </div>
+
               <h3>
                 Kirby Cove Basecamp
               </h3>
 
-              <div class="trip-meta">
-                3 Days / 2 Nights · Friday–Sunday
-              </div>
-
               <p>
-                Students build community, develop foundational outdoor
-                skills, and explore the coastal landscape of the Golden
-                Gate. Through shared challenges and camp responsibilities,
-                students build the confidence and teamwork needed for
-                their upcoming backpacking expedition.
+                Nestled beneath the Marin Headlands, Kirby Cove offers
+                a secluded coastal campground with sweeping views of
+                the Golden Gate Bridge and San Francisco Bay. Students
+                spend three days exploring coastal trails, discovering
+                the natural environment, learning foundational camping
+                skills, and building community through shared adventures
+                and camp responsibilities.
               </p>
+
+              <dl class="trip-details">
+
+                <div class="trip-detail">
+                  <dt>Duration</dt>
+                  <dd>3 Days / 2 Nights</dd>
+                </div>
+
+                <div class="trip-detail">
+                  <dt>Group Size</dt>
+                  <dd>8 Students</dd>
+                </div>
+
+                <div class="trip-detail">
+                  <dt>Dates</dt>
+                  <dd>To Be Announced</dd>
+                </div>
+
+                <div class="trip-detail">
+                  <dt>Cost</dt>
+                  <dd>No Cost to Students*</dd>
+                </div>
+
+              </dl>
+
+              <p class="trip-note">
+                Friday–Sunday. Subject to funding, permitting,
+                and confirmation.
+              </p>
+
+              <a
+                href="contact.html"
+                class="button"
+                aria-label="Ask about the Kirby Cove student expedition"
+              >
+                Ask About This Expedition
+              </a>
 
             </div>
 
@@ -1246,24 +1351,71 @@
 
             <div class="trip-content">
 
+              <div class="section-label">
+                High School
+              </div>
+
               <h3>
                 Point Reyes Backpacking Expedition
               </h3>
 
-              <div class="trip-meta">
-                3 Days / 2 Nights · Friday–Sunday
-              </div>
-
               <p>
-                Students build on their previous experience as they
-                travel through the coastal wilderness of Point Reyes,
-                developing independence, leadership, backcountry skills,
-                and shared responsibility for their expedition.
+                Just north of San Francisco, Point Reyes National
+                Seashore encompasses more than 71,000 acres of
+                protected coastal landscapes, forested ridgelines,
+                open meadows, and sandy beaches. Students travel
+                through this remarkable wilderness, with opportunities
+                to encounter native wildlife, camp beneath the stars,
+                and develop backcountry skills, independence, and
+                leadership along the way.
               </p>
+
+              <dl class="trip-details">
+
+                <div class="trip-detail">
+                  <dt>Duration</dt>
+                  <dd>3 Days / 2 Nights</dd>
+                </div>
+
+                <div class="trip-detail">
+                  <dt>Group Size</dt>
+                  <dd>8 Students</dd>
+                </div>
+
+                <div class="trip-detail">
+                  <dt>Dates</dt>
+                  <dd>To Be Announced</dd>
+                </div>
+
+                <div class="trip-detail">
+                  <dt>Cost</dt>
+                  <dd>No Cost to Students*</dd>
+                </div>
+
+              </dl>
+
+              <p class="trip-note">
+                Friday–Sunday. Subject to funding, permitting,
+                and confirmation.
+              </p>
+
+              <a
+                href="contact.html"
+                class="button"
+                aria-label="Ask about the Point Reyes student expedition"
+              >
+                Ask About This Expedition
+              </a>
 
             </div>
 
           </article>
+
+          <p style="font-size:13px; color:var(--text); background:var(--cream); padding:12px 18px; border-radius:4px; margin-bottom:34px;">
+            *Our goal is to fully fund both student expeditions so
+            participating students can attend at no cost to their
+            families. Participation is subject to securing program funding.
+          </p>
 
           <!-- FUTURE PROGRESSION -->
 
@@ -1280,10 +1432,12 @@
               </h3>
 
               <p>
-                The inaugural expedition is designed to be the beginning
-                of a longer relationship with students, not the end of one.
-                Our long-term vision is to invite members of the cohort back
-                for new experiences throughout high school.
+                Our inaugural student expeditions are designed to be
+                the beginning of a longer relationship with students,
+                not the end of one. Our long-term vision is to create
+                opportunities for students to return for new experiences
+                as they grow, including continued expedition opportunities
+                throughout high school.
               </p>
 
               <p>
@@ -1301,8 +1455,8 @@
               </h4>
 
               <p>
-                Students and families participating in the inaugural
-                expedition are only committing to the 2027 program.
+                Students and families participating in our inaugural
+                expeditions are only committing to the 2027 program.
                 Future Side Quest experiences will be offered separately
                 as opportunities for students who want to return.
               </p>
@@ -1322,18 +1476,19 @@
         <div class="cta-inner">
 
           <div class="section-label">
-            Inaugural Cohort · Summer 2027
+            Student Expeditions · Summer 2027
           </div>
 
           <h2>
-            Interested In The 2027 Student Expedition?
+            Interested In The 2027 Student Expeditions?
           </h2>
 
           <p>
             We are currently building the funding, partnerships, and
-            program support needed to fully fund our inaugural cohort
-            of 8 students. Students, families, educators, donors,
-            and community partners are invited to contact us to learn more.
+            program support needed to fully fund our inaugural
+            expeditions for 16 students. Students, families, educators,
+            donors, and community partners are invited to contact us
+            to learn more.
           </p>
 
           <a
