@@ -1,6 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -38,7 +40,7 @@
   <meta name="twitter:description" content="Progressive nonprofit outdoor education for San Francisco public school students.">
   <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
 
-  <!-- NONPROFIT ORGANIZATION STRUCTURED DATA -->
+  <!-- NONPROFIT STRUCTURED DATA -->
 
   <script type="application/ld+json">
   {
@@ -75,8 +77,6 @@
     ]
   }
   </script>
-
-  <!-- HERO IMAGE PRELOAD -->
 
   <link
     rel="preload"
@@ -398,21 +398,31 @@
       margin-top: 18px;
     }
 
-    /* EXPEDITION CARDS */
+    /* EXPEDITION SECTION */
 
     .trips {
       padding: 10px 7% 65px;
     }
 
     .trips-inner {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: auto;
+    }
+
+    /* MATCHING EXPEDITION CARDS */
+
+    .expedition-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+      margin-bottom: 34px;
     }
 
     .trip-card {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      margin-bottom: 34px;
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.2fr);
       background: rgba(245,241,232,.97);
       border-radius: 6px;
       overflow: hidden;
@@ -423,21 +433,40 @@
       transform: translateY(-4px);
     }
 
+    .expedition-pair .trip-card {
+      min-height: 340px;
+    }
+
+    /* SHARED PHOTOGRAPH LAYOUT */
+
     .trip-image {
+      position: relative;
+      min-width: 0;
       min-height: 340px;
       overflow: hidden;
+      align-self: stretch;
     }
 
     .trip-image img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      min-height: 340px;
       object-fit: cover;
+      object-position: center center;
       display: block;
     }
 
+    /* SHARED TEXT LAYOUT */
+
     .trip-content {
+      min-width: 0;
       padding: 42px;
+    }
+
+    .expedition-pair .trip-content {
+      display: flex;
+      flex-direction: column;
     }
 
     .trip-content.full-width {
@@ -450,12 +479,6 @@
       font-size: 30px;
       line-height: 1.1;
       margin-bottom: 14px;
-    }
-
-    .trip-meta {
-      color: var(--green);
-      font-weight: 700;
-      margin-bottom: 20px;
     }
 
     .trip-content p {
@@ -518,28 +541,7 @@
       align-self: flex-start;
     }
 
-    /* POINT REYES PHOTO SIZING */
-
-    .point-reyes-card .trip-image {
-      position: relative;
-      overflow: hidden;
-      min-width: 0;
-      min-height: 0;
-      align-self: stretch;
-    }
-
-    .point-reyes-card .trip-image img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
-    }
-
-    /* DESKTOP EXPEDITION IMAGE SIZING */
+    /* MATCHING DESKTOP CARD DIMENSIONS */
 
     @media (min-width: 1001px) {
 
@@ -552,57 +554,24 @@
         max-width: 1200px;
       }
 
-      .kirby-cove-card {
-        min-height: 340px;
+      .expedition-pair {
+        grid-auto-rows: 1fr;
       }
 
-      .kirby-cove-card .trip-image {
-        position: relative;
-        min-height: 340px;
-      }
-
-      .kirby-cove-card .trip-image img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-        object-fit: cover;
-        object-position: center center;
-      }
-
-      .kirby-cove-card .trip-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .trip-card.point-reyes-card {
+      .expedition-pair .trip-card {
         grid-template-columns:
-          minmax(0, 51.25%)
-          minmax(0, 48.75%);
-        min-height: 340px;
+          minmax(0, 1fr)
+          minmax(0, 1.2fr);
       }
 
-      .point-reyes-card .trip-content {
-        min-width: 0;
-        padding: 30px 32px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+      .expedition-pair .trip-content {
+        padding: 42px;
       }
 
-      .point-reyes-card .trip-content p {
-        margin-bottom: 14px;
-      }
-
-      .point-reyes-card .trip-details {
-        margin: 6px 0 18px;
-        row-gap: 14px;
-      }
-
-      .point-reyes-card .trip-content .trip-note {
-        margin-bottom: 16px;
+      .expedition-pair .trip-details {
+        margin-top: auto;
+        padding-top: 24px;
+        margin-bottom: 24px;
       }
 
     }
@@ -745,10 +714,6 @@
         margin-bottom: 18px;
       }
 
-      .point-reyes-card .trip-content {
-        padding: 28px;
-      }
-
     }
 
     /* TABLET */
@@ -811,21 +776,12 @@
       }
 
       .trip-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
-      .trip-image,
-      .trip-image img {
-        min-height: 240px;
-      }
-
-      .point-reyes-card .trip-image {
+      .trip-image {
         min-height: 0;
-        aspect-ratio: 1300 / 866;
-      }
-
-      .point-reyes-card .trip-image img {
-        min-height: 0;
+        aspect-ratio: 3 / 2;
       }
 
     }
@@ -979,7 +935,6 @@
         content: "";
         position: absolute;
         inset: 0;
-
         background:
           linear-gradient(
             180deg,
@@ -987,7 +942,6 @@
             rgba(0,0,0,.12) 48%,
             rgba(0,0,0,.58) 100%
           );
-
         z-index: 1;
         pointer-events: none;
       }
@@ -1045,25 +999,20 @@
         max-width: 100%;
       }
 
-      .trip-card {
-        width: 100%;
-        max-width: 100%;
-        grid-template-columns: 1fr;
+      .expedition-pair {
+        gap: 18px;
         margin-bottom: 18px;
       }
 
-      .trip-image,
-      .trip-image img {
-        min-height: 240px;
+      .trip-card {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr);
       }
 
-      .point-reyes-card .trip-image {
+      .trip-image {
         min-height: 0;
-        aspect-ratio: 1300 / 866;
-      }
-
-      .point-reyes-card .trip-image img {
-        min-height: 0;
+        aspect-ratio: 3 / 2;
       }
 
       .trip-content {
@@ -1374,158 +1323,164 @@
             Summer 2027 Student Expeditions
           </h2>
 
-          <!-- KIRBY COVE BASECAMP -->
+          <!-- MATCHING EXPEDITION CARDS -->
 
-          <article class="trip-card kirby-cove-card">
+          <div class="expedition-pair">
 
-            <div class="trip-image">
+            <!-- KIRBY COVE BASECAMP -->
 
-              <img
-                src="kerbycove.jpg"
-                alt="Kirby Cove base camp in the Marin Headlands"
-                loading="lazy"
-                decoding="async"
-              >
+            <article class="trip-card kirby-cove-card">
 
-            </div>
+              <div class="trip-image">
 
-            <div class="trip-content">
+                <img
+                  src="kerbycove.jpg"
+                  alt="Kirby Cove base camp in the Marin Headlands"
+                  loading="lazy"
+                  decoding="async"
+                >
 
-              <div class="section-label">
-                Elementary School
               </div>
 
-              <h3>
-                Kirby Cove Basecamp
-              </h3>
+              <div class="trip-content">
 
-              <p>
-                Nestled beneath the Marin Headlands, Kirby Cove offers
-                a secluded coastal campground with sweeping views of
-                the Golden Gate Bridge and San Francisco Bay. Students
-                spend three days exploring coastal trails, discovering
-                the natural environment, learning foundational camping
-                skills, and building community through shared adventures
-                and camp responsibilities.
-              </p>
-
-              <dl class="trip-details">
-
-                <div class="trip-detail">
-                  <dt>Duration</dt>
-                  <dd>3 Days / 2 Nights</dd>
+                <div class="section-label">
+                  Elementary School
                 </div>
 
-                <div class="trip-detail">
-                  <dt>Group Size</dt>
-                  <dd>8 Students</dd>
-                </div>
+                <h3>
+                  Kirby Cove Basecamp
+                </h3>
 
-                <div class="trip-detail">
-                  <dt>Dates</dt>
-                  <dd>To Be Announced</dd>
-                </div>
+                <p>
+                  Nestled beneath the Marin Headlands, Kirby Cove offers
+                  a secluded coastal campground with sweeping views of
+                  the Golden Gate Bridge and San Francisco Bay. Students
+                  spend three days exploring coastal trails, discovering
+                  the natural environment, learning foundational camping
+                  skills, and building community through shared adventures
+                  and camp responsibilities.
+                </p>
 
-                <div class="trip-detail">
-                  <dt>Cost</dt>
-                  <dd>No Cost to Students</dd>
-                </div>
+                <dl class="trip-details">
 
-              </dl>
+                  <div class="trip-detail">
+                    <dt>Duration</dt>
+                    <dd>3 Days / 2 Nights</dd>
+                  </div>
 
-              <p class="trip-note">
-                Friday–Sunday.
-              </p>
+                  <div class="trip-detail">
+                    <dt>Group Size</dt>
+                    <dd>8 Students</dd>
+                  </div>
 
-              <a
-                href="contact.html"
-                class="button"
-                aria-label="Ask about the Kirby Cove student expedition"
-              >
-                Ask About This Expedition
-              </a>
+                  <div class="trip-detail">
+                    <dt>Dates</dt>
+                    <dd>To Be Announced</dd>
+                  </div>
 
-            </div>
+                  <div class="trip-detail">
+                    <dt>Cost</dt>
+                    <dd>No Cost to Students</dd>
+                  </div>
 
-          </article>
+                </dl>
 
-          <!-- POINT REYES BACKPACKING EXPEDITION -->
+                <p class="trip-note">
+                  Friday–Sunday.
+                </p>
 
-          <article class="trip-card point-reyes-card">
+                <a
+                  href="contact.html"
+                  class="button"
+                  aria-label="Ask about the Kirby Cove student expedition"
+                >
+                  Ask About This Expedition
+                </a>
 
-            <div class="trip-image">
-
-              <img
-                src="Wildcat-Aerial.jpeg"
-                alt="Point Reyes coastal landscape and backpacking destination"
-                width="1300"
-                height="866"
-                loading="lazy"
-                decoding="async"
-              >
-
-            </div>
-
-            <div class="trip-content">
-
-              <div class="section-label">
-                High School
               </div>
 
-              <h3>
-                Point Reyes Backpacking Expedition
-              </h3>
+            </article>
 
-              <p>
-                Just north of San Francisco, Point Reyes National
-                Seashore encompasses more than 71,000 acres of
-                protected coastal landscapes, forested ridgelines,
-                open meadows, and sandy beaches. Students travel
-                through this remarkable wilderness, with opportunities
-                to encounter native wildlife, camp beneath the stars,
-                and develop backcountry skills, independence, and
-                leadership along the way.
-              </p>
+            <!-- POINT REYES BACKPACKING EXPEDITION -->
 
-              <dl class="trip-details">
+            <article class="trip-card point-reyes-card">
 
-                <div class="trip-detail">
-                  <dt>Duration</dt>
-                  <dd>3 Days / 2 Nights</dd>
+              <div class="trip-image">
+
+                <img
+                  src="Wildcat-Aerial.jpeg"
+                  alt="Point Reyes coastal landscape and backpacking destination"
+                  width="1300"
+                  height="866"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </div>
+
+              <div class="trip-content">
+
+                <div class="section-label">
+                  High School
                 </div>
 
-                <div class="trip-detail">
-                  <dt>Group Size</dt>
-                  <dd>8 Students</dd>
-                </div>
+                <h3>
+                  Point Reyes Backpacking Expedition
+                </h3>
 
-                <div class="trip-detail">
-                  <dt>Dates</dt>
-                  <dd>To Be Announced</dd>
-                </div>
+                <p>
+                  Just north of San Francisco, Point Reyes National
+                  Seashore encompasses more than 71,000 acres of
+                  protected coastal landscapes, forested ridgelines,
+                  open meadows, and sandy beaches. Students travel
+                  through this remarkable wilderness, with opportunities
+                  to encounter native wildlife, camp beneath the stars,
+                  and develop backcountry skills, independence, and
+                  leadership along the way.
+                </p>
 
-                <div class="trip-detail">
-                  <dt>Cost</dt>
-                  <dd>No Cost to Students</dd>
-                </div>
+                <dl class="trip-details">
 
-              </dl>
+                  <div class="trip-detail">
+                    <dt>Duration</dt>
+                    <dd>3 Days / 2 Nights</dd>
+                  </div>
 
-              <p class="trip-note">
-                Friday–Sunday.
-              </p>
+                  <div class="trip-detail">
+                    <dt>Group Size</dt>
+                    <dd>8 Students</dd>
+                  </div>
 
-              <a
-                href="contact.html"
-                class="button"
-                aria-label="Ask about the Point Reyes student expedition"
-              >
-                Ask About This Expedition
-              </a>
+                  <div class="trip-detail">
+                    <dt>Dates</dt>
+                    <dd>To Be Announced</dd>
+                  </div>
 
-            </div>
+                  <div class="trip-detail">
+                    <dt>Cost</dt>
+                    <dd>No Cost to Students</dd>
+                  </div>
 
-          </article>
+                </dl>
+
+                <p class="trip-note">
+                  Friday–Sunday.
+                </p>
+
+                <a
+                  href="contact.html"
+                  class="button"
+                  aria-label="Ask about the Point Reyes student expedition"
+                >
+                  Ask About This Expedition
+                </a>
+
+              </div>
+
+            </article>
+
+          </div>
 
           <!-- FUTURE PROGRESSION -->
 
@@ -1820,5 +1775,4 @@
   </script>
 
 </body>
-
 </html>
