@@ -385,6 +385,7 @@
       background: rgba(245,241,232,.96);
       border-radius: 6px;
       padding: 48px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .section-label {
@@ -458,25 +459,11 @@
       border-radius: 6px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns:
+        minmax(0, 51.25%)
+        minmax(0, 48.75%);
       min-height: 390px;
-      transition: transform .2s ease;
-    }
-
-    .adventure-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .adventure-card:nth-child(even) {
-      grid-template-columns: 1fr 1.05fr;
-    }
-
-    .adventure-card:nth-child(even) .adventure-photo {
-      order: 2;
-    }
-
-    .adventure-card:nth-child(even) .adventure-content {
-      order: 1;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .adventure-photo {
@@ -568,18 +555,6 @@
         max-width: 1200px;
       }
 
-      .adventure-card.point-reyes-card {
-        grid-template-columns:
-          minmax(0, 48.75%)
-          minmax(0, 51.25%);
-      }
-
-      .adventure-card.river-kids-card {
-        grid-template-columns:
-          minmax(0, 51.25%)
-          minmax(0, 48.75%);
-      }
-
       .point-reyes-card,
       .river-kids-card {
         min-height: 540px;
@@ -669,6 +644,7 @@
       background: rgba(245,241,232,.97);
       border-radius: 6px;
       padding: 30px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .benefit-card h3 {
@@ -769,7 +745,6 @@
 
       .tours-hero {
         height: calc(100vh - 72px);
-        min-height: 0;
         padding: 90px 4% 35px;
       }
 
@@ -856,14 +831,8 @@
         font-size: 48px;
       }
 
-      .adventure-card,
-      .adventure-card:nth-child(even) {
+      .adventure-card {
         grid-template-columns: 1fr;
-      }
-
-      .adventure-card:nth-child(even) .adventure-photo,
-      .adventure-card:nth-child(even) .adventure-content {
-        order: initial;
       }
 
       .adventure-photo,
@@ -995,7 +964,6 @@
 
       .dropdown-menu a {
         display: block;
-        width: 100%;
         padding: 10px 8px;
         color: #000;
         font-size: 12px;
@@ -1079,14 +1047,8 @@
         font-size: 19px;
       }
 
-      .adventure-card,
-      .adventure-card:nth-child(even) {
+      .adventure-card {
         grid-template-columns: 1fr;
-      }
-
-      .adventure-card:nth-child(even) .adventure-photo,
-      .adventure-card:nth-child(even) .adventure-content {
-        order: initial;
       }
 
       .adventure-photo,
@@ -1201,14 +1163,9 @@
         scroll-behavior: auto;
       }
 
-      .adventure-card,
       .dropdown-menu,
       .dropdown-arrow {
         transition: none;
-      }
-
-      .adventure-card:hover {
-        transform: none;
       }
 
     }
