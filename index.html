@@ -161,6 +161,7 @@
       display: block;
       width: 185px;
       height: auto;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .24));
     }
 
     .nav-links {
@@ -188,7 +189,7 @@
       color: #fff;
       background: #000;
       border-radius: 4px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, .24);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .nav-links .donate-btn:hover {
@@ -399,7 +400,7 @@
       background-repeat: repeat-y;
     }
 
-    /* STANDALONE SECTION TITLE FADE */
+    /* SECTION TITLE FADE AND TEXT SHADOW */
 
     .section-title {
       position: relative;
@@ -410,6 +411,7 @@
       color: var(--green-dark);
       font-size: 27px;
       text-transform: uppercase;
+      text-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .section-title::before {
@@ -421,7 +423,6 @@
       bottom: -5px;
       left: -10px;
       border-radius: 6px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
       background: radial-gradient(
         ellipse at center,
         rgba(245, 241, 232, .98) 0%,
@@ -502,7 +503,7 @@
       margin: 0;
     }
 
-    .mission-photo-mobile {
+    .mission-mobile {
       display: none;
     }
 
@@ -1037,7 +1038,7 @@
         background-repeat: repeat-y;
       }
 
-      /* MOBILE MISSION — MAGAZINE LAYOUT */
+      /* MOBILE MISSION — COMPACT EXPANDABLE LAYOUT */
 
       .mission-section {
         padding: 34px 18px 22px;
@@ -1065,21 +1066,61 @@
       .mission-card p {
         font-size: 15px;
         line-height: 1.6;
-        display: flow-root;
       }
 
-      .mission-photo-wrap {
+      .mission-photo-wrap,
+      .mission-desktop-text {
         display: none;
+      }
+
+      .mission-mobile {
+        display: block;
       }
 
       .mission-photo-mobile {
         display: block;
-        float: right;
-        width: 42%;
-        max-width: 150px;
-        height: auto;
-        margin: 4px 0 12px 14px;
-        border-radius: 3px;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        object-position: center;
+        margin: 18px 0;
+        border-radius: 4px;
+      }
+
+      .mission-details summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        color: var(--green-dark);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .mission-details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .mission-details summary::after {
+        content: "+";
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      .mission-details[open] summary::after {
+        content: "−";
+      }
+
+      .mission-details summary:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 4px;
+      }
+
+      .mission-details[open] p {
+        margin-top: 12px;
       }
 
       /* MOBILE EXPLORE */
@@ -1335,8 +1376,6 @@
 
     <section class="hero">
 
-      <!-- Critical hero image: keep eager loading and high priority. -->
-
       <picture>
 
         <source
@@ -1399,15 +1438,9 @@
               Adventure With Purpose
             </h2>
 
-            <p>
-              <img
-                src="mission_homepage.jpg"
-                alt="Side Quest Expeditions outdoor education"
-                class="mission-photo-mobile"
-                loading="lazy"
-                decoding="async"
-              >
+            <!-- DESKTOP MISSION TEXT -->
 
+            <p class="mission-desktop-text">
               Side Quest Expeditions provides San Francisco public school students
               with professionally led, progressive outdoor education that builds
               skills, confidence, and community through meaningful experiences
@@ -1424,7 +1457,52 @@
               </strong>
             </p>
 
+            <!-- MOBILE MISSION -->
+
+            <div class="mission-mobile">
+
+              <p>
+                Side Quest Expeditions provides San Francisco public school students
+                with professionally led, progressive outdoor education that builds
+                skills, confidence, and community through meaningful experiences
+                outside.
+              </p>
+
+              <img
+                src="mission_homepage.jpg"
+                alt="Side Quest Expeditions outdoor education"
+                class="mission-photo-mobile"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <details class="mission-details">
+
+                <summary>
+                  Read Our Full Mission
+                </summary>
+
+                <p>
+                  We help students carry those experiences forward through
+                  continued learning and mentorship, while creating pathways to outdoor
+                  employment for those who choose to pursue it. Our public adventures
+                  help fund student programming and support a sustainable model for
+                  reaching more young people, while helping create an outdoor community
+                  that better reflects the communities it serves.
+                  <br><br>
+                  <strong>
+                    Side Quest Expeditions is a California nonprofit public benefit
+                    corporation and a federally recognized 501(c)(3) nonprofit.
+                  </strong>
+                </p>
+
+              </details>
+
+            </div>
+
           </div>
+
+          <!-- DESKTOP MISSION PHOTO -->
 
           <div class="mission-photo-wrap">
 
