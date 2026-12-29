@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,6 +138,7 @@
       width: 100%;
       height: 72px;
       background: var(--cream);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     nav {
@@ -188,6 +188,7 @@
       color: #fff;
       background: #000;
       border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .24);
     }
 
     .nav-links .donate-btn:hover {
@@ -354,6 +355,7 @@
       margin-left: auto;
       margin-right: -1%;
       text-align: left;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
       transform: translate(25px, 40px);
     }
 
@@ -1021,9 +1023,12 @@
         font-size: 10px;
       }
 
+      /* MOBILE TOPO BACKGROUND */
+
       .topo-background {
-        background-size: auto 100%;
+        background-size: 100% auto;
         background-position: center top;
+        background-repeat: repeat-y;
       }
 
       /* MOBILE MISSION */
@@ -1039,7 +1044,7 @@
       }
 
       .mission-content {
-        padding: 34px 26px;
+        padding: 26px 22px;
       }
 
       .mission-label {
@@ -1057,13 +1062,16 @@
       }
 
       .mission-photo-wrap {
+        order: -1;
         width: 100%;
-        height: auto;
+        height: 260px;
       }
 
       .mission-photo {
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
       }
 
       /* MOBILE EXPLORE */
@@ -1188,9 +1196,10 @@
       }
 
       .mission-content {
-        padding: 30px 22px;
+        padding: 26px 22px;
       }
 
+      .mission-photo-wrap,
       .pathway-image {
         height: 230px;
       }
@@ -1358,14 +1367,6 @@
           transformative outdoor experiences that build confidence,
           leadership, and a deeper connection to the natural world.
         </p>
-
-        <a
-          href="about.html"
-          class="button"
-          aria-label="Learn more about Side Quest Expeditions"
-        >
-          Learn More
-        </a>
 
       </div>
 
