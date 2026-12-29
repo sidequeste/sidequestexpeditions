@@ -208,9 +208,9 @@
       left: 50%;
       transform: translateX(-50%);
       min-width: 230px;
-      padding: 8px 0;
       background: var(--cream);
       border-radius: 4px;
+      padding: 8px 0;
       box-shadow: 0 8px 24px rgba(0,0,0,.16);
       opacity: 0;
       visibility: hidden;
@@ -436,6 +436,41 @@
 
     .trip-content li {
       margin-bottom: 6px;
+    }
+
+    /* KIRBY COVE CARD ONLY */
+
+    @media (min-width: 1001px) {
+
+      .kirby-cove-card {
+        min-height: 340px;
+      }
+
+      .kirby-cove-card .trip-image {
+        position: relative;
+        min-height: 340px;
+      }
+
+      .kirby-cove-card .trip-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      .kirby-cove-card .trip-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .kirby-cove-card .trip-content p {
+        margin-bottom: 0;
+      }
+
     }
 
     /* ACCESSIBLE SECTION HEADING */
@@ -1159,7 +1194,7 @@
 
           <!-- KIRBY COVE BASECAMP -->
 
-          <article class="trip-card">
+          <article class="trip-card kirby-cove-card">
 
             <div class="trip-image">
 
