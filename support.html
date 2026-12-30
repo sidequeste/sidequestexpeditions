@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -36,8 +36,21 @@
   <meta name="twitter:description" content="Help expand access to meaningful outdoor education for San Francisco public school students.">
   <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
 
-  <link rel="preload" as="image" href="supportusmobile.png" media="(max-width: 650px)">
-  <link rel="preload" as="image" href="sidequest-support-hero-4k.jpg" media="(min-width: 651px)">
+  <link
+    rel="preload"
+    as="image"
+    href="supportusmobile.png"
+    media="(max-width: 650px)"
+    fetchpriority="high"
+  >
+
+  <link
+    rel="preload"
+    as="image"
+    href="sidequest-support-hero-4k.jpg"
+    media="(min-width: 651px)"
+    fetchpriority="high"
+  >
 
   <style>
 
@@ -84,9 +97,7 @@
       outline-offset: 4px;
     }
 
-    /* ========================================
-       NAVIGATION
-    ======================================== */
+    /* NAVIGATION */
 
     header {
       position: fixed;
@@ -96,6 +107,7 @@
       height: 72px;
       z-index: 1000;
       background: var(--cream);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     nav {
@@ -117,6 +129,7 @@
       width: 185px;
       height: auto;
       display: block;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .24));
     }
 
     .nav-links {
@@ -144,6 +157,7 @@
       color: #fff;
       padding: 10px 20px;
       border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .nav-links .donate-btn:hover {
@@ -162,9 +176,7 @@
       cursor: pointer;
     }
 
-    /* ========================================
-       PROGRAMS DROPDOWN
-    ======================================== */
+    /* PROGRAMS DROPDOWN */
 
     .nav-dropdown {
       position: relative;
@@ -205,9 +217,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition:
-        opacity .15s ease,
-        visibility .15s ease;
+      transition: opacity .15s ease, visibility .15s ease;
       z-index: 2000;
     }
 
@@ -245,9 +255,7 @@
 
     }
 
-    /* ========================================
-       SUPPORT HERO
-    ======================================== */
+    /* SUPPORT HERO */
 
     .support-hero {
       width: 100%;
@@ -307,7 +315,7 @@
       text-transform: uppercase;
       letter-spacing: -3px;
       margin-bottom: 25px;
-      text-shadow: 0 2px 5px rgba(0,0,0,.45);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
     }
 
     .support-hero p {
@@ -318,6 +326,8 @@
       text-shadow: 0 1px 3px rgba(0,0,0,.55);
     }
 
+    /* BUTTONS */
+
     .button {
       display: inline-block;
       background: #000;
@@ -327,15 +337,14 @@
       font-weight: 700;
       text-transform: uppercase;
       font-size: 13px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .button:hover {
       background: #222;
     }
 
-    /* ========================================
-       TOPO BACKGROUND
-    ======================================== */
+    /* TOPOGRAPHIC BACKGROUND */
 
     .topo-background {
       background-image: url("mountdarwin.jpg");
@@ -344,9 +353,7 @@
       background-repeat: repeat-y;
     }
 
-    /* ========================================
-       GENERAL SECTIONS
-    ======================================== */
+    /* GENERAL SECTIONS */
 
     .section {
       padding: 65px 7%;
@@ -361,6 +368,7 @@
       background: rgba(245, 241, 232, .95);
       border-radius: 6px;
       padding: 48px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .section-label {
@@ -380,9 +388,7 @@
       line-height: 1.1;
     }
 
-    /* ========================================
-       LOCALIZED HEADING FADE
-    ======================================== */
+    /* SECTION HEADING LETTER HALOS */
 
     .section-heading {
       position: relative;
@@ -390,26 +396,15 @@
       display: flow-root;
       width: fit-content;
       max-width: 100%;
+      text-shadow:
+        0 3px 4px rgba(0, 0, 0, .45),
+        0 0 3px #f5f1e8,
+        0 0 8px #f5f1e8,
+        0 0 12px rgba(245, 241, 232, .95),
+        0 0 16px rgba(245, 241, 232, .65);
     }
 
-    .section-heading::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -24px -48px -4px -48px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(245,241,232,.98) 0%,
-        rgba(245,241,232,.95) 38%,
-        rgba(245,241,232,.75) 58%,
-        rgba(245,241,232,0) 78%
-      );
-      pointer-events: none;
-    }
-
-    /* ========================================
-       INTRO
-    ======================================== */
+    /* INTRO */
 
     .support-intro {
       font-size: 24px;
@@ -426,13 +421,11 @@
       color: var(--green-dark);
     }
 
-    /* ========================================
-       SUPPORT OPTIONS
-    ======================================== */
+    /* SUPPORT OPTIONS */
 
     .support-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
@@ -442,6 +435,7 @@
       padding: 34px;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .support-card h3 {
@@ -458,9 +452,7 @@
       flex-grow: 1;
     }
 
-    /* ========================================
-       WHAT SUPPORT MAKES POSSIBLE
-    ======================================== */
+    /* WHAT SUPPORT MAKES POSSIBLE */
 
     .impact-grid {
       display: grid;
@@ -472,6 +464,7 @@
       background: rgba(245, 241, 232, .97);
       border-radius: 6px;
       padding: 32px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .impact-item h3 {
@@ -485,19 +478,7 @@
       font-size: 16px;
     }
 
-    /* ========================================
-       PARTNERS
-    ======================================== */
-
-    .partners-text {
-      max-width: 850px;
-      font-size: 17px;
-      margin-bottom: 24px;
-    }
-
-    /* ========================================
-       CTA
-    ======================================== */
+    /* CTA */
 
     .cta {
       text-align: center;
@@ -514,9 +495,7 @@
       font-size: 18px;
     }
 
-    /* ========================================
-       FOOTER
-    ======================================== */
+    /* FOOTER */
 
     .site-footer {
       width: 100%;
@@ -551,15 +530,17 @@
       margin: 0 7px;
     }
 
+    .footer-ein {
+      white-space: nowrap;
+    }
+
     .footer-copyright {
       margin-top: 8px;
       font-size: 11px;
       opacity: .7;
     }
 
-    /* ========================================
-       SMALL DESKTOP
-    ======================================== */
+    /* SMALL DESKTOP */
 
     @media (max-width: 1250px) and (min-width: 1001px) {
 
@@ -620,9 +601,7 @@
 
     }
 
-    /* ========================================
-       TABLET
-    ======================================== */
+    /* TABLET */
 
     @media (max-width: 1000px) and (min-width: 651px) {
 
@@ -697,9 +676,7 @@
 
     }
 
-    /* ========================================
-       MOBILE
-    ======================================== */
+    /* MOBILE */
 
     @media (max-width: 650px) {
 
@@ -746,7 +723,7 @@
         cursor: pointer;
       }
 
-      /* MOBILE NAV */
+      /* MOBILE NAVIGATION */
 
       .nav-links {
         display: none;
@@ -909,10 +886,6 @@
         margin-bottom: 18px;
       }
 
-      .section-heading::before {
-        inset: -16px -28px -4px -28px;
-      }
-
       .support-intro {
         font-size: 20px;
         line-height: 1.5;
@@ -942,10 +915,6 @@
 
       .impact-item {
         padding: 22px;
-      }
-
-      .partners-text {
-        font-size: 15px;
       }
 
       .cta p {
@@ -979,9 +948,7 @@
 
     }
 
-    /* ========================================
-       SMALL PHONES
-    ======================================== */
+    /* SMALL PHONES */
 
     @media (max-width: 390px) {
 
@@ -1049,9 +1016,7 @@
 
   <!-- End Google Tag Manager (noscript) -->
 
-  <!-- ========================================
-       NAVIGATION
-  ======================================== -->
+  <!-- NAVIGATION -->
 
   <header>
 
@@ -1140,9 +1105,7 @@
 
   <main id="main-content">
 
-    <!-- ========================================
-         SUPPORT HERO
-    ======================================== -->
+    <!-- SUPPORT HERO -->
 
     <section class="support-hero">
 
@@ -1170,12 +1133,6 @@
           Side Quest
         </h1>
 
-        <p>
-          Help us remove barriers to outdoor education
-          and create life-changing adventures for
-          San Francisco public school students.
-        </p>
-
         <a
           href="https://www.zeffy.com/en-US/donation-form/help-launch-side-quest-expeditions"
           class="button"
@@ -1187,15 +1144,11 @@
 
     </section>
 
-    <!-- ========================================
-         TOPOGRAPHIC BACKGROUND
-    ======================================== -->
+    <!-- TOPOGRAPHIC BACKGROUND -->
 
     <div class="topo-background">
 
-      <!-- ========================================
-           WHY SUPPORT
-      ======================================== -->
+      <!-- WHY SUPPORT -->
 
       <section class="section" aria-labelledby="why-support">
 
@@ -1232,9 +1185,7 @@
 
       </section>
 
-      <!-- ========================================
-           WAYS TO SUPPORT
-      ======================================== -->
+      <!-- WAYS TO SUPPORT -->
 
       <section class="section" aria-labelledby="ways-to-support">
 
@@ -1254,7 +1205,7 @@
 
           <div class="support-grid">
 
-            <!-- DONATE -->
+            <!-- MAKE A DONATION -->
 
             <div
               class="support-card"
@@ -1281,7 +1232,32 @@
 
             </div>
 
-            <!-- GEAR -->
+            <!-- COME ON A TRIP -->
+
+            <div class="support-card">
+
+              <h3>
+                Come On A Trip
+              </h3>
+
+              <p>
+                Join us for a donation-based camping or backpacking expedition
+                at Kirby Cove or Point Reyes. Your donation helps cover the cost
+                of your adventure and the corresponding student expedition.
+                Our River Kids whitewater guide school also helps fund outdoor
+                education for San Francisco public school students.
+              </p>
+
+              <a
+                href="public-trips.html"
+                class="button"
+              >
+                Explore Public Adventures
+              </a>
+
+            </div>
+
+            <!-- DONATE GEAR -->
 
             <div class="support-card">
 
@@ -1304,7 +1280,7 @@
 
             </div>
 
-            <!-- PARTNERS -->
+            <!-- BECOME A PARTNER -->
 
             <div class="support-card">
 
@@ -1334,9 +1310,7 @@
 
       </section>
 
-      <!-- ========================================
-           IMPACT
-      ======================================== -->
+      <!-- IMPACT -->
 
       <section class="section" aria-labelledby="your-impact">
 
@@ -1419,54 +1393,7 @@
 
       </section>
 
-      <!-- ========================================
-           PARTNERSHIP
-      ======================================== -->
-
-      <section class="section" aria-labelledby="partner-with-us">
-
-        <div class="section-inner">
-
-          <div class="content-panel">
-
-            <div class="section-label">
-              Corporate &amp; Community Support
-            </div>
-
-            <h2 id="partner-with-us">
-              Partner With Side Quest
-            </h2>
-
-            <p class="partners-text">
-              We welcome partnerships with companies,
-              foundations, outdoor brands, local businesses,
-              and community organizations that believe young
-              people deserve meaningful access to the outdoors.
-            </p>
-
-            <p class="partners-text">
-              Support can take many forms, including financial
-              contributions, equipment donations, transportation,
-              professional services, program sponsorships,
-              volunteer support, and in-kind contributions.
-            </p>
-
-            <a
-              href="contact.html"
-              class="button"
-            >
-              Start A Conversation
-            </a>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- ========================================
-           FINAL CTA
-      ======================================== -->
+      <!-- FINAL CTA -->
 
       <section class="section cta" aria-labelledby="support-side-quest">
 
@@ -1506,9 +1433,7 @@
 
   </main>
 
-  <!-- ========================================
-       FOOTER
-  ======================================== -->
+  <!-- FOOTER -->
 
   <footer class="site-footer">
 
@@ -1532,7 +1457,7 @@
 
         <span class="footer-divider">·</span>
 
-        EIN: 41-2872525
+        <span class="footer-ein">EIN: 41-2872525</span>
 
       </div>
 
@@ -1544,9 +1469,7 @@
 
   </footer>
 
-  <!-- ========================================
-       NAVIGATION SCRIPT
-  ======================================== -->
+  <!-- NAVIGATION SCRIPT -->
 
   <script>
 
@@ -1655,9 +1578,7 @@
 
       if (!mobileViewport.matches &&
           !programDropdown.contains(document.activeElement)) {
-
         closePrograms();
-
       }
 
     });
@@ -1676,9 +1597,7 @@
     programDropdown.addEventListener('focusout', (event) => {
 
       if (!programDropdown.contains(event.relatedTarget)) {
-
         closePrograms();
-
       }
 
     });
@@ -1686,13 +1605,9 @@
     document.addEventListener('click', (event) => {
 
       if (!event.target.closest('nav')) {
-
         closeMenu();
-
       } else if (!programDropdown.contains(event.target)) {
-
         closePrograms();
-
       }
 
     });
@@ -1722,5 +1637,4 @@
   </script>
 
 </body>
-
 </html>
