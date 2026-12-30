@@ -1,8 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -96,6 +95,7 @@
       height: 72px;
       z-index: 1000;
       background: var(--cream);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     nav {
@@ -117,6 +117,7 @@
       width: 185px;
       height: auto;
       display: block;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .24));
     }
 
     .nav-links {
@@ -144,6 +145,7 @@
       color: #fff;
       padding: 10px 20px;
       border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .nav-links .donate-btn:hover {
@@ -203,9 +205,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition:
-        opacity .15s ease,
-        visibility .15s ease;
+      transition: opacity .15s ease, visibility .15s ease;
       z-index: 2000;
     }
 
@@ -319,6 +319,8 @@
       text-transform: uppercase;
       letter-spacing: -3px;
       margin-bottom: 25px;
+      white-space: nowrap;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
     }
 
     .custom-hero p {
@@ -371,7 +373,7 @@
       line-height: 1.1;
     }
 
-    /* LOCALIZED HEADING FADE */
+    /* SECTION HEADING LETTER HALOS */
 
     .section-heading {
       position: relative;
@@ -379,21 +381,12 @@
       display: flow-root;
       width: fit-content;
       max-width: 100%;
-    }
-
-    .section-heading::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -24px -48px -4px -48px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(245,241,232,.98) 0%,
-        rgba(245,241,232,.95) 38%,
-        rgba(245,241,232,.75) 58%,
-        rgba(245,241,232,0) 78%
-      );
-      pointer-events: none;
+      text-shadow:
+        0 3px 4px rgba(0, 0, 0, .45),
+        0 0 3px #f5f1e8,
+        0 0 8px #f5f1e8,
+        0 0 12px rgba(245, 241, 232, .95),
+        0 0 16px rgba(245, 241, 232, .65);
     }
 
     /* INTRO */
@@ -475,6 +468,8 @@
       margin-bottom: 6px;
     }
 
+    /* BUTTONS */
+
     .button {
       display: inline-block;
       align-self: flex-start;
@@ -485,6 +480,7 @@
       font-weight: 700;
       text-transform: uppercase;
       font-size: 13px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     .button:hover {
@@ -580,6 +576,10 @@
 
     .footer-divider {
       margin: 0 7px;
+    }
+
+    .footer-ein {
+      white-space: nowrap;
     }
 
     .footer-copyright {
@@ -919,10 +919,6 @@
         margin-bottom: 18px;
       }
 
-      .section-heading::before {
-        inset: -16px -28px -4px -28px;
-      }
-
       .custom-intro {
         font-size: 20px;
       }
@@ -1097,11 +1093,9 @@
             aria-controls="programs-menu"
           >
             Programs
-
             <span class="dropdown-arrow" aria-hidden="true">
               ▾
             </span>
-
           </a>
 
           <div class="dropdown-menu" id="programs-menu">
@@ -1164,16 +1158,7 @@
 
       <div class="custom-hero-content">
 
-        <h1>
-          Field<br>
-          Trips
-        </h1>
-
-        <p>
-          Connecting schools and professional outdoor
-          educators to create meaningful learning
-          experiences beyond the classroom.
-        </p>
+        <h1>Field Trips</h1>
 
       </div>
 
@@ -1360,14 +1345,12 @@
               </h4>
 
               <ul>
-
                 <li>Environmental education and ecology</li>
                 <li>Natural history and place-based learning</li>
                 <li>Hiking and outdoor exploration</li>
                 <li>Navigation and outdoor skills</li>
                 <li>Leadership and teamwork</li>
                 <li>Environmental stewardship</li>
-
               </ul>
 
               <a
@@ -1421,14 +1404,12 @@
               </h4>
 
               <ul>
-
                 <li>Environmental science and ecology</li>
                 <li>Outdoor living and wilderness skills</li>
                 <li>Leadership and communication</li>
                 <li>Community building</li>
                 <li>Environmental stewardship</li>
                 <li>Personal growth and independence</li>
-
               </ul>
 
               <p>
@@ -1536,7 +1517,7 @@
 
         <span class="footer-divider">·</span>
 
-        EIN: 41-2872525
+        <span class="footer-ein">EIN: 41-2872525</span>
 
       </div>
 
@@ -1716,5 +1697,4 @@
   </script>
 
 </body>
-
 </html>
