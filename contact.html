@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -18,7 +16,6 @@
       f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-WHCHDWX9');
   </script>
-  <!-- End Google Tag Manager -->
 
   <title>Contact Side Quest Expeditions | San Francisco Outdoor Education Nonprofit</title>
 
@@ -37,7 +34,7 @@
   <meta name="twitter:description" content="Connect with our San Francisco outdoor education nonprofit about programs, partnerships, and getting involved.">
   <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
 
-  <link rel="preload" as="image" href="sidequestwebsitebackground.jpg">
+  <link rel="preload" as="image" href="sidequestwebsitebackground.jpg" fetchpriority="high">
 
   <style>
 
@@ -47,6 +44,7 @@
       --cream: #f5f1e8;
       --text: #172019;
       --muted: #626a63;
+      --card-shadow: 0 6px 16px rgba(0, 0, 0, .24);
     }
 
     * {
@@ -84,9 +82,7 @@
       outline-offset: 4px;
     }
 
-    /* =====================================================
-       NAVIGATION
-       ===================================================== */
+    /* NAVIGATION */
 
     header {
       position: fixed;
@@ -96,6 +92,7 @@
       height: 72px;
       z-index: 1000;
       background: var(--cream);
+      box-shadow: var(--card-shadow);
     }
 
     nav {
@@ -117,6 +114,7 @@
       width: 185px;
       height: auto;
       display: block;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .24));
     }
 
     .nav-links {
@@ -144,6 +142,7 @@
       color: #fff;
       padding: 10px 20px;
       border-radius: 4px;
+      box-shadow: var(--card-shadow);
     }
 
     .nav-links .donate-btn:hover {
@@ -162,9 +161,7 @@
       cursor: pointer;
     }
 
-    /* =====================================================
-       PROGRAMS DROPDOWN
-       ===================================================== */
+    /* PROGRAMS DROPDOWN */
 
     .nav-dropdown {
       position: relative;
@@ -205,9 +202,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition:
-        opacity .15s ease,
-        visibility .15s ease;
+      transition: opacity .15s ease, visibility .15s ease;
       z-index: 2000;
     }
 
@@ -245,9 +240,7 @@
 
     }
 
-    /* =====================================================
-       CONTACT HERO
-       ===================================================== */
+    /* CONTACT HERO */
 
     .contact-hero {
       width: 100%;
@@ -307,17 +300,10 @@
       text-transform: uppercase;
       letter-spacing: -3px;
       margin-bottom: 25px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
     }
 
-    .contact-hero p {
-      font-size: 15px;
-      max-width: 470px;
-      line-height: 1.5;
-    }
-
-    /* =====================================================
-       TOPO BACKGROUND
-       ===================================================== */
+    /* TOPO BACKGROUND */
 
     .topo-background {
       background-image: url("mountdarwin.jpg");
@@ -326,9 +312,7 @@
       background-repeat: repeat-y;
     }
 
-    /* =====================================================
-       GENERAL
-       ===================================================== */
+    /* GENERAL */
 
     .section {
       padding: 65px 7%;
@@ -343,6 +327,7 @@
       background: rgba(245, 241, 232, .96);
       border-radius: 6px;
       padding: 48px;
+      box-shadow: var(--card-shadow);
     }
 
     .section-label {
@@ -362,9 +347,7 @@
       line-height: 1.1;
     }
 
-    /* =====================================================
-       LOCALIZED HEADING FADE
-       ===================================================== */
+    /* HEADING HALO AND TEXT SHADOW */
 
     .section-heading {
       position: relative;
@@ -372,26 +355,15 @@
       display: flow-root;
       width: fit-content;
       max-width: 100%;
+      text-shadow:
+        0 3px 4px rgba(0, 0, 0, .45),
+        0 0 3px #f5f1e8,
+        0 0 8px #f5f1e8,
+        0 0 12px rgba(245, 241, 232, .95),
+        0 0 16px rgba(245, 241, 232, .65);
     }
 
-    .section-heading::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -24px -48px -4px -48px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(245,241,232,.98) 0%,
-        rgba(245,241,232,.95) 38%,
-        rgba(245,241,232,.75) 58%,
-        rgba(245,241,232,0) 78%
-      );
-      pointer-events: none;
-    }
-
-    /* =====================================================
-       CONTACT INTRO
-       ===================================================== */
+    /* CONTACT INTRO */
 
     .contact-intro {
       font-size: 22px;
@@ -401,9 +373,7 @@
       font-weight: 600;
     }
 
-    /* =====================================================
-       CONTACT GRID
-       ===================================================== */
+    /* CONTACT GRID */
 
     .contact-grid {
       display: grid;
@@ -416,6 +386,7 @@
       background: rgba(245, 241, 232, .97);
       border-radius: 6px;
       padding: 36px;
+      box-shadow: var(--card-shadow);
     }
 
     .contact-info h3 {
@@ -450,9 +421,7 @@
       overflow-wrap: anywhere;
     }
 
-    /* =====================================================
-       ORGANIZATION INFORMATION
-       ===================================================== */
+    /* ORGANIZATION INFORMATION */
 
     .organization-info {
       margin-top: 30px;
@@ -478,14 +447,14 @@
       color: var(--green-dark);
     }
 
-    /* =====================================================
-       FORM
-       ===================================================== */
+    /* CONTACT FORM */
 
     .contact-form {
       background: rgba(245, 241, 232, .97);
       border-radius: 6px;
       padding: 36px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 90px;
     }
 
     .contact-form h3 {
@@ -540,6 +509,7 @@
       color: #fff;
       padding: 14px 28px;
       border-radius: 4px;
+      box-shadow: var(--card-shadow);
       font-weight: 700;
       text-transform: uppercase;
       font-size: 13px;
@@ -578,9 +548,13 @@
       border: 1px solid rgba(150, 40, 40, .22);
     }
 
-    /* =====================================================
-       OTHER INQUIRIES
-       ===================================================== */
+    /* HONEYPOT SPAM PROTECTION */
+
+    .spam-trap {
+      display: none !important;
+    }
+
+    /* OTHER INQUIRIES */
 
     .inquiry-grid {
       display: grid;
@@ -592,6 +566,7 @@
       background: rgba(245, 241, 232, .97);
       border-radius: 6px;
       padding: 30px;
+      box-shadow: var(--card-shadow);
     }
 
     .inquiry-card h3 {
@@ -613,9 +588,7 @@
       font-size: 13px;
     }
 
-    /* =====================================================
-       FOOTER
-       ===================================================== */
+    /* FOOTER */
 
     .site-footer {
       width: 100%;
@@ -650,15 +623,17 @@
       margin: 0 7px;
     }
 
+    .footer-ein {
+      white-space: nowrap;
+    }
+
     .footer-copyright {
       margin-top: 8px;
       font-size: 11px;
       opacity: .7;
     }
 
-    /* =====================================================
-       SMALL DESKTOP
-       ===================================================== */
+    /* SMALL DESKTOP */
 
     @media (max-width: 1250px) and (min-width: 1001px) {
 
@@ -701,10 +676,6 @@
         font-size: 48px;
       }
 
-      .contact-hero p {
-        font-size: 13px;
-      }
-
       .section {
         padding-left: 6%;
         padding-right: 6%;
@@ -712,9 +683,7 @@
 
     }
 
-    /* =====================================================
-       TABLET
-       ===================================================== */
+    /* TABLET */
 
     @media (max-width: 1000px) and (min-width: 651px) {
 
@@ -776,9 +745,7 @@
 
     }
 
-    /* =====================================================
-       MOBILE
-       ===================================================== */
+    /* MOBILE */
 
     @media (max-width: 650px) {
 
@@ -825,7 +792,7 @@
         cursor: pointer;
       }
 
-      /* MOBILE NAV */
+      /* MOBILE NAVIGATION */
 
       .nav-links {
         display: none;
@@ -956,11 +923,6 @@
         margin-bottom: 16px;
       }
 
-      .contact-hero p {
-        font-size: 16px;
-        max-width: 340px;
-      }
-
       /* MOBILE CONTENT */
 
       .section {
@@ -985,10 +947,6 @@
       h2 {
         font-size: 27px;
         margin-bottom: 18px;
-      }
-
-      .section-heading::before {
-        inset: -16px -28px -4px -28px;
       }
 
       .contact-intro {
@@ -1044,9 +1002,7 @@
 
     }
 
-    /* =====================================================
-       SMALL PHONES
-       ===================================================== */
+    /* SMALL PHONES */
 
     @media (max-width: 390px) {
 
@@ -1073,10 +1029,6 @@
         font-size: 42px;
       }
 
-      .contact-hero p {
-        font-size: 15px;
-      }
-
     }
 
     /* REDUCED MOTION ACCESSIBILITY */
@@ -1095,7 +1047,6 @@
     }
 
   </style>
-
 </head>
 
 <body>
@@ -1112,11 +1063,7 @@
     ></iframe>
   </noscript>
 
-  <!-- End Google Tag Manager (noscript) -->
-
-  <!-- ===================================================
-       NAVIGATION
-       =================================================== -->
+  <!-- NAVIGATION -->
 
   <header>
 
@@ -1127,12 +1074,10 @@
         class="logo"
         aria-label="Side Quest Expeditions home"
       >
-
         <img
           src="side-quest-logo.png"
           alt="Side Quest Expeditions"
         >
-
       </a>
 
       <button
@@ -1160,11 +1105,9 @@
             aria-controls="programs-menu"
           >
             Programs
-
             <span class="dropdown-arrow" aria-hidden="true">
               ▾
             </span>
-
           </a>
 
           <div class="dropdown-menu" id="programs-menu">
@@ -1209,9 +1152,7 @@
 
   <main id="main-content">
 
-    <!-- ===================================================
-         CONTACT HERO
-         =================================================== -->
+    <!-- CONTACT HERO -->
 
     <section class="contact-hero">
 
@@ -1234,19 +1175,11 @@
           Touch
         </h1>
 
-        <p>
-          Have a question about student programs,
-          partnerships, donations, or getting involved?
-          We'd love to hear from you.
-        </p>
-
       </div>
 
     </section>
 
-    <!-- ===================================================
-         TOPOGRAPHIC BACKGROUND
-         =================================================== -->
+    <!-- TOPOGRAPHIC BACKGROUND -->
 
     <div class="topo-background">
 
@@ -1280,9 +1213,7 @@
 
       </section>
 
-      <!-- =================================================
-           CONTACT
-           ================================================= -->
+      <!-- CONTACT -->
 
       <section class="section" aria-label="Contact information and inquiry form">
 
@@ -1315,8 +1246,12 @@
                   Email
                 </strong>
 
-                <a href="mailto:kyle@sidequestexpeditions.org">
-                  kyle@sidequestexpeditions.org
+                <a
+                  href="#contact-form"
+                  class="protected-email"
+                  data-show-address="true"
+                >
+                  Email Side Quest Expeditions
                 </a>
 
               </div>
@@ -1376,7 +1311,7 @@
 
                 <div class="organization-detail">
                   <strong>EIN:</strong>
-                  41-2872525
+                  <span class="footer-ein">41-2872525</span>
                 </div>
 
                 <div class="organization-detail">
@@ -1504,7 +1439,18 @@
 
               </div>
 
-              <!-- Formspree email subject -->
+              <!-- FORMSPREE HONEYPOT SPAM PROTECTION -->
+
+              <input
+                type="text"
+                name="_gotcha"
+                class="spam-trap"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              >
+
+              <!-- FORMSPREE EMAIL SUBJECT -->
 
               <input
                 type="hidden"
@@ -1536,9 +1482,7 @@
 
       </section>
 
-      <!-- =================================================
-           OTHER INQUIRIES
-           ================================================= -->
+      <!-- OTHER INQUIRIES -->
 
       <section class="section" aria-labelledby="other-inquiries">
 
@@ -1605,7 +1549,10 @@
                 foundations, and other potential partners.
               </p>
 
-              <a href="mailto:kyle@sidequestexpeditions.org">
+              <a
+                href="#contact-form"
+                class="protected-email"
+              >
                 Contact Us
               </a>
 
@@ -1621,9 +1568,7 @@
 
   </main>
 
-  <!-- ===================================================
-       FOOTER
-       =================================================== -->
+  <!-- FOOTER -->
 
   <footer class="site-footer">
 
@@ -1647,7 +1592,7 @@
 
         <span class="footer-divider">·</span>
 
-        EIN: 41-2872525
+        <span class="footer-ein">EIN: 41-2872525</span>
 
       </div>
 
@@ -1659,11 +1604,31 @@
 
   </footer>
 
-  <!-- ===================================================
-       NAVIGATION SCRIPT
-       =================================================== -->
-
   <script>
+
+    /* EMAIL ADDRESS OBFUSCATION */
+
+    const emailAddress = [
+      'ky',
+      'le',
+      String.fromCharCode(64),
+      'sidequest',
+      'expeditions',
+      String.fromCharCode(46),
+      'org'
+    ].join('');
+
+    document.querySelectorAll('.protected-email').forEach(link => {
+
+      link.href = 'mailto:' + emailAddress;
+
+      if (link.dataset.showAddress === 'true') {
+        link.textContent = emailAddress;
+      }
+
+    });
+
+    /* NAVIGATION SCRIPT */
 
     const menuToggle =
       document.querySelector('.menu-toggle');
@@ -1697,7 +1662,6 @@
 
       programDropdown.classList.remove('dropdown-closed');
       programDropdown.classList.add('mobile-open');
-
       programTrigger.setAttribute('aria-expanded', 'true');
 
     }
@@ -1705,10 +1669,8 @@
     function closeMenu() {
 
       navLinks.classList.remove('open');
-
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.setAttribute('aria-label', 'Open menu');
-
       closePrograms();
 
     }
@@ -1738,13 +1700,9 @@
       event.preventDefault();
 
       if (programTrigger.getAttribute('aria-expanded') === 'true') {
-
         closePrograms(true);
-
       } else {
-
         openPrograms();
-
       }
 
     });
@@ -1752,10 +1710,8 @@
     programTrigger.addEventListener('keydown', (event) => {
 
       if (event.key === ' ') {
-
         event.preventDefault();
         programTrigger.click();
-
       }
 
     });
@@ -1763,11 +1719,8 @@
     programDropdown.addEventListener('mouseenter', () => {
 
       if (!mobileViewport.matches) {
-
         programDropdown.classList.remove('dropdown-closed');
-
         programTrigger.setAttribute('aria-expanded', 'true');
-
       }
 
     });
@@ -1776,9 +1729,7 @@
 
       if (!mobileViewport.matches &&
           !programDropdown.contains(document.activeElement)) {
-
         closePrograms();
-
       }
 
     });
@@ -1787,9 +1738,7 @@
 
       if (!mobileViewport.matches &&
           !programDropdown.classList.contains('dropdown-closed')) {
-
         programTrigger.setAttribute('aria-expanded', 'true');
-
       }
 
     });
@@ -1797,9 +1746,7 @@
     programDropdown.addEventListener('focusout', (event) => {
 
       if (!programDropdown.contains(event.relatedTarget)) {
-
         closePrograms();
-
       }
 
     });
@@ -1807,13 +1754,9 @@
     document.addEventListener('click', (event) => {
 
       if (!event.target.closest('nav')) {
-
         closeMenu();
-
       } else if (!programDropdown.contains(event.target)) {
-
         closePrograms();
-
       }
 
     });
@@ -1823,15 +1766,11 @@
       if (event.key === 'Escape') {
 
         if (programTrigger.getAttribute('aria-expanded') === 'true') {
-
           closePrograms(true);
           programTrigger.focus();
-
         } else if (navLinks.classList.contains('open')) {
-
           closeMenu();
           menuToggle.focus();
-
         }
 
       }
@@ -1840,9 +1779,7 @@
 
     mobileViewport.addEventListener('change', closeMenu);
 
-    /* ===================================================
-       CONTACT FORM
-       =================================================== */
+    /* CONTACT FORM */
 
     const contactForm =
       document.getElementById('contact-form');
@@ -1853,11 +1790,22 @@
     const submitButton =
       document.getElementById('submit-button');
 
+    const errorMessage =
+      'Something went wrong while sending your message. Please try again or email ' +
+      emailAddress +
+      ' directly.';
+
     contactForm.addEventListener('submit', async (event) => {
 
       event.preventDefault();
 
       if (submitButton.disabled) {
+        return;
+      }
+
+      /* CHECK HONEYPOT BEFORE SUBMITTING */
+
+      if (contactForm.elements.namedItem('_gotcha').value) {
         return;
       }
 
@@ -1878,7 +1826,6 @@
           await fetch(contactForm.action, {
 
             method: contactForm.method,
-
             body: formData,
 
             headers: {
@@ -1895,15 +1842,11 @@
           formStatus.textContent =
             'Message sent! Thanks for reaching out. We’ll get back to you soon.';
 
-          /* =============================================
-             GOOGLE ANALYTICS CONVERSION EVENT
-
-             Fires only after Formspree confirms a
-             successful submission.
-
+          /* GOOGLE ANALYTICS CONVERSION EVENT
+             Fires after a successful Formspree response.
              No names, email addresses, or message
              contents are sent to Google Analytics.
-             ============================================= */
+          */
 
           window.dataLayer = window.dataLayer || [];
 
@@ -1921,7 +1864,7 @@
             'form-status error';
 
           formStatus.textContent =
-            'Something went wrong while sending your message. Please try again or email kyle@sidequestexpeditions.org directly.';
+            errorMessage;
 
         }
 
@@ -1931,7 +1874,7 @@
           'form-status error';
 
         formStatus.textContent =
-          'Something went wrong while sending your message. Please try again or email kyle@sidequestexpeditions.org directly.';
+          errorMessage;
 
       } finally {
 
@@ -1947,5 +1890,4 @@
   </script>
 
 </body>
-
 </html>
