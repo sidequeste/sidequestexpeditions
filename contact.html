@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -34,7 +35,25 @@
   <meta name="twitter:description" content="Connect with our San Francisco outdoor education nonprofit about programs, partnerships, and getting involved.">
   <meta name="twitter:image" content="https://sidequestexpeditions.org/sidequest-social-preview(2).jpg">
 
-  <link rel="preload" as="image" href="sidequestwebsitebackground.jpg" fetchpriority="high">
+  <!-- RESPONSIVE HERO IMAGE PRELOADS -->
+
+  <link
+    rel="preload"
+    as="image"
+    href="sidequestwebsitebackground-mobile.webp"
+    type="image/webp"
+    media="(max-width: 650px)"
+    fetchpriority="high"
+  >
+
+  <link
+    rel="preload"
+    as="image"
+    href="sidequestwebsitebackground.webp"
+    type="image/webp"
+    media="(min-width: 651px)"
+    fetchpriority="high"
+  >
 
   <style>
 
@@ -1047,6 +1066,7 @@
     }
 
   </style>
+
 </head>
 
 <body>
@@ -1158,8 +1178,14 @@
 
       <picture class="contact-hero-picture">
 
+        <source
+          media="(max-width: 650px)"
+          srcset="sidequestwebsitebackground-mobile.webp"
+          type="image/webp"
+        >
+
         <img
-          src="sidequestwebsitebackground.jpg"
+          src="sidequestwebsitebackground.webp"
           alt=""
           class="contact-hero-bg"
           loading="eager"
@@ -1738,7 +1764,9 @@
 
       if (!mobileViewport.matches &&
           !programDropdown.classList.contains('dropdown-closed')) {
+
         programTrigger.setAttribute('aria-expanded', 'true');
+
       }
 
     });
@@ -1766,11 +1794,15 @@
       if (event.key === 'Escape') {
 
         if (programTrigger.getAttribute('aria-expanded') === 'true') {
+
           closePrograms(true);
           programTrigger.focus();
+
         } else if (navLinks.classList.contains('open')) {
+
           closeMenu();
           menuToggle.focus();
+
         }
 
       }
