@@ -403,21 +403,21 @@
     /* SECTION TITLE LETTER HALO AND SHADOW */
 
     .section-title {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  width: fit-content;
-  margin-bottom: 20px;
-  color: var(--green-dark);
-  font-size: 27px;
-  text-transform: uppercase;
-  text-shadow:
-    0 3px 4px rgba(0, 0, 0, .45),
-    0 0 3px #f5f1e8,
-    0 0 8px #f5f1e8,
-    0 0 12px rgba(245, 241, 232, .95),
-    0 0 16px rgba(245, 241, 232, .65);
-}
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      width: fit-content;
+      margin-bottom: 20px;
+      color: var(--green-dark);
+      font-size: 27px;
+      text-transform: uppercase;
+      text-shadow:
+        0 3px 4px rgba(0, 0, 0, .45),
+        0 0 3px #f5f1e8,
+        0 0 8px #f5f1e8,
+        0 0 12px rgba(245, 241, 232, .95),
+        0 0 16px rgba(245, 241, 232, .65);
+    }
 
     /* MISSION */
 
@@ -429,7 +429,8 @@
     .mission-card {
       width: 96%;
       max-width: 1500px;
-      height: 470px;
+      min-height: 470px;
+      height: auto;
       margin: 0 auto;
       display: flex;
       background: var(--cream);
@@ -440,6 +441,7 @@
 
     .mission-content {
       flex: 1;
+      min-width: 0;
       padding: 52px 32px 52px 48px;
       display: flex;
       flex-direction: column;
@@ -457,10 +459,10 @@
     }
 
     .mission-card h2 {
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       color: var(--green-dark);
-      font-size: 44px;
-      line-height: 1.1;
+      font-size: clamp(28px, 2.4vw, 36px);
+      line-height: 1.25;
     }
 
     .mission-card p {
@@ -473,22 +475,85 @@
     .mission-photo-wrap {
       position: relative;
       z-index: 2;
-      flex: 0 0 auto;
-      height: 100%;
+      flex: 0 0 44%;
+      height: auto;
+      align-self: stretch;
       padding: 0;
       margin: 0;
       overflow: hidden;
     }
 
     .mission-photo {
+      position: absolute;
+      inset: 0;
       display: block;
-      width: auto;
+      width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: center;
       margin: 0;
     }
 
-    .mission-mobile {
+    .mission-photo-mobile {
       display: none;
+    }
+
+    /* MISSION READ MORE DROPDOWN */
+
+    .mission-details summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 8px 0;
+      color: var(--green-dark);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .mission-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mission-details summary::after {
+      content: "+";
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .mission-details[open] summary::after {
+      content: "−";
+    }
+
+    .mission-details .mission-read-less,
+    .mission-details[open] .mission-read-more {
+      display: none;
+    }
+
+    .mission-details[open] .mission-read-less {
+      display: inline;
+    }
+
+    .mission-details summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: -3px;
+    }
+
+    .mission-expanded {
+      border-top: 1px solid #d7d5c9;
+      padding-top: 16px;
+    }
+
+    .mission-details[open] .mission-expanded p {
+      margin: 0 0 15px;
+    }
+
+    .mission-details[open] .mission-expanded p:last-child {
+      margin-bottom: 0;
     }
 
     /* EXPLORE SIDE QUEST */
@@ -718,15 +783,11 @@
 
       .mission-card {
         width: 94%;
-        height: 450px;
+        min-height: 450px;
       }
 
       .mission-content {
         padding: 42px 32px 42px 38px;
-      }
-
-      .mission-card h2 {
-        font-size: 38px;
       }
 
       .mission-card p {
@@ -751,6 +812,7 @@
         height: 62px;
         min-width: 62px;
       }
+
     }
 
     /* TABLET */
@@ -803,6 +865,7 @@
 
       .mission-card {
         width: 92%;
+        min-height: 0;
         height: auto;
         flex-direction: column;
       }
@@ -811,21 +874,19 @@
         padding: 40px 36px;
       }
 
-      .mission-card h2 {
-        font-size: 34px;
-      }
-
       .mission-card p {
         max-width: none;
         font-size: 16px;
       }
 
       .mission-photo-wrap {
+        flex: 0 0 auto;
         width: 100%;
         height: auto;
       }
 
       .mission-photo {
+        position: static;
         width: 100%;
         height: auto;
       }
@@ -841,6 +902,7 @@
       .values-strip {
         grid-template-columns: 1fr;
       }
+
     }
 
     /* MOBILE */
@@ -1026,29 +1088,36 @@
         background-repeat: repeat-y;
       }
 
-      /* MOBILE MISSION — COMPACT EXPANDABLE LAYOUT */
+      /* MOBILE MISSION */
 
       .mission-section {
-        padding: 34px 18px 22px;
+        padding: 34px 12px 22px;
       }
 
       .mission-card {
         width: 100%;
+        min-height: 0;
         height: auto;
         flex-direction: column;
       }
 
       .mission-content {
-        padding: 26px 22px;
+        padding: 0;
+      }
+
+      .mission-intro {
+        padding: 23px 21px 22px;
       }
 
       .mission-label {
+        margin-bottom: 11px;
         font-size: 12px;
       }
 
       .mission-card h2 {
-        margin-bottom: 18px;
-        font-size: 29px;
+        margin: 0;
+        font-size: 21px;
+        line-height: 1.34;
       }
 
       .mission-card p {
@@ -1056,59 +1125,32 @@
         line-height: 1.6;
       }
 
-      .mission-photo-wrap,
-      .mission-desktop-text {
+      .mission-photo-wrap {
         display: none;
-      }
-
-      .mission-mobile {
-        display: block;
       }
 
       .mission-photo-mobile {
         display: block;
         width: 100%;
-        height: 200px;
+        height: 195px;
         object-fit: cover;
         object-position: center;
-        margin: 18px 0;
-        border-radius: 4px;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .mission-details {
+        padding: 0 21px;
       }
 
       .mission-details summary {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 8px 0;
-        color: var(--green-dark);
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        list-style: none;
+        min-height: 56px;
+        padding: 0;
+        font-size: 14px;
       }
 
-      .mission-details summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .mission-details summary::after {
-        content: "+";
-        font-size: 20px;
-        line-height: 1;
-      }
-
-      .mission-details[open] summary::after {
-        content: "−";
-      }
-
-      .mission-details summary:focus-visible {
-        outline: 3px solid var(--green);
-        outline-offset: 4px;
-      }
-
-      .mission-details[open] p {
-        margin-top: 12px;
+      .mission-expanded {
+        padding: 16px 0 23px;
       }
 
       /* MOBILE EXPLORE */
@@ -1197,6 +1239,7 @@
       .footer-copyright {
         font-size: 10px;
       }
+
     }
 
     /* SMALL PHONES */
@@ -1233,7 +1276,7 @@
       }
 
       .mission-content {
-        padding: 26px 22px;
+        padding: 0;
       }
 
       .pathway-image {
@@ -1243,6 +1286,7 @@
       .value {
         padding: 18px 14px;
       }
+
     }
 
     /* REDUCED MOTION ACCESSIBILITY */
@@ -1262,6 +1306,7 @@
       .pathway-card:hover {
         transform: none;
       }
+
     }
 
   </style>
@@ -1290,10 +1335,12 @@
     <nav aria-label="Main navigation">
 
       <a href="index.html" class="logo" aria-label="Side Quest Expeditions home">
+
         <img
           src="side-quest-logo.png"
           alt="Side Quest Expeditions"
         >
+
       </a>
 
       <button
@@ -1418,75 +1465,59 @@
 
           <div class="mission-content">
 
-            <div class="mission-label">
-              Our Mission
+            <div class="mission-intro">
+
+              <div class="mission-label">
+                Our Mission
+              </div>
+
+              <h2>
+                Side Quest Expeditions connects San Francisco’s public school students
+                and educators with professional wilderness guides and outdoor educators,
+                reducing financial barriers to expeditionary learning.
+              </h2>
+
             </div>
 
-            <h2>
-              Adventure With Purpose
-            </h2>
+            <!-- MOBILE MISSION PHOTO -->
 
-            <!-- DESKTOP MISSION TEXT -->
+            <img
+              src="mission_homepage.jpg"
+              alt="Side Quest Expeditions outdoor education"
+              class="mission-photo-mobile"
+              loading="lazy"
+              decoding="async"
+            >
 
-            <p class="mission-desktop-text">
-              Side Quest Expeditions provides San Francisco public school students
-              with professionally led, progressive outdoor education that builds
-              skills, confidence, and community through meaningful experiences
-              outside. We help students carry those experiences forward through
-              continued learning and mentorship, while creating pathways to outdoor
-              employment for those who choose to pursue it. Our public adventures
-              help fund student programming and support a sustainable model for
-              reaching more young people, while helping create an outdoor community
-              that better reflects the communities it serves.
-              <br><br>
-              <strong>
-                Side Quest Expeditions is a California nonprofit public benefit
-                corporation and a federally recognized 501(c)(3) nonprofit.
-              </strong>
-            </p>
+            <!-- EXPANDABLE MISSION STATEMENT -->
 
-            <!-- MOBILE MISSION -->
+            <details class="mission-details">
 
-            <div class="mission-mobile">
+              <summary>
+                <span class="mission-read-more">Read more</span>
+                <span class="mission-read-less">Read less</span>
+              </summary>
 
-              <p>
-                Side Quest Expeditions provides San Francisco public school students
-                with professionally led, progressive outdoor education that builds
-                skills, confidence, and community through meaningful experiences
-                outside.
-              </p>
-
-              <img
-                src="mission_homepage.jpg"
-                alt="Side Quest Expeditions outdoor education"
-                class="mission-photo-mobile"
-                loading="lazy"
-                decoding="async"
-              >
-
-              <details class="mission-details">
-
-                <summary>
-                  Read Our Full Mission
-                </summary>
+              <div class="mission-expanded">
 
                 <p>
-                  We help students carry those experiences forward through
-                  continued learning and mentorship, while creating pathways to outdoor
-                  employment for those who choose to pursue it. Our public adventures
-                  help fund student programming and support a sustainable model for
-                  reaching more young people, while helping create an outdoor community
-                  that better reflects the communities it serves.
-                  <br><br>
-                  <strong>
-                    Side Quest Expeditions is a California nonprofit public benefit
-                    corporation and a federally recognized 501(c)(3) nonprofit.
-                  </strong>
+                  The outdoors provides a unique learning environment where the
+                  fundamental needs of safety, belonging, and purpose become tangible
+                  through everyday experiences. As students learn to care for
+                  themselves, rely on one another, and navigate unfamiliar
+                  environments, they develop the confidence and sense of belonging
+                  that allow them to grow beyond their perceived limitations.
                 </p>
 
-              </details>
+                <p>
+                  We believe education is not only about acquiring knowledge, but
+                  also about developing the self-awareness, relationships, and sense
+                  of purpose that enable young people to realize their potential.
+                </p>
 
-            </div>
+              </div>
+
+            </details>
 
           </div>
 
@@ -1742,13 +1773,21 @@
       </div>
 
       <div class="footer-details">
+
         501(c)(3) Nonprofit Organization
+
         <span class="footer-divider">·</span>
+
         California Nonprofit Public Benefit Corporation
+
         <span class="footer-divider">·</span>
+
         San Francisco, California
+
         <span class="footer-divider">·</span>
+
         <span class="footer-ein">EIN: 41-2872525</span>
+
       </div>
 
       <div class="footer-copyright">
@@ -1775,17 +1814,28 @@
     const programDropdown =
       document.querySelector('.nav-dropdown');
 
+
     function closePrograms() {
+
       programDropdown.classList.remove('mobile-open');
+
       programTrigger.setAttribute('aria-expanded', 'false');
+
     }
 
+
     function closeMenu() {
+
       navLinks.classList.remove('open');
+
       menuToggle.setAttribute('aria-expanded', 'false');
+
       menuToggle.setAttribute('aria-label', 'Open menu');
+
       closePrograms();
+
     }
+
 
     menuToggle.addEventListener('click', () => {
 
@@ -1802,10 +1852,13 @@
       );
 
       if (!isOpen) {
+
         closePrograms();
+
       }
 
     });
+
 
     programTrigger.addEventListener('click', (event) => {
 
@@ -1821,74 +1874,102 @@
 
     });
 
+
     programTrigger.addEventListener('keydown', (event) => {
 
       if (event.key === ' ') {
+
         event.preventDefault();
+
         programTrigger.click();
+
       }
 
     });
+
 
     programDropdown.addEventListener('mouseenter', () => {
 
       if (window.innerWidth > 650) {
+
         programTrigger.setAttribute('aria-expanded', 'true');
+
       }
 
     });
+
 
     programDropdown.addEventListener('mouseleave', () => {
 
       if (window.innerWidth > 650 &&
           !programDropdown.contains(document.activeElement)) {
+
         closePrograms();
+
       }
 
     });
+
 
     programDropdown.addEventListener('focusin', () => {
 
       if (window.innerWidth > 650) {
+
         programTrigger.setAttribute('aria-expanded', 'true');
+
       }
 
     });
+
 
     programDropdown.addEventListener('focusout', (event) => {
 
       if (!programDropdown.contains(event.relatedTarget)) {
+
         closePrograms();
+
       }
 
     });
+
 
     document.addEventListener('click', (event) => {
 
       if (!event.target.closest('nav')) {
+
         closeMenu();
+
       }
 
     });
+
 
     document.addEventListener('keydown', (event) => {
 
       if (event.key === 'Escape') {
 
         if (navLinks.classList.contains('open')) {
+
           closeMenu();
+
           menuToggle.focus();
+
         } else {
+
           closePrograms();
 
           if (programDropdown.contains(document.activeElement)) {
+
             document.activeElement.blur();
+
           }
+
         }
 
       }
 
     });
+
 
     window.matchMedia('(max-width: 650px)')
       .addEventListener('change', closeMenu);
