@@ -1139,7 +1139,7 @@
 
     }
 
-    /* EXPEDITION MODEL */
+    /* EXPEDITION MODEL AND SHARED READ MORE DROPDOWNS */
 
     .intro .model-headline {
       text-transform: none;
@@ -1149,18 +1149,16 @@
     }
 
     .model-details summary {
-      display: inline-flex;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
-      background: #000;
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 4px;
-      box-shadow: var(--card-shadow);
-      font-size: 13px;
+      min-height: 44px;
+      padding: 8px 0;
+      color: var(--green-dark);
+      font-size: 15px;
       font-weight: 700;
-      text-transform: uppercase;
+      cursor: pointer;
       list-style: none;
     }
 
@@ -1168,14 +1166,10 @@
       display: none;
     }
 
-    .model-details summary:focus-visible {
-      outline: 3px solid var(--green);
-      outline-offset: 4px;
-    }
-
     .model-details summary::after {
       content: "+";
-      font-size: 18px;
+      font-size: 23px;
+      font-weight: 400;
       line-height: 1;
     }
 
@@ -1192,8 +1186,14 @@
       display: inline;
     }
 
+    .model-details summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: -3px;
+    }
+
     .model-body {
-      padding-top: 24px;
+      border-top: 1px solid #d7d5c9;
+      padding-top: 16px;
     }
 
     .model-body h3 {
@@ -1208,30 +1208,49 @@
       margin-top: 24px;
     }
 
-    /* EXPEDITION PROGRESSION */
+    /* LINEAR EXPEDITION PROGRESSION */
 
     .progression-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 26px;
-      margin-top: 24px;
+      border-top: 1px solid #d7d5c9;
+      padding-top: 24px;
     }
 
     .progression-column {
       min-width: 0;
     }
 
+    .progression-column + .progression-column {
+      border-top: 1px solid #d7d5c9;
+      margin-top: 26px;
+      padding-top: 24px;
+    }
+
     .trip-content .progression-column h4 {
       font-size: 19px;
-      margin-bottom: 14px;
+      margin-bottom: 17px;
     }
 
     .progression-step {
-      padding: 18px 20px;
-      background: rgba(255,255,255,.44);
-      border-left: 4px solid var(--green);
-      border-radius: 4px;
-      margin-bottom: 14px;
+      position: relative;
+      border-left: 2px solid #b9c5b0;
+      margin-left: 6px;
+      padding: 0 0 24px 24px;
+    }
+
+    .progression-step::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .progression-step:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
     }
 
     .progression-meta {
@@ -1256,7 +1275,7 @@
     }
 
     .trip-content .progression-note {
-      margin: 12px 0 0;
+      margin: 24px 0 0;
       font-size: 13px;
       color: var(--muted);
     }
@@ -1267,13 +1286,14 @@
         font-size: 24px;
       }
 
-      .progression-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 18px;
+      .model-details summary {
+        min-height: 56px;
+        padding: 0;
+        font-size: 14px;
       }
 
       .progression-step {
-        padding: 16px;
+        padding-left: 18px;
       }
 
       .trip-content .progression-step p {
@@ -1450,8 +1470,8 @@
           <details class="model-details">
 
             <summary>
-              <span class="when-closed">Read More</span>
-              <span class="when-open">Read Less</span>
+              <span class="when-closed">Read more</span>
+              <span class="when-open">Read less</span>
             </summary>
 
             <div class="model-body">
@@ -1459,17 +1479,20 @@
               <h3>Middle School Expeditions</h3>
 
               <p>
-                Designed for students transitioning from fifth to sixth
-                grade, our middle school expeditions provide a foundation
-                for future wilderness experiences through introductory
-                basecamp programs. Students develop fundamental outdoor
-                skills, self-care, teamwork, and social-emotional awareness
-                while building relationships and a sense of belonging
-                during an important developmental transition. These
-                experiences prepare students for the challenges of our
-                high school expedition program while helping them enter
-                middle school with greater confidence, independence,
-                and a stronger sense of community.
+                Our middle school expeditions use a basecamp model
+                to create a supportive environment where students
+                can develop the personal, interpersonal, and outdoor
+                skills that form the foundation for future wilderness
+                experiences. Through shared responsibilities,
+                manageable challenges, and time spent living and
+                learning together, students practice self-care,
+                build independence, develop communication and
+                teamwork skills, and learn to navigate interpersonal
+                challenges. At a formative stage of adolescence,
+                these experiences help students establish meaningful
+                connections, confidence, and a sense of belonging
+                while preparing them for the greater challenges
+                of our high school expedition program.
               </p>
 
               <h3>High School Expeditions</h3>
@@ -1478,15 +1501,20 @@
                 Our high school expeditions follow a cohort model,
                 bringing the same group of students and instructors
                 together each year throughout their high school
-                experience. Students begin with shorter wilderness
-                expeditions close to home, with each successive
-                expedition increasing in duration, complexity, and
-                challenge. This continuity allows students to work
+                experience. Students begin with shorter expeditions
+                close to home and progress toward longer, more
+                challenging wilderness experiences with increasing
+                responsibility, independence, and opportunities for
+                leadership. This continuity allows students to work
                 through interpersonal challenges and forge lasting
                 relationships, while instructors build rapport,
-                develop a deeper understanding of each student's
+                develop a deeper understanding of each student’s
                 individual needs, and adapt their teaching as
-                students grow.
+                students grow. As the cohort develops, students
+                take greater ownership of their experiences,
+                applying their skills, judgment, and relationships
+                to collaboratively plan and undertake an expedition
+                of their own.
               </p>
 
             </div>
@@ -1667,7 +1695,7 @@
 
           </div>
 
-          <!-- FUTURE PROGRESSION -->
+          <!-- BUILDING TOWARD THE FUTURE -->
 
           <article class="trip-card">
 
@@ -1700,146 +1728,164 @@
                 as students advance.
               </p>
 
-              <div class="progression-grid">
+              <!-- EXPEDITION PROGRESSION DROPDOWN -->
 
-                <!-- MIDDLE SCHOOL PROGRESSION -->
+              <details class="model-details progression-details">
 
-                <div class="progression-column">
+                <summary>
 
-                  <h4>Middle School</h4>
+                  <span class="when-closed">
+                    View Expedition Progression
+                  </span>
 
-                  <div class="progression-step">
+                  <span class="when-open">
+                    Hide Expedition Progression
+                  </span>
 
-                    <div class="progression-meta">
-                      6th Grade · 2027 · 3 Days
+                </summary>
+
+                <div class="progression-grid">
+
+                  <!-- MIDDLE SCHOOL PROGRESSION -->
+
+                  <div class="progression-column">
+
+                    <h4>Middle School</h4>
+
+                    <div class="progression-step">
+
+                      <div class="progression-meta">
+                        6th Grade · 2027 · 3 Days
+                      </div>
+
+                      <h5>Building a Foundation</h5>
+
+                      <p>
+                        An introductory basecamp focused on self-care,
+                        teamwork, and belonging.
+                      </p>
+
                     </div>
 
-                    <h5>Building a Foundation</h5>
+                    <div class="progression-step">
 
-                    <p>
-                      An introductory basecamp focused on self-care,
-                      teamwork, and belonging.
-                    </p>
+                      <div class="progression-meta">
+                        7th Grade · 2028 · 5 Days
+                      </div>
+
+                      <h5>Growing Together</h5>
+
+                      <p>
+                        An extended basecamp developing outdoor skills
+                        and shared responsibility.
+                      </p>
+
+                    </div>
+
+                    <div class="progression-step">
+
+                      <div class="progression-meta">
+                        8th Grade · 2029 · 5 Days
+                      </div>
+
+                      <h5>Exploring New Places</h5>
+
+                      <p>
+                        A five-day basecamp in a new environment
+                        emphasizing independence and leadership.
+                      </p>
+
+                    </div>
 
                   </div>
 
-                  <div class="progression-step">
+                  <!-- HIGH SCHOOL PROGRESSION -->
 
-                    <div class="progression-meta">
-                      7th Grade · 2028 · 5 Days
+                  <div class="progression-column">
+
+                    <h4>High School</h4>
+
+                    <div class="progression-step">
+
+                      <div class="progression-meta">
+                        9th Grade · 2027 · 3 Days
+                      </div>
+
+                      <h5>Forming the Cohort</h5>
+
+                      <p>
+                        An introductory backpacking expedition focused
+                        on relationships, trust, and foundational
+                        wilderness skills.
+                      </p>
+
                     </div>
 
-                    <h5>Growing Together</h5>
+                    <div class="progression-step">
 
-                    <p>
-                      An extended basecamp developing outdoor skills
-                      and shared responsibility.
-                    </p>
+                      <div class="progression-meta">
+                        10th Grade · 2028 · 7 Days
+                      </div>
 
-                  </div>
+                      <h5>Expanding Capabilities</h5>
 
-                  <div class="progression-step">
+                      <p>
+                        A longer wilderness expedition with greater
+                        responsibility, technical challenges, and
+                        opportunities for leadership.
+                      </p>
 
-                    <div class="progression-meta">
-                      8th Grade · 2029 · 5 Days
                     </div>
 
-                    <h5>Exploring New Places</h5>
+                    <div class="progression-step">
 
-                    <p>
-                      A five-day basecamp in a new environment
-                      emphasizing independence and leadership.
-                    </p>
+                      <div class="progression-meta">
+                        11th Grade · 2029 · 21 Days
+                      </div>
+
+                      <h5>The Challenge</h5>
+
+                      <p>
+                        The expedition students have been working toward.
+                        Our most demanding wilderness experience takes
+                        place the summer before senior year, allowing
+                        students to carry their confidence, skills,
+                        and strengthened relationships into their final
+                        year of high school.
+                      </p>
+
+                    </div>
+
+                    <div class="progression-step">
+
+                      <div class="progression-meta">
+                        12th Grade · 2030 · 14 Days
+                      </div>
+
+                      <h5>The Celebration</h5>
+
+                      <p>
+                        A celebration of the cohort’s shared journey.
+                        Throughout their senior year, students put
+                        everything they’ve learned into practice by
+                        collaboratively planning a Side Quest of their
+                        choosing, with the opportunity to explore
+                        beyond California.
+                      </p>
+
+                    </div>
 
                   </div>
 
                 </div>
 
-                <!-- HIGH SCHOOL PROGRESSION -->
+                <p class="progression-note">
+                  Future expeditions are planned subject to funding
+                  and program development. Returning is an opportunity,
+                  not a requirement.
+                </p>
 
-                <div class="progression-column">
-
-                  <h4>High School</h4>
-
-                  <div class="progression-step">
-
-                    <div class="progression-meta">
-                      9th Grade · 2027 · 3 Days
-                    </div>
-
-                    <h5>Forming the Cohort</h5>
-
-                    <p>
-                      An introductory backpacking expedition focused
-                      on relationships, trust, and foundational
-                      wilderness skills.
-                    </p>
-
-                  </div>
-
-                  <div class="progression-step">
-
-                    <div class="progression-meta">
-                      10th Grade · 2028 · 7 Days
-                    </div>
-
-                    <h5>Expanding Capabilities</h5>
-
-                    <p>
-                      A longer wilderness expedition with greater
-                      responsibility, technical challenges, and
-                      opportunities for leadership.
-                    </p>
-
-                  </div>
-
-                  <div class="progression-step">
-
-                    <div class="progression-meta">
-                      11th Grade · 2029 · 21 Days
-                    </div>
-
-                    <h5>The Challenge</h5>
-
-                    <p>
-                      The expedition students have been working toward.
-                      Our most demanding wilderness experience takes
-                      place the summer before senior year, allowing
-                      students to carry their confidence, skills,
-                      and strengthened relationships into their final
-                      year of high school.
-                    </p>
-
-                  </div>
-
-                  <div class="progression-step">
-
-                    <div class="progression-meta">
-                      12th Grade · 2030 · 14 Days
-                    </div>
-
-                    <h5>The Celebration</h5>
-
-                    <p>
-                      A celebration of the cohort’s shared journey.
-                      Throughout their senior year, students put
-                      everything they’ve learned into practice by
-                      collaboratively planning a Side Quest of their
-                      choosing, with the opportunity to explore
-                      beyond California.
-                    </p>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-              <p class="progression-note">
-                Future expeditions are planned subject to funding
-                and program development. Returning is an opportunity,
-                not a requirement.
-              </p>
+              </details>
 
             </div>
 
