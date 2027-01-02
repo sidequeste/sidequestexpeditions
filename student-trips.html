@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -21,7 +20,7 @@
 
   <title>Student Expeditions &amp; Youth Outdoor Education | Side Quest Expeditions</title>
 
-  <meta name="description" content="Side Quest Expeditions is a San Francisco 501(c)(3) nonprofit working to provide fully funded outdoor education and wilderness expeditions for elementary and high school students. Explore our Summer 2027 Kirby Cove and Point Reyes expeditions.">
+  <meta name="description" content="Side Quest Expeditions is a San Francisco 501(c)(3) nonprofit working to provide fully funded outdoor education and wilderness expeditions for middle and high school students. Explore our Summer 2027 Kirby Cove and Point Reyes expeditions.">
 
   <link rel="canonical" href="https://sidequestexpeditions.org/student-trips.html">
 
@@ -64,7 +63,7 @@
         "@id": "https://sidequestexpeditions.org/student-trips.html#webpage",
         "url": "https://sidequestexpeditions.org/student-trips.html",
         "name": "Student Expeditions",
-        "description": "Summer 2027 outdoor education expeditions for San Francisco elementary and high school students at Kirby Cove and Point Reyes.",
+        "description": "Summer 2027 outdoor education expeditions for San Francisco middle and high school students at Kirby Cove and Point Reyes.",
         "inLanguage": "en-US",
         "publisher": {
           "@id": "https://sidequestexpeditions.org/#organization"
@@ -304,7 +303,6 @@
       justify-content: flex-end;
       padding: 40px 5%;
       color: white;
-
       background:
         linear-gradient(
           90deg,
@@ -314,7 +312,6 @@
           rgba(15,20,20,.16) 100%
         ),
         url("mcculremeadow.jpg");
-
       background-blend-mode: screen;
       background-size: cover;
       background-position: center center;
@@ -786,8 +783,17 @@
       }
 
       .trip-image {
+        width: 100%;
         min-height: 0;
+        align-self: start;
+      }
+
+      .trip-image img {
+        position: static;
+        width: 100%;
+        height: auto;
         aspect-ratio: 3 / 2;
+        object-fit: cover;
       }
 
     }
@@ -934,7 +940,7 @@
         align-items: flex-end;
         justify-content: flex-start;
         background-size: cover;
-        background-position: 42% center;
+        background-position: 72% center;
       }
 
       .hero::before {
@@ -1018,8 +1024,17 @@
       }
 
       .trip-image {
+        width: 100%;
         min-height: 0;
+        align-self: start;
+      }
+
+      .trip-image img {
+        position: static;
+        width: 100%;
+        height: auto;
         aspect-ratio: 3 / 2;
+        object-fit: cover;
       }
 
       .trip-content {
@@ -1120,6 +1135,149 @@
         font-size: 40px;
         line-height: .9;
         letter-spacing: -1.5px;
+      }
+
+    }
+
+    /* EXPEDITION MODEL */
+
+    .intro .model-headline {
+      text-transform: none;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .model-details summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      background: #000;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 4px;
+      box-shadow: var(--card-shadow);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      list-style: none;
+    }
+
+    .model-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .model-details summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .model-details summary::after {
+      content: "+";
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .model-details[open] summary::after {
+      content: "−";
+    }
+
+    .model-details .when-open,
+    .model-details[open] .when-closed {
+      display: none;
+    }
+
+    .model-details[open] .when-open {
+      display: inline;
+    }
+
+    .model-body {
+      padding-top: 24px;
+    }
+
+    .model-body h3 {
+      color: var(--green-dark);
+      font-size: 20px;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .model-body p + h3 {
+      margin-top: 24px;
+    }
+
+    /* EXPEDITION PROGRESSION */
+
+    .progression-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      margin-top: 24px;
+    }
+
+    .progression-column {
+      min-width: 0;
+    }
+
+    .trip-content .progression-column h4 {
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+
+    .progression-step {
+      padding: 18px 20px;
+      background: rgba(255,255,255,.44);
+      border-left: 4px solid var(--green);
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .progression-meta {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .progression-step h5 {
+      color: var(--green-dark);
+      font-size: 19px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .trip-content .progression-step p {
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    .trip-content .progression-note {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 650px) {
+
+      .intro .model-headline {
+        font-size: 24px;
+      }
+
+      .progression-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .progression-step {
+        padding: 16px;
+      }
+
+      .trip-content .progression-step p {
+        font-size: 14px;
       }
 
     }
@@ -1272,44 +1430,68 @@
 
     <div class="topo-background">
 
-      <!-- INTRODUCTION -->
+      <!-- OUR EXPEDITION MODEL -->
 
       <section class="intro">
 
         <div class="intro-inner">
 
           <div class="section-label">
-            Inaugural Student Expeditions · Summer 2027
+            Our Expedition Model
           </div>
 
-          <h2>
-            Two Expeditions. Sixteen Students. One Side Quest.
+          <h2 class="model-headline">
+            We believe the greatest value of outdoor education comes
+            not from a single wilderness experience, but from sustained
+            opportunities to learn, build relationships, overcome
+            challenges, and grow together.
           </h2>
 
-          <p>
-            Side Quest Expeditions is a San Francisco-based
-            501(c)(3) nonprofit dedicated to expanding access
-            to meaningful outdoor education for public school
-            students. Our Student Expeditions are designed to
-            reduce financial barriers while providing progressive,
-            professionally led outdoor learning experiences.
-          </p>
+          <details class="model-details">
 
-          <p>
-            Our inaugural Summer 2027 program will bring 16 students
-            together across two separate expeditions. Elementary school
-            students will explore the Golden Gate through a three-day
-            basecamp experience at Kirby Cove, while high school
-            students will embark on a three-day backpacking expedition
-            through the coastal wilderness of Point Reyes.
-          </p>
+            <summary>
+              <span class="when-closed">Read More</span>
+              <span class="when-open">Read Less</span>
+            </summary>
 
-          <p>
-            Each student expedition is supported by a corresponding
-            donation-based public expedition. Our goal is to fully
-            fund both student expeditions so all 16 students can
-            participate at no cost to their families.
-          </p>
+            <div class="model-body">
+
+              <h3>Middle School Expeditions</h3>
+
+              <p>
+                Designed for students transitioning from fifth to sixth
+                grade, our middle school expeditions provide a foundation
+                for future wilderness experiences through introductory
+                basecamp programs. Students develop fundamental outdoor
+                skills, self-care, teamwork, and social-emotional awareness
+                while building relationships and a sense of belonging
+                during an important developmental transition. These
+                experiences prepare students for the challenges of our
+                high school expedition program while helping them enter
+                middle school with greater confidence, independence,
+                and a stronger sense of community.
+              </p>
+
+              <h3>High School Expeditions</h3>
+
+              <p>
+                Our high school expeditions follow a cohort model,
+                bringing the same group of students and instructors
+                together each year throughout their high school
+                experience. Students begin with shorter wilderness
+                expeditions close to home, with each successive
+                expedition increasing in duration, complexity, and
+                challenge. This continuity allows students to work
+                through interpersonal challenges and forge lasting
+                relationships, while instructors build rapport,
+                develop a deeper understanding of each student's
+                individual needs, and adapt their teaching as
+                students grow.
+              </p>
+
+            </div>
+
+          </details>
 
         </div>
 
@@ -1347,7 +1529,7 @@
               <div class="trip-content">
 
                 <div class="section-label">
-                  Elementary School
+                  Middle School · Incoming 6th Grade
                 </div>
 
                 <h3>
@@ -1357,11 +1539,12 @@
                 <p>
                   Nestled beneath the Marin Headlands, Kirby Cove offers
                   a secluded coastal campground with sweeping views of
-                  the Golden Gate Bridge and San Francisco Bay. Students
-                  spend three days exploring coastal trails, discovering
-                  the natural environment, learning foundational camping
-                  skills, and building community through shared adventures
-                  and camp responsibilities.
+                  the Golden Gate Bridge and San Francisco Bay. Incoming
+                  sixth-grade students spend three days exploring coastal
+                  trails, learning foundational camping skills and
+                  self-care, and building connections and community
+                  through shared adventures, teamwork, and camp
+                  responsibilities as they prepare for middle school.
                 </p>
 
                 <dl class="trip-details">
@@ -1424,7 +1607,7 @@
               <div class="trip-content">
 
                 <div class="section-label">
-                  High School
+                  High School · Incoming 9th Grade
                 </div>
 
                 <h3>
@@ -1491,41 +1674,171 @@
             <div class="trip-content full-width">
 
               <div class="section-label">
-                Beyond Summer 2027
+                Inaugural Program · Summer 2027
               </div>
 
               <h3>
-                An Experience That Can Grow With Students
+                Building Toward the Future
               </h3>
 
               <p>
-                Our inaugural student expeditions are designed to be
-                the beginning of a longer relationship with students,
-                not the end of one. Our long-term vision is to create
-                opportunities for students to return for new experiences
-                as they grow, including continued expedition opportunities
-                throughout high school.
+                In summer 2027, we will launch our inaugural expeditions
+                with 16 students from two selected San Francisco public
+                schools, one for each expedition. This pilot program
+                will help demonstrate the value of our expedition
+                model and establish a foundation for future funding
+                and expansion.
               </p>
 
               <p>
-                As students grow, future expeditions can introduce new
-                environments, greater challenges, deeper technical skills,
-                and increasing opportunities for independence and leadership.
-                For students who choose to continue through the program,
-                that progression can culminate in a senior Apex Experience
-                that brings together the skills, judgment, confidence,
-                and relationships developed along the way.
+                Our goal is to fully fund both student expeditions
+                through charitable support and corresponding
+                donation-based public events, so all 16 students can
+                participate at no cost to their families. Beginning
+                in 2028, we plan to add the seventh- and tenth-grade
+                expeditions, expanding the progression each year
+                as students advance.
               </p>
 
-              <h4>
-                Returning Is An Opportunity, Not A Requirement.
-              </h4>
+              <div class="progression-grid">
 
-              <p>
-                Students and families participating in our inaugural
-                expeditions are only committing to the 2027 program.
-                Future Side Quest experiences will be offered separately
-                as opportunities for students who want to return.
+                <!-- MIDDLE SCHOOL PROGRESSION -->
+
+                <div class="progression-column">
+
+                  <h4>Middle School</h4>
+
+                  <div class="progression-step">
+
+                    <div class="progression-meta">
+                      6th Grade · 2027 · 3 Days
+                    </div>
+
+                    <h5>Building a Foundation</h5>
+
+                    <p>
+                      An introductory basecamp focused on self-care,
+                      teamwork, and belonging.
+                    </p>
+
+                  </div>
+
+                  <div class="progression-step">
+
+                    <div class="progression-meta">
+                      7th Grade · 2028 · 5 Days
+                    </div>
+
+                    <h5>Growing Together</h5>
+
+                    <p>
+                      An extended basecamp developing outdoor skills
+                      and shared responsibility.
+                    </p>
+
+                  </div>
+
+                  <div class="progression-step">
+
+                    <div class="progression-meta">
+                      8th Grade · 2029 · 5 Days
+                    </div>
+
+                    <h5>Exploring New Places</h5>
+
+                    <p>
+                      A five-day basecamp in a new environment
+                      emphasizing independence and leadership.
+                    </p>
+
+                  </div>
+
+                </div>
+
+                <!-- HIGH SCHOOL PROGRESSION -->
+
+                <div class="progression-column">
+
+                  <h4>High School</h4>
+
+                  <div class="progression-step">
+
+                    <div class="progression-meta">
+                      9th Grade · 2027 · 3 Days
+                    </div>
+
+                    <h5>Forming the Cohort</h5>
+
+                    <p>
+                      An introductory backpacking expedition focused
+                      on relationships, trust, and foundational
+                      wilderness skills.
+                    </p>
+
+                  </div>
+
+                  <div class="progression-step">
+
+                    <div class="progression-meta">
+                      10th Grade · 2028 · 7 Days
+                    </div>
+
+                    <h5>Expanding Capabilities</h5>
+
+                    <p>
+                      A longer wilderness expedition with greater
+                      responsibility, technical challenges, and
+                      opportunities for leadership.
+                    </p>
+
+                  </div>
+
+                  <div class="progression-step">
+
+                    <div class="progression-meta">
+                      11th Grade · 2029 · 21 Days
+                    </div>
+
+                    <h5>The Challenge</h5>
+
+                    <p>
+                      The expedition students have been working toward.
+                      Our most demanding wilderness experience takes
+                      place the summer before senior year, allowing
+                      students to carry their confidence, skills,
+                      and strengthened relationships into their final
+                      year of high school.
+                    </p>
+
+                  </div>
+
+                  <div class="progression-step">
+
+                    <div class="progression-meta">
+                      12th Grade · 2030 · 14 Days
+                    </div>
+
+                    <h5>The Celebration</h5>
+
+                    <p>
+                      A celebration of the cohort’s shared journey.
+                      Throughout their senior year, students put
+                      everything they’ve learned into practice by
+                      collaboratively planning a Side Quest of their
+                      choosing, with the opportunity to explore
+                      beyond California.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <p class="progression-note">
+                Future expeditions are planned subject to funding
+                and program development. Returning is an opportunity,
+                not a requirement.
               </p>
 
             </div>
@@ -1686,9 +1999,13 @@
       event.preventDefault();
 
       if (programTrigger.getAttribute('aria-expanded') === 'true') {
+
         closePrograms(true);
+
       } else {
+
         openPrograms();
+
       }
 
     });
@@ -1696,8 +2013,10 @@
     programTrigger.addEventListener('keydown', (event) => {
 
       if (event.key === ' ') {
+
         event.preventDefault();
         programTrigger.click();
+
       }
 
     });
@@ -1718,7 +2037,9 @@
 
       if (!mobileViewport.matches &&
           !programDropdown.contains(document.activeElement)) {
+
         closePrograms();
+
       }
 
     });
@@ -1737,7 +2058,9 @@
     programDropdown.addEventListener('focusout', (event) => {
 
       if (!programDropdown.contains(event.relatedTarget)) {
+
         closePrograms();
+
       }
 
     });
@@ -1745,9 +2068,13 @@
     document.addEventListener('click', (event) => {
 
       if (!event.target.closest('nav')) {
+
         closeMenu();
+
       } else if (!programDropdown.contains(event.target)) {
+
         closePrograms();
+
       }
 
     });
