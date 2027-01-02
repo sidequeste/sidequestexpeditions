@@ -392,7 +392,6 @@
 
     /* ========================================
        LETTER HALO AND TEXT SHADOW
-       For headings on the topo background
     ======================================== */
 
     .section-heading {
@@ -421,6 +420,69 @@
 
     .story p:last-child {
       margin-bottom: 0;
+    }
+
+    .story p.story-headline {
+      max-width: 950px;
+      color: var(--green-dark);
+      font-size: clamp(20px, 2.1vw, 26px);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    /* OUR STORY READ MORE */
+
+    .story-details {
+      max-width: 950px;
+    }
+
+    .story-details summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 8px 0;
+      color: var(--green-dark);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .story-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .story-details summary::after {
+      content: "+";
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .story-details[open] summary::after {
+      content: "−";
+    }
+
+    .story-details .story-read-less,
+    .story-details[open] .story-read-more {
+      display: none;
+    }
+
+    .story-details[open] .story-read-less {
+      display: inline;
+    }
+
+    .story-details summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: -3px;
+    }
+
+    .story-expanded {
+      border-top: 1px solid #d7d5c9;
+      padding-top: 16px;
     }
 
     /* ========================================
@@ -523,15 +585,15 @@
       object-position: 15% center;
     }
 
-    /*
-       Individual instructor photos can be adjusted
-       later without affecting the other cards:
+    /* Individual instructor photos can be adjusted later
+       without affecting the other cards:
 
-       .james-card .staff-photo img { ... }
-       .rachel-card .staff-photo img { ... }
-       .eli-card .staff-photo img { ... }
-       .anna-card .staff-photo img { ... }
-       .brent-card .staff-photo img { ... }
+      .james-card .staff-photo img { ... }
+      .rachel-card .staff-photo img { ... }
+      .eli-card .staff-photo img { ... }
+      .anna-card .staff-photo img { ... }
+      .brent-card .staff-photo img { ... }
+
     */
 
     /* ========================================
@@ -951,6 +1013,22 @@
 
     }
 
+    /* MOBILE STORY STATEMENT */
+
+    @media (max-width: 768px) {
+
+      .story p.story-headline {
+        font-size: 21px;
+        line-height: 1.34;
+      }
+
+      .story-details summary {
+        min-height: 56px;
+        font-size: 14px;
+      }
+
+    }
+
     /* ========================================
        SMALL PHONES
     ======================================== */
@@ -1007,6 +1085,7 @@
   <!-- Google Tag Manager (noscript) -->
 
   <noscript>
+
     <iframe
       src="https://www.googletagmanager.com/ns.html?id=GTM-WHCHDWX9"
       height="0"
@@ -1014,6 +1093,7 @@
       style="display:none;visibility:hidden"
       title="Google Tag Manager"
     ></iframe>
+
   </noscript>
 
   <!-- ========================================
@@ -1025,10 +1105,12 @@
     <nav aria-label="Main navigation">
 
       <a href="index.html" class="logo">
+
         <img
           src="side-quest-logo.png"
           alt="Side Quest Expeditions"
         >
+
       </a>
 
       <button
@@ -1055,10 +1137,13 @@
             aria-expanded="false"
             aria-controls="programs-menu"
           >
+
             Programs
+
             <span class="dropdown-arrow" aria-hidden="true">
               ▾
             </span>
+
           </a>
 
           <div class="dropdown-menu" id="programs-menu">
@@ -1133,11 +1218,6 @@
           Side Quest
         </h1>
 
-        <p>
-          We believe some of life's most important lessons
-          happen outside the classroom.
-        </p>
-
       </div>
 
     </section>
@@ -1166,54 +1246,55 @@
               Our Story
             </h2>
 
-            <p>
-              We believe everyone should have access to meaningful
-              outdoor experiences. At Side Quest Expeditions, our
-              focus is on expanding that access for San Francisco
-              public school students, particularly those from
-              under-resourced communities.
+            <p class="story-headline">
+              Side Quest Expeditions brings together career outdoor
+              professionals who share a belief in the educational value
+              of wilderness experiences and the importance of making them
+              accessible to public school communities.
             </p>
 
-            <p>
-              Our approach goes beyond simply getting students
-              outside. Through progressive outdoor education,
-              shared challenges, and continued mentorship, we help
-              students build practical skills, develop confidence
-              and sound judgment, and better understand themselves,
-              one another, and the natural world.
-            </p>
+            <details class="story-details">
 
-            <p>
-              What makes Side Quest different is our people.
-              Our instructors are career outdoor professionals
-              with an average of ten years of industry experience.
-              Their professional backgrounds include leading
-              extended wilderness expeditions, teaching technical
-              outdoor skills, managing risk, and maintaining
-              professional wilderness medicine and industry-specific
-              safety certifications.
-            </p>
+              <summary>
 
-            <p>
-              By operating mobile programs rather than maintaining
-              expensive facilities, we keep our overhead low and
-              invest in what matters most: the quality of our
-              educators. We believe exceptional instructors deserve
-              compensation that reflects their experience,
-              expertise, and dedication to their craft. This model
-              allows us to provide high-quality, affordable outdoor
-              education without compromising the quality of our
-              programming.
-            </p>
+                <span class="story-read-more">
+                  Read more
+                </span>
 
-            <p>
-              As a 501(c)(3) nonprofit guided by a volunteer board,
-              we work toward a sustainable funding model through
-              charitable donations, partnerships, public adventures,
-              and school field trips, helping create more
-              opportunities for young people to experience
-              the outdoors.
-            </p>
+                <span class="story-read-less">
+                  Read less
+                </span>
+
+              </summary>
+
+              <div class="story-expanded">
+
+                <p>
+                  Our instructors average ten years of industry experience,
+                  with backgrounds in leading extended wilderness expeditions,
+                  teaching technical outdoor skills, managing risk, and
+                  maintaining professional wilderness medicine and
+                  industry-specific safety certifications.
+                </p>
+
+                <p>
+                  By operating mobile programs rather than maintaining
+                  expensive facilities, we keep our overhead low and invest
+                  in our educators. We believe exceptional instructors
+                  deserve compensation that reflects their experience,
+                  expertise, and dedication to their craft.
+                </p>
+
+                <p>
+                  Through charitable donations, partnerships, and public
+                  adventures, we work to reduce the cost of student
+                  expeditions and school field trips without compromising
+                  the quality of these experiences.
+                </p>
+
+              </div>
+
+            </details>
 
           </div>
 
@@ -1366,9 +1447,12 @@
               </div>
 
               <p>
-                Klare serves as Secretary of the Side Quest Expeditions
-                Board of Directors and supports the organization's
-                governance, planning, and continued development.
+                As a mother of eight and with a decade of professional
+                management experience, Klare brings a valuable perspective
+                on family, leadership, and organizational development to
+                Side Quest Expeditions. She combines her experience as a
+                parent with her professional background to support the
+                organization's governance, planning, and continued growth.
               </p>
 
             </div>
@@ -1681,13 +1765,21 @@
       </div>
 
       <div class="footer-details">
+
         501(c)(3) Nonprofit Organization
+
         <span class="footer-divider">·</span>
+
         California Nonprofit Public Benefit Corporation
+
         <span class="footer-divider">·</span>
+
         San Francisco, California
+
         <span class="footer-divider">·</span>
+
         <span class="footer-ein">EIN: 41-2872525</span>
+
       </div>
 
       <div class="footer-copyright">
@@ -1722,6 +1814,7 @@
     const mobileViewport =
       window.matchMedia('(max-width: 650px)');
 
+
     function closePrograms(suppressDesktop = false) {
 
       programDropdown.classList.remove('mobile-open');
@@ -1737,6 +1830,7 @@
       );
 
     }
+
 
     function openPrograms() {
 
@@ -1754,6 +1848,7 @@
       );
 
     }
+
 
     function closeMenu() {
 
@@ -1773,6 +1868,7 @@
 
     }
 
+
     menuToggle.addEventListener('click', () => {
 
       const isOpen =
@@ -1789,10 +1885,13 @@
       );
 
       if (!isOpen) {
+
         closePrograms();
+
       }
 
     });
+
 
     programTrigger.addEventListener('click', (event) => {
 
@@ -1802,21 +1901,30 @@
         programTrigger.getAttribute('aria-expanded') === 'true';
 
       if (isOpen) {
+
         closePrograms(!mobileViewport.matches);
+
       } else {
+
         openPrograms();
+
       }
 
     });
+
 
     programTrigger.addEventListener('keydown', (event) => {
 
       if (event.key === ' ') {
+
         event.preventDefault();
+
         programTrigger.click();
+
       }
 
     });
+
 
     programDropdown.addEventListener('mouseenter', () => {
 
@@ -1835,16 +1943,20 @@
 
     });
 
+
     programDropdown.addEventListener('mouseleave', () => {
 
       if (
         !mobileViewport.matches &&
         !programDropdown.contains(document.activeElement)
       ) {
+
         closePrograms();
+
       }
 
     });
+
 
     programDropdown.addEventListener('focusin', () => {
 
@@ -1862,41 +1974,59 @@
 
     });
 
+
     programDropdown.addEventListener('focusout', (event) => {
 
       if (!programDropdown.contains(event.relatedTarget)) {
+
         closePrograms();
+
       }
 
     });
+
 
     document.addEventListener('click', (event) => {
 
       if (!navigation.contains(event.target)) {
+
         closeMenu();
+
       } else if (!programDropdown.contains(event.target)) {
+
         closePrograms();
+
       }
 
     });
 
+
     document.addEventListener('keydown', (event) => {
 
       if (event.key !== 'Escape') {
+
         return;
+
       }
 
       if (
         programTrigger.getAttribute('aria-expanded') === 'true'
       ) {
+
         closePrograms(!mobileViewport.matches);
+
         programTrigger.focus();
+
       } else if (navLinks.classList.contains('open')) {
+
         closeMenu();
+
         menuToggle.focus();
+
       }
 
     });
+
 
     mobileViewport.addEventListener('change', closeMenu);
 
